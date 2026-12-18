@@ -13,7 +13,6 @@
 \usepackage{wrapfig}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
-\pagestyle{empty}
 \definecolor{inputgray}{RGB}{76,84,92}
 \definecolor{predblue}{RGB}{42,104,145}
 \definecolor{predgreen}{RGB}{42,124,91}
@@ -92,6 +91,9 @@ $^{5}$Center for Brain Science, Harvard University
 \iclrfinalcopy
 \begin{document}
 \maketitle
+\ificlrfinal
+  \fancyhead[L]{Published as a conference paper at ICLR 2026}
+\fi
 % \input{main_body_compact_draft.tex}
 \input{main_body_compact.tex}
 \clearpage
