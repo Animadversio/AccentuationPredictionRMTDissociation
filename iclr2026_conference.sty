@@ -75,9 +75,16 @@
 
 % The toptitlebar has been raised to top-justify the first page
 
-\usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhead{}
+% Set the running header outside the title group.
+\AtBeginDocument{%
+  \ificlrfinal
+    \lhead{Published as a conference paper at ICLR 2026}%
+  \else
+    \lhead{Under review as a conference paper at ICLR 2026}%
+  \fi
+}
 
 % Title (includes both anonimized and non-anonimized versions)
 \def\@maketitle{\vbox{\hsize\textwidth
@@ -85,14 +92,12 @@
 {\LARGE\sc \@title\par}
 %\bottomtitlebar % \vskip 0.1in %  minus
 \ificlrfinal
-    \lhead{Published as a conference paper at ICLR 2026}
     \def\And{\end{tabular}\hfil\linebreak[0]\hfil
             \begin{tabular}[t]{l}\bf\rule{\z@}{24pt}\ignorespaces}%
   \def\AND{\end{tabular}\hfil\linebreak[4]\hfil
             \begin{tabular}[t]{l}\bf\rule{\z@}{24pt}\ignorespaces}%
     \begin{tabular}[t]{l}\bf\rule{\z@}{24pt}\@author\end{tabular}%
 \else
-       \lhead{Under review as a conference paper at ICLR 2026}
    \def\And{\end{tabular}\hfil\linebreak[0]\hfil
             \begin{tabular}[t]{l}\bf\rule{\z@}{24pt}\ignorespaces}%
   \def\AND{\end{tabular}\hfil\linebreak[4]\hfil
