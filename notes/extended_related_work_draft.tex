@@ -1,0 +1,23 @@
+% Draft appendix section. Uses the manuscript's existing bibliography.
+\section{Extended related work}
+
+\paragraph{Model--brain alignment.}
+Encoding benchmarks compare a feature representation together with a fitted readout of neural activity \citep{yamins2014performanceOptimized,conwell2024inductiveBiases}.
+Sparse positive readouts and unit-level matching can reveal model--brain differences that flexible linear encoding obscures.
+\citet{prince2024sparsePositiveAlignment} show that imposing sparsity and positivity can distinguish feature sets with different tuning that otherwise predict the fusiform face area comparably well.
+\citet{khosla2026privilegedAxes} use tuning-based matching to distinguish models with similar linear predictivity in human ventral visual cortex and macaque IT.
+
+\paragraph{Readout structure.}
+Restrictions on a readout can concern which features contribute, where they are pooled, or how they are transformed into a response.
+For example, \citet{cadena2019deepConvolutionalV1} pool features linearly and apply a pointwise nonlinearity to predict macaque V1 firing rates.
+Stimulus-dependent spatial pooling allows the same readout to draw on different image locations across stimuli (\href{https://doi.org/10.32470/0438nhad}{Saha et al., 2025}).
+Such choices matter for control because they affect how predicted responses change as the image is optimized.
+
+\paragraph{Stimuli that distinguish models.}
+Controversial stimuli and model metamers use candidate models to construct tests that expose differences in their predictions or invariances \citep{golan2020controversialStimuli,feather2023modelMetamers}.
+In closed-loop neural control, a fitted encoding model generates a stimulus intended to produce a target response, and the recorded response assesses the resulting intervention \citep{bashivan2019neuralPopulationControl,walker2019inceptionLoops,prince2026parametric}.
+The test inputs therefore depend on the fitted model being evaluated.
+
+\paragraph{Regression under distribution shift.}
+High-dimensional ridge theory characterizes prediction risk under anisotropic covariance and under a specified change in the test distribution \citep{dobriban2018high,mei2022generalization,tripuraneni2021covariateShift,patil2024optimalOODRidge}.
+We analyze the case in which the fitted predictor itself determines the evaluation path. This lets us compare held-out prediction and control for the same fit and quantify how response noise and feature-map geometry affect control along that path.
