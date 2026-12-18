@@ -38,7 +38,23 @@
 \title{When Good Brain Predictors Make Bad Brain Controllers: A Regression Theory of \\Prediction–Control Dissociation}
 
 % Keep anonymous for ICLR submission.
-\author{Anonymous Authors}
+% \author{Anonymous Authors}
+\author{\textbf{Binxu Wang}$^{1,2}$\thanks{Present address:
+HHMI, Janelia Research Campus, Ashburn, VA, USA. Correspond to 
+\texttt{wangb6@janelia.hhmi.org}},
+\textbf{Jacob S. Prince}$^{2}$,
+\textbf{Margaret S. Livingstone}$^{3}$, \\
+\textbf{Talia Konkle}$^{1,2}$,
+\textbf{Cengiz Pehlevan}$^{1,4,5}$ \\
+[4pt]
+$^{1}$Kempner Institute for the Study of Natural and Artificial Intelligence,
+Harvard University \\
+$^{2}$Department of Psychology, Harvard University \\
+$^{3}$Department of Neurobiology, Harvard Medical School \\
+$^{4}$John A. Paulson School of Engineering and Applied Sciences,
+Harvard University \\
+$^{5}$Center for Brain Science, Harvard University
+}
 
 % Compatibility layer for theorem environments imported from LyX.
 % Define localized names before amsthm binds them to environment headings.
@@ -73,12 +89,45 @@
 \newcommand{\citetPW}{Prince, Wang, et~al.\ \citeyearpar{prince2026parametric}\xspace}
 \newcommand{\citepPW}{\citepalias{prince2026parametric}}
 
-%\iclrfinalcopy
+\iclrfinalcopy
 \begin{document}
 \maketitle
 % \input{main_body_compact_draft.tex}
 \input{main_body_compact.tex}
 \clearpage
+\subsubsection*{Acknowledgments}
+
+This work was made possible in part by a gift from the Chan Zuckerberg
+Initiative Foundation to establish the Kempner Institute for the Study
+of Natural and Artificial Intelligence, and by the generous computing
+resources provided by the Kempner Institute and Harvard Research Computing.
+
+B.W. acknowledges support from the Kempner Institute at Harvard University
+through the Kempner Research Fellowship. 
+J.S.P. was supported by a National Defense Science and Engineering Graduate (NDSEG) Fellowship from the U.S. Department of Defense. 
+% T.K. was supported by NSF CAREER Award \#1942438, and 
+M.S.L. was supported by NIH grants P30 EY012196, R01 EY025670, and R01 NS123778. 
+C.P. acknowledges support from NSF CAREER Award IIS-2239780, DARPA grants DIAL-FP-038 and AIQ-HR00112520041, and the Simons Collaboration on the Physics of Learning and Neural Computation. %, and the William F. Milton Fund at Harvard University.
+
+We thank Jacob Zavatone-Veth for insightful technical discussions on
+the concentration of ratios of random variables, and Surya Ganguli
+for pointing out that the optimal regularization penalty for
+out-of-distribution prediction can differ from that for in-distribution
+prediction. We also thank Thomas Fel, George Alvarez, members of the
+Harvard Vision Lab, Andreas Tolias, Sandro Romani, Ann Hermundstad,
+Thomas Serre, Nikolaus Kriegeskorte, and the audience at VSS 2026
+for their valuable feedback on earlier versions of this work.
+
+% This work was also made possible in part by a gift from the Chan Zuckerberg Initiative Foundation to establish the Kempner Institute for the Study of Natural and Artificial Intelligence, and by the generous computing resources provided by the Kempner Institute and Harvard Research Computing. 
+% B.W. acknowledges support from the Kempner Institute for the Study
+% of Natural and Artificial Intelligence at Harvard University through
+% the Kempner Research Fellowship. This work also was supported by an NDSEG Fellowship from the US Department of Defense (JSP), NSF CAREER Award \#1942438 (TK), and NIH grants P30 EY012196, R01 EY025670, and R01 NS123778 (MSL). 
+% C.P. is supported by an NSF CAREER Award (IIS-2239780), DARPA grants DIAL-FP-038 and AIQ-HR00112520041, the Simons Collaboration on the Physics of Learning and Neural Computation, and the William F. Milton Fund from Harvard University.
+
+% We appreciate technical suggestions on concentration of ratio of random variables from Jacob Zavatone-Veth (Rockfeller). 
+% We appreciate the comments and suggestions on early version of this work from Thomas Fel (Goodfire), George Alverez, all members of Harvard Vision lab, Surya Ganguli, Andreas Tolias (Stanford), Sandro Romani, Ann Hermundstad (Janelia), Thomas Serre (Brown), Nikolas Kriegeskortes (Columbia), and audience of VSS2026. 
+
+
 \section{Reproducibility Statement}
 The theory assumptions, derivations, and deterministic equivalents are stated in the main text, with full derivations in the appendix. The code repository (will be released after camera ready) contains the core RMT library, CPU and GPU Monte Carlo scripts, notebooks recreating the figures, and saved outputs for the experiments shown here.
 
