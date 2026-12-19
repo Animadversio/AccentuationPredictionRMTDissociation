@@ -149,14 +149,16 @@ Generalization error is $E_{gen}=\Delta^\top\Sigma\Delta$: the error in weight $
 % \end{equation}
 {\color{red}Accentuation instead probes the weight along a single direction. At the point $\x=\alpha\bhat$ of its own path, the student predicts $\alpha\,{\bhat}^\top\bhat$ while the teacher responds with $\alpha\,{\bhat}^\top\bstar$, so the slope of true on predicted response is a ratio of two quadratic forms,
 \begin{equation}\small
-\mathrm{slope}_{acc}=\frac ND,
-\qquad
-N:={\bhat}^\top\bstar\ \ \text{(actual gain)},
-\qquad
-D:={\bhat}^\top\bhat\ \ \text{(claimed gain)}.
+\mathrm{slope}_{acc}
+=\frac{\textcolor{predgreen}{N}}{\textcolor{fitpurple}{D}}
+:=\frac{\textcolor{predgreen}{{\bhat}^\top\bstar}}{\textcolor{fitpurple}{{\bhat}^\top\bhat}}\;
+\begin{array}{@{}l@{}}
+\textcolor{predgreen}{\text{true gain}}\\[1pt]
+\textcolor{fitpurple}{\text{predicted gain}}
+\end{array}
 \label{eq:acc_metric_ND_depen}
 \end{equation}
-The alignment $N$ is the gain the neuron actually delivers along the path, and the squared norm $D$ is the gain the model claims. For $N>0$, $D<N$ means under-prediction (slope above one), $D=N$ perfect calibration, and $D>N$ over-prediction (slope below one). The relative overshoot of the claimed gain, $z_{acc}:=D/N-1$, measures the deviation from calibration and fixes the remaining metrics, $E_{acc}/S=(z/(1+z))^2$ and $R^2_{acc}=1-z^2$, so that $R^2_{acc}$ turns negative once $D>2N$.}
+The alignment \textcolor{predgreen}{$N$} is the gain the neuron actually delivers along the path, and the squared norm \textcolor{fitpurple}{$D$} is the gain the model claims. For $N>0$, $D<N$ means under-prediction (slope above one), $D=N$ perfect calibration, and $D>N$ over-prediction (slope below one). The relative overshoot of the claimed gain, $z_{acc}:=D/N-1$, measures the deviation from calibration and fixes the remaining metrics, $E_{acc}/S=(z/(1+z))^2$ and $R^2_{acc}=1-z^2$, so that $R^2_{acc}$ turns negative once $D>2N$.}
 The three evaluations therefore have three geometries in the space of student weights (Table~\ref{tab:evaluation-metrics}; Prop.~\ref{prop:mr-iso-geometry}; Fig.~\ref{fig:geometry}).
 \textbf{Prediction: ellipsoids.} The equal-$E_{gen}$ sets are ellipsoids centered on $\bstar$ with semi-axis $\sqrt{E_{gen}/s_k}$ along $\uvec_k$, hence elongated along low-variance axes, where large weight errors are cheap.
 \textbf{Control: spheres.} The equal-$z_{acc}$ sets are Euclidean spheres whose diameter joins $0$ and $(1+z)\bstar$; the diameter encodes the error directly, and zero-error students live on the sphere through $\bstar$ at $z=0$, not only at $\bstar$ itself.
