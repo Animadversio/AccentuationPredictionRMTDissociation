@@ -138,7 +138,7 @@ Peer review & $\Var[\alpha']\,\bprime{\bprime}^\top$ & $S\,(D_{peer}-N_{peer})^2
 \vspace{-13pt}
 \end{table}
 
-\paragraph{Prediction is covariance-weighted, control is Euclidean.}
+\paragraph{Prediction is covariance-weighted, control is not.}
 Generalization error is $E_{gen}=\Delta^\top\Sigma\Delta$: the error in weight $\Delta$ along $\uvec_k$ costs $s_k$ times its squared length, so errors in low-variance directions can be nearly invisible. % [Polish] N, D introduced first through the slope; z introduced afterwards as the deviation from calibration.
 % Previous version:
 % For accentuation, weight error is evaluated on a single path $\bhat$, and every metric is a function of the scalar $z$, or equivalently the ratio between quadratic forms $D/N$,
@@ -147,18 +147,18 @@ Generalization error is $E_{gen}=\Delta^\top\Sigma\Delta$: the error in weight $
 % \qquad
 % \frac{E_{acc}}{S}=\Big(\frac{z}{1+z}\Big)^2,\quad R^2_{acc}=1-z^2,\quad \mathrm{slope}_{acc}=\frac{1}{1+z},
 % \end{equation}
-{\color{red}Accentuation instead probes the weight along a single direction. At the point $\x=\alpha\bhat$ of its own path, the student predicts $\alpha\,{\bhat}^\top\bhat$ while the teacher responds with $\alpha\,{\bhat}^\top\bstar$, so the slope of true on predicted response is a ratio of two quadratic forms,
+Accentuation instead probes the weight along a single direction: At the point $\x=\alpha\bhat$ of its own path, the student predicts $\alpha\,{\bhat}^\top\bhat$ while the noiseless teacher responds with $\alpha\,{\bhat}^\top\bstar$, so the slope of true on predicted response is a ratio of two inner products,
 \begin{equation}\small
 \mathrm{slope}_{acc}
-=\frac{\textcolor{predgreen}{N}}{\textcolor{fitpurple}{D}}
-:=\frac{\textcolor{predgreen}{{\bhat}^\top\bstar}}{\textcolor{fitpurple}{{\bhat}^\top\bhat}}\;
-\begin{array}{@{}l@{}}
-\textcolor{predgreen}{\text{true gain}}\\[1pt]
-\textcolor{fitpurple}{\text{predicted gain}}
+=\frac{\textcolor{predgreen}{N}}{\textcolor{fitpurple}{D}},
+\qquad
+\begin{array}{@{}l@{\quad}l@{}}
+\textcolor{predgreen}{N:={\bhat}^\top\bstar} & \textcolor{predgreen}{\text{true gain}}\\[2pt]
+\textcolor{fitpurple}{D:={\bhat}^\top\bhat} & \textcolor{fitpurple}{\text{predicted gain}}
 \end{array}
 \label{eq:acc_metric_ND_depen}
 \end{equation}
-The alignment \textcolor{predgreen}{$N$} is the gain the neuron actually delivers along the path, and the squared norm \textcolor{fitpurple}{$D$} is the gain the model claims. For $N>0$, $D<N$ means under-prediction (slope above one), $D=N$ perfect calibration, and $D>N$ over-prediction (slope below one). The relative overshoot of the claimed gain, $z_{acc}:=D/N-1$, measures the deviation from calibration and fixes the remaining metrics, $E_{acc}/S=(z/(1+z))^2$ and $R^2_{acc}=1-z^2$, so that $R^2_{acc}$ turns negative once $D>2N$.}
+The alignment \textcolor{predgreen}{$N$} is the gain the neuron actually delivers along the path, and the squared norm \textcolor{fitpurple}{$D$} is the gain the model claims. For $N>0$, $D<N$ means under-prediction (slope above one), $D=N$ perfect calibration, and $D>N$ over-prediction (slope below one). The relative overshoot of the claimed gain, $z_{acc}:=D/N-1$, measures the deviation from calibration and fixes the remaining metrics, $E_{acc}/S=(z/(1+z))^2$ and $R^2_{acc}=1-z^2$, so that $R^2_{acc}$ turns negative once $D>2N$.
 The three evaluations therefore have three geometries in the space of student weights (Table~\ref{tab:evaluation-metrics}; Prop.~\ref{prop:mr-iso-geometry}; Fig.~\ref{fig:geometry}).
 \textbf{Prediction: ellipsoids.} The equal-$E_{gen}$ sets are ellipsoids centered on $\bstar$ with semi-axis $\sqrt{E_{gen}/s_k}$ along $\uvec_k$, hence elongated along low-variance axes, where large weight errors are cheap.
 \textbf{Control: spheres.} The equal-$z_{acc}$ sets are Euclidean spheres whose diameter joins $0$ and $(1+z)\bstar$; the diameter encodes the error directly, and zero-error students live on the sphere through $\bstar$ at $z=0$, not only at $\bstar$ itself.
