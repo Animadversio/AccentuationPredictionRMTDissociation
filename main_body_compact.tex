@@ -61,14 +61,14 @@ Classic theory characterizes ridge risk under anisotropic covariance and signal-
     \includegraphics[width=\linewidth]{figures/Figure_NeuroCtrl_results_Neuro-linear-compose.png}
     \vspace{-10pt}
     \caption{\textbf{The dissociation of prediction and control in neurons and in a linear teacher--student model.}
-    \textbf{A.} Closed-loop experiment of \citetPW. Encoding models are fit to responses to natural images, generate accentuated images for graded target responses, and are tested in a second session.
-    \textbf{B.}
-    \textbf{I}~Two models predict held-out natural-image responses equally well.
-    \textbf{II}~Their accentuations from the same seed differ visibly.
-    \textbf{III}~When each model evaluated on the other's images (\textit{peer review}), the weak controller (RN50) tracks neuronal responses on the strong controller's (RN50-robust) images but its own images barely modulate the neuron. % Only RN50-robust modulates the neuron.
-    \textbf{C.}: two linear students of a linear teacher (a disk-shaped weight on van~Hateren images), weight differing along low-variance image directions, reproduce I-III qualitatively.
-    \textbf{D.}: prediction on natural data hides weight error in small variance dim; the accentuation path exposes the hidden Euclidean difference.
-    Methods see App.~\ref{sec:app-methods-neural-data}, ~\ref{sec:app-methods-toy} }
+    \textbf{A}.~Closed-loop experiment of \citetPW. Encoding models are fit to responses to natural images, generate accentuated images for graded target responses, and are tested in a second session.
+    \textbf{B}.
+    \textbf{I}.~Two models predict held-out natural-image responses equally well.
+    \textbf{II}.~Their accentuations from the same seed differ visibly.
+    \textbf{III}.~When each model evaluated on the other's images (\textit{peer review}), the weak controller (RN50) tracks neuronal responses on the strong controller's (RN50-robust) images but its own images barely modulate the neuron. % Only RN50-robust modulates the neuron.
+    \textbf{C}.~Two linear students of a linear teacher (a disk-shaped weight on van~Hateren images), weight differing along low-variance image directions, reproduce I--III qualitatively.
+    \textbf{D}.~Prediction on natural data hides weight error in small variance dim; the accentuation path exposes the hidden Euclidean difference.
+    Methods: Apps.~\ref{sec:app-methods-neural-data},~\ref{sec:app-methods-toy}.}
     %Details: App.~\ref{sec:app-methods-neural-data} (neurons), App.~\ref{sec:app-methods-toy} (linear model).}
     \label{fig:phenomena}
     \vspace{-17pt}
@@ -104,7 +104,7 @@ These phenomena are puzzling at first glance, but linear models on natural image
     \vspace{-5pt}
     \includegraphics[width=\linewidth]{figures/Figure_iso_err_surf_dissociation-01.png}
     \vspace{-20pt}
-    \caption{\textbf{Equal-error sets and the ridge path} in the plane of a high- and a low-variance PC. Prediction levels are ellipsoids around $\bstar$ (blue), control levels are the spheres with diameter joining $0$ and $(1+z)\bstar$ (orange). The fitted weight traverses this plane as a function of $\lambda$ (purple), scattering around the mean path (dashed black). The prediction-optimal penalty is the tangency of the path with an ellipsoid; perfect control is its crossing with the $z=0$ sphere. Exact 2d construction: App.~\ref{sec:app-ext-geometry}. }
+    \caption{\textbf{Equal-error sets and the ridge path.} Plane of a high- and a low-variance PC. Prediction levels are ellipsoids around $\bstar$ (blue), control levels are the spheres with diameter joining $0$ and $(1+z)\bstar$ (orange). The fitted weight traverses this plane as a function of $\lambda$ (purple), scattering around the mean path (dashed black). The prediction-optimal penalty is the tangency of the path with an ellipsoid; perfect control is its crossing with the $z=0$ sphere. Exact 2d construction: App.~\ref{sec:app-ext-geometry}. }
     \label{fig:geometry}
 \end{wrapfigure}
 \paragraph{Teacher and student.}
@@ -121,6 +121,8 @@ We study $\x_0=0$ and the target range is variance-matched, $\Var[\alpha]({\bhat
 \begin{table}[t]
 \vspace{-10pt}
 \centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{\textbf{Evaluation metrics on three distributions, and their geometries.} $\Delta:=\bhat-\bstar$; on the student's own path the true and predicted gains are $N:={\bhat}^\top\bstar$, $D:={\bhat}^\top\bhat$, and on a peer's path $N_{peer}:={\bstar}^\top\bprime$, $D_{peer}:={\bhat}^\top\bprime$; $z:=D/N-1$ in each row. Last column: level sets of each row's metrics in the space of student weights $\bhat$ (Prop.~\ref{prop:mr-iso-geometry}).}
+\label{tab:evaluation-metrics}
 \resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
 \begin{tabular}{@{}llcccl@{}}
 \toprule
@@ -131,11 +133,8 @@ Accentuation & $\Var[\alpha]\,\bhat{\bhat}^\top$ & $S\,(1-N/D)^2$ & $1-(D/N-1)^2
 Peer review & $\Var[\alpha']\,\bprime{\bprime}^\top$ & $S\,(D_{peer}-N_{peer})^2/\|\bprime\|^4$ & $1-(D_{peer}/N_{peer}-1)^2$ & $N_{peer}/D_{peer}$ & hyperplane \\
 \bottomrule
 \end{tabular}}
-\vspace{-9pt}
-\caption{Evaluation metrics on three distributions, and their geometries. $\Delta:=\bhat-\bstar$; on the student's own path the true and predicted gains are $N:={\bhat}^\top\bstar$, $D:={\bhat}^\top\bhat$, and on a peer's path $N_{peer}:={\bstar}^\top\bprime$, $D_{peer}:={\bhat}^\top\bprime$; $z:=D/N-1$ in each row. Last column: level sets of each row's metrics in the space of student weights $\bhat$ (Prop.~\ref{prop:mr-iso-geometry}).}
 % \caption{One fitted weight, three evaluation distributions, three geometries. $\Delta:=\bhat-\bstar$; on the student's own path the true and predicted gains are $N:={\bhat}^\top\bstar$, $D:={\bhat}^\top\bhat$, and on a peer's path $N_{peer}:={\bstar}^\top\bprime$, $D_{peer}:={\bhat}^\top\bprime$; $z:=D/N-1$ in each row. The last column is the level set of each row's metrics in the space of student weights $\bhat$: an ellipsoid about $\bstar$, a sphere on the diameter $[0,(1+z)\bstar]$, a hyperplane normal to $\bprime$ (Prop.~\ref{prop:mr-iso-geometry}). Pearson correlation is degenerate on a noiseless rank-one path and is omitted.}
-\label{tab:evaluation-metrics}
-\vspace{-13pt}
+\vspace{-10pt}
 \end{table}
 
 \paragraph{Prediction is covariance-weighted, control is not.}
@@ -235,9 +234,9 @@ For the ratio $N/D$ we use the leading approximation $\mu_N/\mu_D$ from the DEs 
     Disk teacher on van~Hateren images ($d=10^4$, $n=10^3$).
     % \textbf{A--C}~The landscapes of prediction error $E_{gen}$, accentuation error $E_{acc}$, and accentuation $R^2$ over normalized noise scale $\sigma^2/S$ and effective regularization $\kappa$, calculated by DE (Eq.\ref{eq:pixel-de}). The prediction-optimal and median empirical RidgeCV paths track each other but differ from the control-optimal path; the black contour marks $R^2_{acc}=0$.
     % This picture is validated by the numerical MC estimated landscapes in \red{Fig.~\ref{fig:supp-pixel-de-mc}}.
-    \textbf{A--C}~DE landscapes (Eq.~\ref{eq:pixel-de}) of $E_{gen}$, $E_{acc}$ and $R^2_{acc}$ over noise $\sigma^2/S$ and effective penalty $\kappa$ (Monte Carlo: Fig.~\ref{fig:supp-pixel-de-mc}). The prediction-optimal and median empirical RidgeCV paths track each other but not the control-optimal path; black contour: $R^2_{acc}=0$.
-    \textbf{D,\ E}~Slices at four noise levels expose displaced prediction and control valleys (or peaks for $R^2$); markers and bands show the mean and 10--90\% range over 100 natural-image trials at the highlighted noise $\sigma^2/S=1$.
-    \textbf{F}~Along the prediction-optimal path, $R^2_{gen}$ remains high while $R^2_{acc}$ becomes strongly negative; empirical RidgeCV exhibits the same dissociation. Methods see App.~\ref{sec:app-vanhateren-landscape-methods},~\ref{sec:app-ext-pixel}.}
+    \textbf{A--C}.~DE landscapes (Eq.~\ref{eq:pixel-de}) of $E_{gen}$, $E_{acc}$ and $R^2_{acc}$ over noise $\sigma^2/S$ and effective penalty $\kappa$ (Monte Carlo: Fig.~\ref{fig:supp-pixel-de-mc}). The prediction-optimal and median empirical RidgeCV paths track each other but not the control-optimal path; black contour: $R^2_{acc}=0$.
+    \textbf{D,\ E}.~Slices at four noise levels expose displaced prediction and control valleys (or peaks for $R^2$); markers and bands show the mean and 10--90\% range over 100 natural-image trials at the highlighted noise $\sigma^2/S=1$.
+    \textbf{F}.~Along the prediction-optimal path, $R^2_{gen}$ remains high while $R^2_{acc}$ becomes strongly negative; empirical RidgeCV exhibits the same dissociation. Methods: Apps.~\ref{sec:app-vanhateren-landscape-methods},~\ref{sec:app-ext-pixel}.}
     \vspace{-15pt}
     \label{fig:pixel}
 \end{figure}
@@ -343,7 +342,7 @@ Note, in simplistic pixel space peer review, the slope and $R^2$ are symmetric b
     \vspace{-15pt}
     \caption{\textbf{Feature geometry decides control.}
     \textbf{A}.~Dependency graph: $(\Sigma_F,F\Sigma\bstar,S,\sigma^2,n)$ fix generalization and the cross-validated penalty; control additionally needs $\GramDef$ and $F\bstar$ (full graph: Fig.~\ref{fig:summary_stats_dep_graph}).
-    \textbf{B-D}.~For van Hateren images, rotating the top-500-PC projector feature into the spectral tail: $E_{gen}$ and $R^2_{gen}$ are invariant while $R^2_{acc}$ and the slope collapse; DE (lines) matches Gaussian-design Monte Carlo (markers). Construction: App.~\ref{sec:app-methods-feature}; further rotations: App.~\ref{sec:app-ext-gauge}. }
+    \textbf{B--D}.~For van Hateren images, rotating the top-500-PC projector feature into the spectral tail: $E_{gen}$ and $R^2_{gen}$ are invariant while $R^2_{acc}$ and the slope collapse; DE (lines) matches Gaussian-design Monte Carlo (markers). Construction: App.~\ref{sec:app-methods-feature}; further rotations: App.~\ref{sec:app-ext-gauge}. }
     %\textbf{C}~Neuronal data: site-demeaned association of each candidate predictor with biological control slope (left) and control error (right) across nine trained (filled) and seven conventionally trained (open) models. Held-out error carries no model-order information; the exact trace, $V_\phi$ and its neighborhood versions do. (Draft: keep 5 rows.)}
     \label{fig:feature}%\label{fig:nonlinear-biological-validation}
 \vspace{-8pt}
@@ -405,7 +404,7 @@ This extra degree of freedom can be seen clearly through the group that transfor
 For $\Sigma\succ0$ and any orthogonal $Q$ with $Q\Sigma^{1/2}\bstar=\Sigma^{1/2}\bstar$, the map $F\mapsto F\Sigma^{1/2}Q\Sigma^{-1/2}$ preserves $\Sigma_F$ and $F\Sigma\bstar$, hence the joint feature--response covariance, $E_{gen,DE}(\kappa)$ and the DE-based prediction-optimal penalty $\kappa^\star_{gen}$, while changing $\Gram$ and $F\bstar$ and therefore control (Prop.~\ref{prop:mr-gauge}).
 \end{prop}
 Note, the gauge acts nontrivially on control only when the input is anisotropic: in white data, control error is also invariant to this group.
-Variation of accentuation error grows with anisotropy. Rotating within it moves feature energy from high-variance to low-variance pixel directions at no cost to prediction (Fig.~\ref{fig:feature}\textbf{B-D}): along a continuous path, $E_{gen}$, $R^2_{gen}$ and the selected penalty are exactly constant, while $\operatorname{Tr}(FF^\top)$ grows by four orders of magnitude and $R^2_{acc}$ falls from near one to $-10^{8}$.
+Variation of accentuation error grows with anisotropy. Rotating within it moves feature energy from high-variance to low-variance pixel directions at no cost to prediction (Fig.~\ref{fig:feature}\textbf{B--D}): along a continuous path, $E_{gen}$, $R^2_{gen}$ and the selected penalty are exactly constant, while $\operatorname{Tr}(FF^\top)$ grows by four orders of magnitude and $R^2_{acc}$ falls from near one to $-10^{8}$.
 %\red{Random draws from the \textit{rotation group} span a huge range (Fig.~\ref{fig:supp-null-random}), so a population of equally predictive backbones with widely different control is the generic situation, not a construction.}
 
 % For white data, the accentuation error is also invariant across this gauge group, leading to no dissociation.
@@ -461,7 +460,7 @@ Held-out accuracy measures only the sum of (i) and (ii), and is blind to (iv) an
 % Control slope was mean-subtracted within site using all ten models; predictors remained raw. Markers denote 10/9/8/7-model subsets (all / no untrained AlexNet / no robust models (CLIPAG,RN50-robust) / neither), and stars indicate raw two-sided Pearson $p<0.05$. All estimators and scales: App.~\ref{sec:app-ext-nonlinear}.
 Published preprocessed data of \citetPW.
 \textbf{A}.~Held-out natural-image MSE in the control session ($E_{\mathrm{val}}\approx E_{\mathrm{gen}}+\sigma^2$).
-\textbf{B}.~Slope of observed-over-predicted responses to accentuated stimuli. \textbf{A,B}: mean over 25 sites (bars), sites (dots), $\pm1$ SE.
+\textbf{B}.~Slope of observed-over-predicted responses to accentuated stimuli. \textbf{A,\ B}: mean over 25 sites (bars), sites (dots), $\pm1$ SE.
 \textbf{C}.~Raw $\log_{10}V_\phi$ ($16/255$ neighborhood) against control slope with each site's ten-model mean removed (Pearson $r=-0.56$, 250 site--model pairs).
 \textbf{D}.~Pearson $-r$ between site-centered control slope and seven raw $\log_{10}$ predictors (held-out MSE, $T_\phi(\kappa)$, exact-local and neighborhood $V_\phi$ at four scales) for 10/9/8/7-model subsets (all / no untrained AlexNet / no robust models / neither); stars: raw two-sided $p<0.05$. All estimators: App.~\ref{sec:app-ext-nonlinear}.} %without multiple-comparison correction
     \label{fig:nonlinear-biological-validation}
@@ -486,7 +485,7 @@ Since an accentuation path travels far from the seed, we also evaluate smoothed 
 % This is exact for linear $\phi$ and a theory-motivated diagnostic for nonlinear networks. %, where $s_k=g_k^\top\Sigma g_k$ no longer holds.
 %For linear $\phi$ this is exact; for a network it is a diagnostic motivated by the theory, because the identity $s_k=g_k^\top\Sigma g_k$ that made $T_F$ a ratio of gradient energies no longer holds.
 
-We computed these quantities for all 250 site--model pairs (App.~\ref{sec:app-methods-nonlinear}), with $\kappa$ set by each model's cross-validated penalty and feature spectrum, average over the ten seed images, and $E_{val}$ the held-out error of the control session. Because sites differ greatly in controllability, {we subtract each site's mean from the control outcome and correlate this residual with the predictors in log10 (Pearson $r$; Fig.~\ref{fig:nonlinear-biological-validation}\textbf{C,D})}. Held-out error carries essentially no ordering information ({$r=0.02$} with control slope, {$-0.04$} with control error, across the nine trained models), whereas exact-local $V_\phi$ reaches {$r=-0.58$ and $+0.40$}; the trace $T_\phi$ alone does {as well ($-0.61$, $+0.43$)}, so the ordering mainly comes from gradient geometry. Among the seven conventionally trained models the slope association is weaker but same-signed ({$r\approx-0.15$ to $-0.17$}): the two adversarially trained models are the strongest controllers and have by far the smallest $T_\phi$, which offers a mechanism for why robustified networks also steer human percepts \citep{gaziv2023strongPreciseModulation}. {Neighborhood smoothing ($16/255$) keeps more of the ordering without the robust models ($r=-0.25$ vs.\ $-0.05$ for exact-local $V_\phi$ over eight models).} Thus, the gradient-geometry factor of linear feature maps carries over to deep networks, ranking equally predictive encoding models by \textit{in vivo} control where held-out accuracy cannot. %; the rankings are descriptive, not predictions of absolute control error.% (models repeated within sites)  .
+We computed these quantities for all 250 site--model pairs (App.~\ref{sec:app-methods-nonlinear}), with $\kappa$ set by each model's cross-validated penalty and feature spectrum, average over the ten seed images, and $E_{val}$ the held-out error of the control session. Because sites differ greatly in controllability, {we subtract each site's mean from the control outcome and correlate this residual with the predictors in log10 (Pearson $r$; Fig.~\ref{fig:nonlinear-biological-validation}\textbf{C,\ D})}. Held-out error carries essentially no ordering information ({$r=0.02$} with control slope, {$-0.04$} with control error, across the nine trained models), whereas exact-local $V_\phi$ reaches {$r=-0.58$ and $+0.40$}; the trace $T_\phi$ alone does {as well ($-0.61$, $+0.43$)}, so the ordering mainly comes from gradient geometry. Among the seven conventionally trained models the slope association is weaker but same-signed ({$r\approx-0.15$ to $-0.17$}): the two adversarially trained models are the strongest controllers and have by far the smallest $T_\phi$, which offers a mechanism for why robustified networks also steer human percepts \citep{gaziv2023strongPreciseModulation}. {Neighborhood smoothing ($16/255$) keeps more of the ordering without the robust models ($r=-0.25$ vs.\ $-0.05$ for exact-local $V_\phi$ over eight models).} Thus, the gradient-geometry factor of linear feature maps carries over to deep networks, ranking equally predictive encoding models by \textit{in vivo} control where held-out accuracy cannot. %; the rankings are descriptive, not predictions of absolute control error.% (models repeated within sites)  .
 
 \vspace{-7pt}
 \section{Discussion}
