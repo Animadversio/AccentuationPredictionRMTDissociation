@@ -158,7 +158,7 @@ Accentuation instead probes the weight along a single direction: At the point $\
 \end{array}
 \label{eq:acc_metric_ND_depen}
 \end{equation}
-The alignment \textcolor{predgreen}{$N$} is the gain the neuron actually delivers along the path, and the squared norm \textcolor{fitpurple}{$D$} is the gain the model claims. For $N>0$, $D<N$ means under-prediction ($\mathrm{slope}_{acc}>1$), $D=N$ perfect calibration, and $D>N$ over-prediction ($\mathrm{slope}_{acc}<1$). The relative overshoot of the claimed gain, $z_{acc}:=D/N-1$, measures the deviation from calibration; and the other metrics are solely determined by $z$, $E_{acc}/S=(z/(1+z))^2$ and $R^2_{acc}=1-z^2$, so that $R^2_{acc}$ turns negative once $D>2N$, e.g. when the neuron is largely unmoved with the accentuation model proposed.
+The alignment \textcolor{predgreen}{$N$} is the gain the neuron actually delivers along the path, and the squared norm \textcolor{fitpurple}{$D$} is the gain the model claims. For $N>0$, $D<N$ means under-prediction ($\mathrm{slope}_{acc}>1$), $D=N$ perfect calibration, and $D>N$ over-prediction ($\mathrm{slope}_{acc}<1$). The relative overshoot of the predicted gain, $z_{acc}:=D/N-1$, measures the deviation from calibration; the other metrics are solely determined by $z$, $E_{acc}/S=(z/(1+z))^2$ and $R^2_{acc}=1-z^2$, so that $R^2_{acc}$ turns negative once $D>2N$, e.g. when the model's accentuated images leave the neuron largely unmoved.
 
 \paragraph{Weight space iso-error geometry}
 The three evaluation distributions induce diverse iso-error geometries in the space of student weights (Table~\ref{tab:evaluation-metrics}; Prop.~\ref{prop:mr-iso-geometry}; Fig.~\ref{fig:geometry}).
@@ -264,8 +264,8 @@ This is generally not where cross-validation lands, as the next proposition show
 \begin{prop}[Prediction-optimal and control-optimal penalties differ; proofs: App.~\ref{sec:app-optimal-regularization}]\label{prop:pixel-tuning}
 Among admissible values of $\kappa$, let $\kappa_{\rm gen}^{\star}$ be an
 interior differentiable minimizer of $E_{\rm gen,DE}$, and let
-$\kappa_{\rm acc}^{\star}$ denote a zero of the leading control error,
-equivalently satisfying $\mu_D=\mu_N$. Their defining conditions are
+$\kappa_{\rm acc}^{\star}$ be a zero of the leading control error,
+equivalently satisfying $\mu_D=\mu_N$. They satisfy
 \begin{align}\small
 E_{\rm gen,DE}+\sigma^2
 &=n\kappa\frac{B_{2,3}}{\mathrm{df}_{2,3}},
