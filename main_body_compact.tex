@@ -242,7 +242,7 @@ For the ratio $N/D$ we use the leading approximation $\mu_N/\mu_D$ from the DEs 
     \label{fig:pixel}
 \end{figure}
 
-\begin{prop}[Pixel ridge: prediction and control]\label{prop:pixel-de}
+\begin{prop}[Pixel ridge: prediction and control; proofs: App.~\ref{sec:app-pixel-ridge}]\label{prop:pixel-de}
 With $\kappa$, $B$ and $\mathrm{df}$ built from $\Sigma$,
 \begin{equation}
 \begin{aligned}
@@ -254,7 +254,6 @@ V_{\rm pix}(\kappa)=\frac{\mathrm{df}_{1,2}(\kappa)}{n}\big(E_{gen,DE}+\sigma^2\
 \end{aligned}
 \label{eq:pixel-de}
 \end{equation}
-(Proofs and the per-mode decomposition behind these sums: App.~\ref{sec:app-pixel-ridge}.)
 \end{prop}
 $E_{gen}$ recovers the classical in-distribution generalization error \citep{dobriban2018high,hastie2022surprises}. The two control statistics $N,D$ have a plain meaning. $N$ is the alignment of the teacher with the mean fitted weight, and the first term of $D$ is the squared norm of mean weight $\bar\beta_\kappa$; both are set by the teacher and the shrinkage alone, and since each factor $s_k/(s_k+\kappa)$ lies in $[0,1]$ they are ordered $\|\bstar\|^2\ge B_{1,1}\ge B_{2,2}$ (Eq.~\ref{eq:app-spectral-inequalities}), so the mean weight \emph{under}-predicts on its own path ($D<N$, $\mathrm{slope}_{acc}>1$). The second term of $D$ is the key issue. $V_{\rm pix}$ summarizes how limited data $n$, response noise $\sigma^2$ and prediction error $E_{gen}$ jointly inflate the student norm, amplified by the spectral susceptibility $\mathrm{df}_{1,2}=\sum_ks_k/(s_k+\kappa)^2$, which counts the number of modes near the regularization threshold $\kappa$.
 Inflation enlarges $D$ without changing $N$, so the student can \emph{over}-predict: $\mathrm{slope}_{acc}=N/D$ drops below one, and $z=D/N-1$ can grow until $R^2_{acc}=1-z^2$ turns negative.
@@ -262,7 +261,7 @@ Note, $V$ is not necessarily bad for control: at the $\kappa$ where $B_{1,1}=B_{
 This is generally not where cross-validation lands, as the next proposition shows.
 %that, for a natural-image spectrum, accumulates over thousands of weakly constrained high-frequency modes
 
-\begin{prop}[Prediction-optimal and control-optimal penalties differ]\label{prop:pixel-tuning}
+\begin{prop}[Prediction-optimal and control-optimal penalties differ; proofs: App.~\ref{sec:app-optimal-regularization}]\label{prop:pixel-tuning}
 Among admissible values of $\kappa$, let $\kappa_{\rm gen}^{\star}$ be an
 interior differentiable minimizer of $E_{\rm gen,DE}$, and let
 $\kappa_{\rm acc}^{\star}$ denote a zero of the leading control error,
@@ -291,7 +290,6 @@ z^{(0)}_{acc,CV}=\frac{\kappa\,\mathrm{df}_{1,2}}{B_{1,1}}
 \left(\frac{B_{2,3}}{\mathrm{df}_{2,3}}-\frac{B_{1,2}}{\mathrm{df}_{1,2}}\right)_{\kappa=\kappa^\star_{gen}} .
 \label{eq:pixel-zacc-cv}
 \end{equation}
-(Proofs: App.~\ref{sec:app-optimal-regularization}.)
 \end{prop}
 Geometrically, along the ridge path (Fig.~\ref{fig:geometry}), $\kappa_{\rm gen}^{\star}$ lands at the tangency with the prediction ellipsoid and $\kappa_{\rm acc}^{\star}$ at its crossing of the control sphere.
 Both conditions equate the noisy prediction risk to $n\kappa$ times a spectral-band average of the teacher's per-mode power $b_k^2$, but the two bands sit at different places (Fig.~\ref{fig:app-tuning-kernels}). The control kernel $s_k/(s_k+\kappa)^2$ is a bump centered at $s_k=\kappa$, symmetric on a log axis; the prediction kernel $s_k^2/(s_k+\kappa)^3$ is the same bump multiplied by the shrinkage factor $s_k/(s_k+\kappa)$, which shifts it up to $s_k\approx2\kappa$ and suppresses its low-variance side.
@@ -378,7 +376,7 @@ Pixel regression explains why one student fails; it cannot explain why ten equal
 % \end{equation}
 % Setting $F=I$ gives $\bar\beta_{F,\kappa}=\bar\beta_\kappa$ and $T_F=\mathrm{df}_{1,2}$, recovering Prop.~\ref{prop:pixel-de}. (Proofs: App.~\ref{sec:app-feature-regression}.)
 % \end{prop}
-\begin{prop}[Feature ridge: prediction and control]\label{prop:feature-de}\label{prop:linfeat_acc_ND}\label{prop:linfeat_gen_err}
+\begin{prop}[Feature ridge: prediction and control; proofs: App.~\ref{sec:app-feature-regression}]\label{prop:feature-de}\label{prop:linfeat_acc_ND}\label{prop:linfeat_gen_err}
 With $\kappa$, $B^F$ and $\mathrm{df}^F$ built from $(\Sigma_F,w^\star)$ and aspect ratio $p/n$,
 \begin{equation}\small
 E_{gen,DE}=\frac{n(\kappa^2B^F_{1,2}+S_\perp+\sigma^2)}{n-\mathrm{df}^F_2}-\sigma^2,
@@ -399,12 +397,12 @@ the mean fitted pixel weight $\bar\beta_{F,\kappa}$ is the realizable weight shr
 V_F(\kappa):=\frac1n(E_{gen,DE}+\sigma^2)\,\underbrace{\operatorname{Tr}\big[\Gram(\Sigma_F+\kappa I)^{-2}\Sigma_F\big]}_{T_F(\kappa):=},
 \label{eq:feature-mean-variance}
 \end{equation}
-Setting $F=I$ gives $\bar\beta_{F,\kappa}=\bar\beta_\kappa$ and $T_F=\mathrm{df}_{1,2}$, recovering Prop.~\ref{prop:pixel-de}. (Proofs: App.~\ref{sec:app-feature-regression}.)
+Setting $F=I$ gives $\bar\beta_{F,\kappa}=\bar\beta_\kappa$ and $T_F=\mathrm{df}_{1,2}$, recovering Prop.~\ref{prop:pixel-de}.
 \end{prop}
 The structure is the same as in pixel ridge, so the interpretation carries over: $N$ is the teacher's alignment with the mean weight, $D$ is that weight's norm plus an inflation, and the unrealizable signal $S_\perp$ simply acts as extra response noise. What changes is what determines the two objects. Prediction sees the feature map only through $\Sigma_F$ and $F\Sigma\bstar$: the whole curve $E_{gen,DE}(\kappa)$, hence the cross-validated $\kappa$ and $R^2_{gen}$, is a function of $(\Sigma_F,F\Sigma\bstar,S,\sigma^2,n)$. Control additionally depends on the Gram $\Gram$ and on the teacher overlap $F\bstar$, (Fig.~\ref{fig:feature}\textbf{A}; Cor.~\ref{cor:mr-summary-statistics}). Thus the statistics governing control generically exceed those governing prediction. They coincide only in special cases, for instance white data $\Sigma=I$, where $\Gram=\Sigma_F$ and $F\bstar=F\Sigma\bstar$ (App.~\ref{sec:app-gauge-fragility}).
 This extra degree of freedom can be seen clearly through the group that transforms feature map without affecting prediction.
-\begin{prop}[Prediction-preserving gauge]\label{prop:gauge}
-For $\Sigma\succ0$ and any orthogonal $Q$ with $Q\Sigma^{1/2}\bstar=\Sigma^{1/2}\bstar$, the map $F\mapsto F\Sigma^{1/2}Q\Sigma^{-1/2}$ preserves $\Sigma_F$ and $F\Sigma\bstar$, hence the joint feature--response covariance, $E_{gen,DE}(\kappa)$ and the DE-based prediction-optimal penalty $\kappa^\star_{gen}$, while changing $\Gram$ and $F\bstar$ and therefore control (Prop.~\ref{prop:mr-gauge}; construction in App.~\ref{sec:app-gauge-fragility}).
+\begin{prop}[Prediction-preserving gauge; proofs: App.~\ref{sec:app-gauge-fragility}]\label{prop:gauge}
+For $\Sigma\succ0$ and any orthogonal $Q$ with $Q\Sigma^{1/2}\bstar=\Sigma^{1/2}\bstar$, the map $F\mapsto F\Sigma^{1/2}Q\Sigma^{-1/2}$ preserves $\Sigma_F$ and $F\Sigma\bstar$, hence the joint feature--response covariance, $E_{gen,DE}(\kappa)$ and the DE-based prediction-optimal penalty $\kappa^\star_{gen}$, while changing $\Gram$ and $F\bstar$ and therefore control (Prop.~\ref{prop:mr-gauge}).
 \end{prop}
 Note, the gauge acts nontrivially on control only when the input is anisotropic: in white data, control error is also invariant to this group.
 Variation of accentuation error grows with anisotropy. Rotating within it moves feature energy from high-variance to low-variance pixel directions at no cost to prediction (Fig.~\ref{fig:feature}\textbf{B-D}): along a continuous path, $E_{gen}$, $R^2_{gen}$ and the selected penalty are exactly constant, while $\operatorname{Tr}(FF^\top)$ grows by four orders of magnitude and $R^2_{acc}$ falls from near one to $-10^{8}$.
