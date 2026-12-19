@@ -38,8 +38,8 @@ Our contributions are:
 \textbf{(i)} a formulation of generalization, self-accentuation and peer review as evaluations of one predictor under three input distributions, with their equal-error sets (ellipsoid, sphere, hyperplane) exposing the dissociation geometrically (Sec.~\ref{sec:setup});
 \textbf{(ii)} deterministic equivalents for pixel-space ridge regression showing that prediction-optimal and control-optimal penalties satisfy different spectral conditions, so cross-validation in anisotropic data and teacher leaves a computable residual control error (Sec.~\ref{sec:pixel});
 \textbf{(iii)} for ridge regression on a fixed linear feature map, a separation of the summary statistics that determine prediction from those that determine control, and a gauge family of feature maps with identical generalization but arbitrarily different control (Sec.~\ref{sec:feature});
-\textbf{(iv)} a response-independent gradient-geometry factor $T_F$ that identifies fragile feature maps, extends to nonlinear networks as a diagnostic, and recovers model ordering in the neuronal control data.
-All statements are proved in the appendix, where we also restates every result in derivation order (App.~\ref{sec:app-main-results}); numerical validation against Monte Carlo accompanies each section. %and natural-image regression
+\textbf{(iv)} a response-independent gradient-geometry factor $T_F$ that identifies fragile feature maps, extends to nonlinear networks as a diagnostic, and recovers model ordering in the neuronal control data (Secs.~\ref{sec:feature},~\ref{sec:nonlinear}).
+All statements are proved in the appendix, where we also restate every result in derivation order (App.~\ref{sec:app-main-results}); numerical validation against Monte Carlo accompanies each section. %and natural-image regression
 
 % \paragraph{Related work.}
 % High-dimensional ridge regression under anisotropic covariance is classical \citep{dobriban2018high,hastie2022surprises}, and deterministic equivalents for its risk are standard \citep{bai2010spectral,couillet2011random}; we use this toolkit but change the evaluation distribution from the training law to a model-generated path. Optimizing inputs against a fitted model is the setting of feature visualization and accentuation \citep{olah2017feature,hamblin2024feature}, adversarial examples and performative prediction; our contribution is a solvable model in which the resulting distribution shift is computed rather than assumed. %Model-based closed-loop neuroscience \citepPW\ supplies the phenomena.
@@ -65,9 +65,9 @@ Classic theory characterizes ridge risk under anisotropic covariance and signal-
     \textbf{B}.
     \textbf{I}.~Two models predict held-out natural-image responses equally well.
     \textbf{II}.~Their accentuations from the same seed differ visibly.
-    \textbf{III}.~When each model evaluated on the other's images (\textit{peer review}), the weak controller (RN50) tracks neuronal responses on the strong controller's (RN50-robust) images but its own images barely modulate the neuron. % Only RN50-robust modulates the neuron.
+    \textbf{III}.~When each model is evaluated on the other's images (\textit{peer review}), the weak controller (RN50) tracks neuronal responses on the strong controller's (RN50-robust) images but its own images barely modulate the neuron. % Only RN50-robust modulates the neuron.
     \textbf{C}.~Two linear students of a linear teacher (a disk-shaped weight on van~Hateren images), weight differing along low-variance image directions, reproduce I--III qualitatively.
-    \textbf{D}.~Prediction on natural data hides weight error in small variance dim; the accentuation path exposes the hidden Euclidean difference.
+    \textbf{D}.~Prediction on natural data hides weight error in low-variance dimensions; the accentuation path exposes the hidden Euclidean difference.
     Methods: Apps.~\ref{sec:app-methods-neural-data},~\ref{sec:app-methods-toy}.}
     %Details: App.~\ref{sec:app-methods-neural-data} (neurons), App.~\ref{sec:app-methods-toy} (linear model).}
     \label{fig:phenomena}
@@ -75,7 +75,7 @@ Classic theory characterizes ridge risk under anisotropic covariance and signal-
 \end{figure}
 
 
-\citetPW   used the following closed-loop paradigm (Fig.~\ref{fig:phenomena}, top): responses of visual cortical sites (V3/V4--IT, 25 sites in 5 macaques) to $\sim$1000 naturalistic images were recorded; for each site, ten encoding models were fit by ridge regression on the top 750 PCs of features from ten deep network backbones, with penalty and layer chosen by cross-validation per site; using \emph{feature accentuation} \citep{hamblin2024feature}, each model optimized an image using a variant of gradient ascent, and then synthesized images that drive its own prediction to eleven target levels from ten seed images (Fig.~\ref{fig:phenomena}\textbf{A}); and the images were presented to the same sites in the \textit{control session}. The control is successful if the proposed images evoked neural activations as predicted (data and models: Apps.~\ref{sec:app-methods-neural-data},~\ref{sec:app-methods-models}). Three observations motivate this paper.
+\citetPW   used the following closed-loop paradigm (Fig.~\ref{fig:phenomena}\textbf{A,\ B}): responses of visual cortical sites (V3/V4--IT, 25 sites in 5 macaques) to $\sim$1000 naturalistic images were recorded; for each site, ten encoding models were fit by ridge regression on the top 750 PCs of features from ten deep network backbones, with penalty and layer chosen by cross-validation per site; using \emph{feature accentuation} \citep{hamblin2024feature}, each model optimized an image using a variant of gradient ascent, and then synthesized images that drive its own prediction to eleven target levels from ten seed images (Fig.~\ref{fig:phenomena}\textbf{A}); and the images were presented to the same sites in the \textit{control session}. The control is successful if the proposed images evoked neural activations as predicted (data and models: Apps.~\ref{sec:app-methods-neural-data},~\ref{sec:app-methods-models}). Three observations motivate this paper.
 
 \paragraph{Similar prediction, divergent control.}
 The trained models were tightly matched on held-out natural images (Fig.~\ref{fig:phenomena}\textbf{B.I}), yet the slope and correlation between predicted and measured responses to their own accentuated images varied widely across models, with far larger spread than on natural images. Many models reached their target \emph{predicted} response by adding texture and high-spatial-frequency structure that left the neuron largely unmoved (Fig.~\ref{fig:phenomena}\textbf{B.II}).
@@ -86,7 +86,7 @@ Presenting model A's images to model B (``peer review'', Fig.~\ref{fig:phenomena
 \paragraph{Control tracks input-gradient structure.}
 Across the 250 site--model pairs, control success is predicted by the spectral profile of the model's input gradient $\nabla_\x f$: models whose gradients concentrate power at low spatial frequencies, like natural images, control better. The two adversarially trained models are the strongest controllers, but the association persists without them \citepPW. Recent work shows consistent evidence in perception: robustified networks steer human category percepts with small perturbations where standard networks cannot \citep{gaziv2023strongPreciseModulation}.
 
-These phenomena are puzzling at first glance, but linear models on natural images reproduce all three observations (Fig.~\ref{fig:phenomena}\textbf{C}). We construct the bad controller to deviate from the teacher along the lowest-variance, high-spatial-frequency directions of the image covariance, the good controller to deviate mildly along mid-band PCs; then matched prediction, diverse accentuations, unequal control and good peer review all follow. Dissecting this idealistic set up, the rest of the paper explains why \textit{finite-sample} regression on \textit{noisy responses} produces such errors, why \textit{cross-validation does not remove them}, and how \textit{feature maps} can amplify the dissociation.
+These phenomena are puzzling at first glance, but linear models on natural images reproduce all three observations (Fig.~\ref{fig:phenomena}\textbf{C}). We construct the bad controller to deviate from the teacher along the lowest-variance, high-spatial-frequency directions of the image covariance, the good controller to deviate mildly along mid-band PCs; then matched prediction, diverse accentuations, unequal control and good peer review all follow. Dissecting this idealized setup, the rest of the paper explains why \textit{finite-sample} regression on \textit{noisy responses} produces such errors, why \textit{cross-validation does not remove them}, and how \textit{feature maps} can amplify the dissociation.
 
 % These phenomena are puzzling at first glance, though we show, linear models on natural images can reproduce all three observations (\red{
 % bottom, Fig.~\ref{fig:phenomena}}).
@@ -146,7 +146,7 @@ Generalization error is $E_{gen}=\Delta^\top\Sigma\Delta$: the error in weight $
 % \qquad
 % \frac{E_{acc}}{S}=\Big(\frac{z}{1+z}\Big)^2,\quad R^2_{acc}=1-z^2,\quad \mathrm{slope}_{acc}=\frac{1}{1+z},
 % \end{equation}
-Accentuation instead probes the weight along a single direction: At the point $\x=\alpha\bhat$ of its own path, the student predicts $\alpha\,{\bhat}^\top\bhat$ while the noiseless teacher responds with $\alpha\,{\bhat}^\top\bstar$, so the slope of true on predicted response is a ratio of two inner products,
+Accentuation instead probes the weight along a single direction: at the point $\x=\alpha\bhat$ of its own path, the student predicts $\alpha\,{\bhat}^\top\bhat$ while the noiseless teacher responds with $\alpha\,{\bhat}^\top\bstar$, so the slope of true on predicted response is a ratio of two inner products,
 \begin{equation}\small
 \mathrm{slope}_{acc}
 =\frac{\textcolor{predgreen}{N}}{\textcolor{fitpurple}{D}},
@@ -159,12 +159,12 @@ Accentuation instead probes the weight along a single direction: At the point $\
 \end{equation}
 The alignment \textcolor{predgreen}{$N$} is the gain the neuron actually delivers along the path, and the squared norm \textcolor{fitpurple}{$D$} is the gain the model claims. For $N>0$, $D<N$ means under-prediction ($\mathrm{slope}_{acc}>1$), $D=N$ perfect calibration, and $D>N$ over-prediction ($\mathrm{slope}_{acc}<1$). The relative overshoot of the predicted gain, $z_{acc}:=D/N-1$, measures the deviation from calibration; the other metrics are solely determined by $z$, $E_{acc}/S=(z/(1+z))^2$ and $R^2_{acc}=1-z^2$, so that $R^2_{acc}$ turns negative once $D>2N$, e.g. when the model's accentuated images leave the neuron largely unmoved.
 
-\paragraph{Weight space iso-error geometry}
+\paragraph{Weight space iso-error geometry.}
 The three evaluation distributions induce diverse iso-error geometries in the space of student weights (Table~\ref{tab:evaluation-metrics}; Prop.~\ref{prop:mr-iso-geometry}; Fig.~\ref{fig:geometry}).
 \textbf{Prediction: ellipsoids.} The equal-$E_{gen}$ sets are ellipsoids centered on $\bstar$ with semi-axis $\sqrt{E_{gen}/s_k}$ along $\uvec_k$, hence elongated along low-variance axes, where large weight errors are cheap.
 \textbf{Control: spheres.} The equal-$z_{acc}$ sets are Euclidean spheres whose diameter joins $0$ and $(1+z)\bstar$; the diameter encodes the error directly, and zero-error students live on the sphere through $\bstar$ at $z=0$, not only at $\bstar$ itself.
 \textbf{Peer review: hyperplanes.} The equal-$z_{peer}$ sets are hyperplanes normal to the generator $\bprime$, so a peer reviewer is judged only on its component along the peer's path.
-A student can sit deep inside a small prediction ellipsoid, lie on a huge control sphere, and still lie on the zero-error hyperplane of a good generator: this is exactly the configuration of Fig.~\ref{fig:phenomena}\textbf{C}, and it can be made arbitrarily extreme by adding weight along a direction with $s_k\to0$ (Exp .~\ref{ex:mr-dissociation}).
+A student can sit deep inside a small prediction ellipsoid, lie on a huge control sphere, and still lie on the zero-error hyperplane of a good generator: this is exactly the configuration of Fig.~\ref{fig:phenomena}\textbf{C}, and it can be made arbitrarily extreme by adding weight along a direction with $s_k\to0$ (Ex.~\ref{ex:mr-dissociation}).
 
 
 The remaining question is therefore not whether the dissociation is possible but when \emph{learning} produces it. We study three ingredients: finite-sample regression on noisy responses, the choice of regularization, and the feature map through which the gradient reaches the pixels. % We take them in turn.
@@ -183,7 +183,7 @@ Ridge regression in pixel space, $\bhat=\arg\min_\beta\frac1n\|X\beta-\mathbf y\
 \label{eq:ridge}
 \end{equation}
 % Since ridge penalizes weight in low-variance directions, one might expect it to remove these control-vulnerable weight components. We ask whether such risk survives the regularization, even with cross-validated penalty.
-Since ridge penalizes weight in low-variance directions, one might expect it to remove these control-vulnerable components. We ask whether such control risk survive a cross-validated penalty.
+Since ridge penalizes weight in low-variance directions, one might expect it to remove these control-vulnerable components. We ask whether such control risk survives a cross-validated penalty.
 
 \paragraph{The ridge path through the two landscapes.}
 The question has a geometric answer (Fig.~\ref{fig:geometry}). For a given training set, varying $\lambda$ in Eq.~\ref{eq:ridge} traces a path $\bhat(\lambda)$ in weight space from the least-squares or minimum-norm solution at $\lambda\to0$ to the origin at $\lambda\to\infty$. Response noise and the random design scatter the fitted weight in a cloud around its mean. Ideally, cross-validation selects the point where the path is tangent to the smallest reachable prediction ellipsoid; whereas minimal control error asks where the path crosses the $z=0$ sphere $D=N$; in general these two points do not coincide. The analysis below makes this geometric picture quantitative.
@@ -193,7 +193,7 @@ The question has a geometric answer (Fig.~\ref{fig:geometry}). For a given train
 \paragraph{Toolkit.}
 We use deterministic equivalents (DEs) in the proportional limit $d/n\to\gamma$ \citep{dobriban2018high,hastie2022surprises}. They replace functions of the empirical covariance $\hat\Sigma$ by deterministic functions of the population covariance $\Sigma$, e.g. $\hat\Sigma(\hat\Sigma+\lambda I)^{-1}\asymp\Sigma(\Sigma+\kappa I)^{-1}$, where the finite-sample randomness is absorbed into an effective penalty $\kappa(\lambda)\ge\lambda$, the unique positive root of $\kappa-\lambda=\frac{\kappa}{n}\operatorname{Tr}[\Sigma(\Sigma+\kappa I)^{-1}]$, one-to-one in $\lambda$ (App.~\ref{sec:app-de-toolkit}).
 %Applied to Eq.~\ref{eq:ridge}, the DE says that the signal term concentrates around a \emph{mean fitted weight}, i.e. the teacher $\bstar$ shrunk mode by mode,
-Applied to ridge fit in Eq.~\ref{eq:ridge}, one find that the mean fitted weight $\E_{X,\eta}[\bhat]$ is equivalent to the teacher $\bstar$ shrunken mode by mode,
+Applied to the ridge fit in Eq.~\ref{eq:ridge}, one finds that the mean fitted weight $\E_{X,\eta}[\bhat]$ is equivalent to the teacher $\bstar$ shrunken mode by mode,
 \begin{equation}
 \bar\beta_\kappa:=\Sigma(\Sigma+\kappa I)^{-1}\bstar=\sum_k\frac{s_k}{s_k+\kappa}\,b_k\uvec_k ,
 \label{eq:pixel-mean-weight}
@@ -256,23 +256,23 @@ V_{\rm pix}(\kappa)=\frac{\mathrm{df}_{1,2}(\kappa)}{n}\big(E_{gen,DE}+\sigma^2\
 \end{prop}
 $E_{gen}$ recovers the classical in-distribution generalization error \citep{dobriban2018high,hastie2022surprises}. The two control statistics $N,D$ have a plain meaning. $N$ is the alignment of the teacher with the mean fitted weight, and the first term of $D$ is the squared norm of mean weight $\bar\beta_\kappa$; both are set by the teacher and the shrinkage alone, and since each factor $s_k/(s_k+\kappa)$ lies in $[0,1]$ they are ordered $\|\bstar\|^2\ge B_{1,1}\ge B_{2,2}$ (Eq.~\ref{eq:app-spectral-inequalities}), so the mean weight \emph{under}-predicts on its own path ($D<N$, $\mathrm{slope}_{acc}>1$). The second term of $D$ is the key issue. $V_{\rm pix}$ summarizes how limited data $n$, response noise $\sigma^2$ and prediction error $E_{gen}$ jointly inflate the student norm, amplified by the spectral susceptibility $\mathrm{df}_{1,2}=\sum_ks_k/(s_k+\kappa)^2$, which counts the number of modes near the regularization threshold $\kappa$.
 Inflation enlarges $D$ without changing $N$, so the student can \emph{over}-predict: $\mathrm{slope}_{acc}=N/D$ drops below one, and $z=D/N-1$ can grow until $R^2_{acc}=1-z^2$ turns negative.
-Note, $V$ is not necessarily bad for control: at the $\kappa$ where $B_{1,1}=B_{2,2}+V_{\rm pix}$, i.e. the inflation replenishes the norm lost to shrinkage, so $\mu_N=\mu_D$ and control is perfect at leading order (the valley in Fig.~\ref{fig:pixel}\textbf{B}).
+Note, $V$ is not necessarily bad for control: at the $\kappa$ where $B_{1,1}=B_{2,2}+V_{\rm pix}$, i.e. the inflation replenishes the norm lost to shrinkage, $\mu_N=\mu_D$ and control is perfect at leading order (the valley in Fig.~\ref{fig:pixel}\textbf{B}).
 This is generally not where cross-validation lands, as the next proposition shows.
 %that, for a natural-image spectrum, accumulates over thousands of weakly constrained high-frequency modes
 
 \begin{prop}[Prediction-optimal and control-optimal penalties differ; proofs: App.~\ref{sec:app-optimal-regularization}]\label{prop:pixel-tuning}
-Among admissible values of $\kappa$, let $\kappa_{\rm gen}^{\star}$ be an
-interior differentiable minimizer of $E_{\rm gen,DE}$, and let
-$\kappa_{\rm acc}^{\star}$ be a zero of the leading control error,
+Among admissible values of $\kappa$, let $\kappa_{gen}^{\star}$ be an
+interior differentiable minimizer of $E_{gen,DE}$, and let
+$\kappa_{acc}^{\star}$ be a zero of the leading control error,
 equivalently satisfying $\mu_D=\mu_N$. They satisfy
 \begin{align}\small
-E_{\rm gen,DE}+\sigma^2
+E_{gen,DE}+\sigma^2
 &=n\kappa\frac{B_{2,3}}{\mathrm{df}_{2,3}},
-&&(\kappa=\kappa_{\rm gen}^{\star};\ \text{prediction stationarity}),
+&&(\kappa=\kappa_{gen}^{\star};\ \text{prediction stationarity}),
 \label{eq:gen_optim_reg_cond}\\
-E_{\rm gen,DE}+\sigma^2
+E_{gen,DE}+\sigma^2
 &=n\kappa\frac{B_{1,2}}{\mathrm{df}_{1,2}},
-&&(\kappa=\kappa_{\rm acc}^{\star};\ \text{zero leading control error}).
+&&(\kappa=\kappa_{acc}^{\star};\ \text{zero leading control error}).
 \label{eq:acc_optim_reg_cond1}
 \end{align}
 % An interior minimizer of $E_{gen,DE}$ and a zero of the leading control error satisfy, respectively,
@@ -283,14 +283,14 @@ E_{\rm gen,DE}+\sigma^2
 % \quad\text{(control)},
 % \label{eq:acc_optim_reg_cond1}
 % \end{equation}
-Further, at the prediction optimum $\kappa_{\rm gen}^{\star}$ the control error is
+Further, at the prediction optimum $\kappa_{gen}^{\star}$ the control error is
 \begin{equation}\small
 z^{(0)}_{acc,CV}=\frac{\kappa\,\mathrm{df}_{1,2}}{B_{1,1}}
 \left(\frac{B_{2,3}}{\mathrm{df}_{2,3}}-\frac{B_{1,2}}{\mathrm{df}_{1,2}}\right)_{\kappa=\kappa^\star_{gen}} .
 \label{eq:pixel-zacc-cv}
 \end{equation}
 \end{prop}
-Geometrically, along the ridge path (Fig.~\ref{fig:geometry}), $\kappa_{\rm gen}^{\star}$ lands at the tangency with the prediction ellipsoid and $\kappa_{\rm acc}^{\star}$ at its crossing of the control sphere.
+Geometrically, along the ridge path (Fig.~\ref{fig:geometry}), $\kappa_{gen}^{\star}$ lands at the tangency with the prediction ellipsoid and $\kappa_{acc}^{\star}$ at its crossing of the control sphere.
 Both conditions equate the noisy prediction risk to $n\kappa$ times a spectral-band average of the teacher's per-mode power $b_k^2$, but the two bands sit at different places (Fig.~\ref{fig:app-tuning-kernels}). The control kernel $s_k/(s_k+\kappa)^2$ is a bump centered at $s_k=\kappa$, symmetric on a log axis; the prediction kernel $s_k^2/(s_k+\kappa)^3$ is the same bump multiplied by the shrinkage factor $s_k/(s_k+\kappa)$, which shifts it up to $s_k\approx2\kappa$ and suppresses its low-variance side.
 % \red{Each kernel is a $\kappa$-sensitivity: the control condition asks which modes' shrinkage $s_k/(s_k+\kappa)$ changes as $\kappa$ moves, since that sets the mean weight $\bar\beta_\kappa$ and $N$, whereas prediction stationarity asks which modes' \emph{squared} shrinkage changes, since that sets $E_{gen}$.}
 Consequently $z^{(0)}_{acc,CV}$ compares the teacher power around $2\kappa$ with that around $\kappa$.
@@ -302,8 +302,8 @@ For \textit{an anisotropic spectrum and a structured teacher} the averages diffe
 % Eq.~\ref{eq:pixel-zacc-cv} is the distance along the path between its tangency with the prediction ellipsoid and its crossing of the control sphere.
 %The gap is multiplied by $\kappa\,\mathrm{df}_{1,2}$, i.e. by the number of modes near the regularization edge.
 
-Over the noise--regularization plane for natural images (Fig.~\ref{fig:pixel}\textbf{A--C}), the DE results track Monte Carlo except at very low noise or regularization (Fig.~\ref{fig:supp-pixel-de-mc}). Prediction error forms a broad valley around \(\kappa_{\rm gen}^{\star}\); the leading-order control error drops to zero at \(\kappa_{\rm acc}^{\star}\), producing a sharp cusp on the log-error scale (Fig.~\ref{fig:pixel}\textbf{D}). %Prediction- and control-optimal penalties form two distinct valleys, the $E_{acc}$ valley a sharp cusp. 
-At low noise, $\kappa^\star_{\rm gen}$ is also benign to control; as noise grows it approaches and crosses the $R^2_{acc}=0$ cliff, and control fails catastrophically. % tightened
+Over the noise--regularization plane for natural images (Fig.~\ref{fig:pixel}\textbf{A--C}), the DE results track Monte Carlo except at very low noise or regularization (Fig.~\ref{fig:supp-pixel-de-mc}). Prediction error forms a broad valley around \(\kappa_{gen}^{\star}\); the leading-order control error drops to zero at \(\kappa_{acc}^{\star}\), producing a sharp cusp on the log-error scale (Fig.~\ref{fig:pixel}\textbf{D,\ E}). %Prediction- and control-optimal penalties form two distinct valleys, the $E_{acc}$ valley a sharp cusp. 
+At low noise, $\kappa^\star_{gen}$ is also benign to control; as noise grows it approaches and crosses the $R^2_{acc}=0$ cliff, and control fails catastrophically (Fig.~\ref{fig:pixel}\textbf{F}). % tightened
 % We visualize the landscape of prediction and control error over the noise-regularization plane ($\sigma^2,\kappa$), for regression on natural images (Fig.~\ref{fig:pixel}A-C).
 % Our DE formula generally well tracks the Monte Carlo estimate of the error (Fig.~\ref{fig:supp-pixel-de-mc}), where deviation from leading DE occurs only at very low noise or low regularization cases.
 % The prediction-optimal and control-optimal penalties form two distinct valleys, where the $E_{acc}$ valley is a cusp and much sharper than $E_{gen}$.
@@ -324,10 +324,10 @@ Peer review evaluates $\bhat$ on the path of a peer $\bprime$, so the roles of $
 R^{2,(0)}_{peer}=1-\Big(1-\frac{B_{2,2}}{B_{1,1}}\Big)^2\in(0,1],
 \label{eq:peer-de}
 \end{equation}
-using $B_{1,1}\ge B_{2,2}$ (Eq.~\ref{eq:app-spectral-inequalities}). Note, on the leading order, the peer slope is never below one, i.e. the \textit{student under-predicts the teacher on its peer's path}, and the peer $R^2$ is non-negative and degrades gracefully with noise through the selected $\kappa$. In contrast, on the self-generated path the norm inflation $V_{\rm pix}$ of Eq.~\ref{eq:pixel-de} adds to $D$ but not to $N$:
+using $B_{1,1}\ge B_{2,2}$ (Eq.~\ref{eq:app-spectral-inequalities}). Note, on the leading order, the peer slope is never below one, i.e. the \textit{student under-predicts the teacher on its peer's path}, and the peer $R^2$ is non-negative and degrades gracefully with noise through the selected $\kappa$. In contrast, on the self-generated path the norm inflation $V_{\rm pix}$ of Eq.~\ref{eq:pixel-de} adds to $D$ but not to $N$,
 %in terms of $z=D/N-1$, $z_{acc}\asymp z_{peer}+V_{\rm pix}/B_{1,1}$ with $z_{peer}=B_{2,2}/B_{1,1}-1\le0$,
 so the student over-predicts the teacher ($\mathrm{slope}_{acc}=N/D<1$), and $z_{acc}$ can grow without bound, driving $R^2_{acc}$ negative.
-The sign differences in neural data confirm this leading order picture: in \citetPW, peer-review scores between pairs of models have $R^2=0.04,[-0.06,0.10]$, $\mathrm{slope}=1.35,[1.14,1.59]$ (median, [IQR], $n=90$), whereas self-evaluation scores have $R^2=-4.17,[-4.59,-3.51]$, $\mathrm{slope}=0.38,[0.33,0.42]$ ($n=10$; App.~\ref{sec:app-ext-peer}, analysis in App.~\ref{sec:app-methods-peer}). % stats test between the two \todo
+The sign differences in neural data are consistent with this leading-order picture: in \citetPW, peer-review scores between pairs of models have $R^2=0.04,[-0.06,0.10]$, $\mathrm{slope}=1.35,[1.14,1.59]$ (median, [IQR], $n=90$), whereas self-evaluation scores have $R^2=-4.17,[-4.59,-3.51]$, $\mathrm{slope}=0.38,[0.33,0.42]$ ($n=10$; App.~\ref{sec:app-ext-peer}, analysis in App.~\ref{sec:app-methods-peer}). % stats test between the two \todo
 Note, in simplistic pixel space peer review, the slope and $R^2$ are symmetric between models ($A\leftarrow B$ or $B\leftarrow A$). In practice the students are fitted to the same recordings through different feature maps; the review score then becomes asymmetric, and the evaluator can recognize its own noise in the generator's path only to the extent that the two maps route noise into the same pixel directions (Sec.~\ref{sec:feature}; App.~\ref{sec:app-peer-shared}).
 % Peer review measures only the shared shrinkage bias: at leading order it is never negative, degrades gracefully with noise, and is symmetric between the two fits. Self-evaluation instead carries the estimator's own Euclidean noise energy through Eq.~\ref{eq:pixel-de}, so $z_{acc}$ grows without bound with $\sigma^2/n$ and $R^2_{acc}$ becomes arbitrarily negative. A student can therefore track a peer's path while failing on its own, which is the linear form of Fig.~\ref{fig:phenomena}C.
 % The asymmetry between a strong and a weak generator in the data arises when the two differ in their feature maps (Sec.~\ref{sec:feature}); %and measured responses along a barely modulated path add trial noise that no evaluator can explain, which is why even the peer scores of a weak generator's images are poor.
@@ -351,7 +351,7 @@ Note, in simplistic pixel space peer review, the slope and $R^2$ are symmetric b
 \section{Linear feature ridge: effect of gradient geometry} %the map decides what reaches the gradient
 \label{sec:feature}
 
-Pixel regression explains why one student fails; it cannot explain why ten equally predictive backbones fail differently. We idealize a backbone as a fixed linear map $F\in\R^{p\times d}$, fit $\hat w$ by ridge on features $F\x$, and accentuate along the pixel gradient $\bhat=F^\top\hat w$. Let $\Sigma_F:=F\Sigma F^\top$ be the feature covariance and $\GramDef$ the Euclidean feature Gram. The best realizable feature weight and its irreducible error are $w^\star=\Sigma_F^\dagger F\Sigma\bstar$ and $S_\perp=S-{w^\star}^\top \Sigma_F w^\star$ (App.~\ref{lem:mr-feature-weights}).
+Pixel regression explains why one student fails; it cannot explain why ten equally predictive backbones fail differently. We idealize a backbone as a fixed linear map $F\in\R^{p\times d}$, fit $\hat w$ by ridge on features $F\x$, and accentuate along the pixel gradient $\bhat=F^\top\hat w$. Let $\Sigma_F:=F\Sigma F^\top$ be the feature covariance and $\GramDef$ the Euclidean feature Gram. The best realizable feature weight and its irreducible error are $w^\star=\Sigma_F^\dagger F\Sigma\bstar$ and $S_\perp=S-{w^\star}^\top \Sigma_F w^\star$ (Lem.~\ref{lem:mr-feature-weights}).
 
 % \begin{prop}[Feature ridge: prediction and control]\label{prop:feature-de}\label{prop:linfeat_acc_ND}\label{prop:linfeat_gen_err}
 % With $\kappa$, $B^F$ and $\mathrm{df}^F$ built from $(\Sigma_F,w^\star)$ and aspect ratio $p/n$, the mean fitted pixel weight is the realizable weight shrunk in feature space and back-projected, and the norm inflation carries a map-dependent \emph{gradient-geometry factor} $T_F$:
@@ -382,7 +382,7 @@ E_{gen,DE}=\frac{n(\kappa^2B^F_{1,2}+S_\perp+\sigma^2)}{n-\mathrm{df}^F_2}-\sigm
 \qquad
 N_{DE}={\bstar}^\top\bar\beta_{F,\kappa},
 \qquad
-D_{DE}=\|\bar\beta_{F,\kappa}\|^2+V_F(\kappa).
+D_{DE}=\|\bar\beta_{F,\kappa}\|^2+V_F(\kappa),
 \label{eq:feature-de}
 \end{equation}
 where
@@ -393,13 +393,13 @@ the mean fitted pixel weight $\bar\beta_{F,\kappa}$ is the realizable weight shr
 % V_F(\kappa):=\frac{E_{gen,DE}+\sigma^2}{n}\,T_F(\kappa),
 % \,
 % T_F(\kappa):=\operatorname{Tr}\big[\Gram(\Sigma_F+\kappa I)^{-2}\Sigma_F\big].
-V_F(\kappa):=\frac1n(E_{gen,DE}+\sigma^2)\,\underbrace{\operatorname{Tr}\big[\Gram(\Sigma_F+\kappa I)^{-2}\Sigma_F\big]}_{T_F(\kappa):=},
+V_F(\kappa):=\frac1n(E_{gen,DE}+\sigma^2)\,\underbrace{\operatorname{Tr}\big[\Gram(\Sigma_F+\kappa I)^{-2}\Sigma_F\big]}_{T_F(\kappa):=}.
 \label{eq:feature-mean-variance}
 \end{equation}
 Setting $F=I$ gives $\bar\beta_{F,\kappa}=\bar\beta_\kappa$ and $T_F=\mathrm{df}_{1,2}$, recovering Prop.~\ref{prop:pixel-de}.
 \end{prop}
 The structure is the same as in pixel ridge, so the interpretation carries over: $N$ is the teacher's alignment with the mean weight, $D$ is that weight's norm plus an inflation, and the unrealizable signal $S_\perp$ simply acts as extra response noise. What changes is what determines the two objects. Prediction sees the feature map only through $\Sigma_F$ and $F\Sigma\bstar$: the whole curve $E_{gen,DE}(\kappa)$, hence the cross-validated $\kappa$ and $R^2_{gen}$, is a function of $(\Sigma_F,F\Sigma\bstar,S,\sigma^2,n)$. Control additionally depends on the Gram $\Gram$ and on the teacher overlap $F\bstar$, (Fig.~\ref{fig:feature}\textbf{A}; Cor.~\ref{cor:mr-summary-statistics}). Thus the statistics governing control generically exceed those governing prediction. They coincide only in special cases, for instance white data $\Sigma=I$, where $\Gram=\Sigma_F$ and $F\bstar=F\Sigma\bstar$ (App.~\ref{sec:app-gauge-fragility}).
-This extra degree of freedom can be seen clearly through the group that transforms feature map without affecting prediction.
+This extra degree of freedom can be seen through the group that transforms the feature map without affecting prediction.
 \begin{prop}[Prediction-preserving gauge; proofs: App.~\ref{sec:app-gauge-fragility}]\label{prop:gauge}
 For $\Sigma\succ0$ and any orthogonal $Q$ with $Q\Sigma^{1/2}\bstar=\Sigma^{1/2}\bstar$, the map $F\mapsto F\Sigma^{1/2}Q\Sigma^{-1/2}$ preserves $\Sigma_F$ and $F\Sigma\bstar$, hence the joint feature--response covariance, $E_{gen,DE}(\kappa)$ and the DE-based prediction-optimal penalty $\kappa^\star_{gen}$, while changing $\Gram$ and $F\bstar$ and therefore control (Prop.~\ref{prop:mr-gauge}).
 \end{prop}
@@ -459,7 +459,7 @@ Held-out accuracy measures only the sum of (i) and (ii), and is blind to (iv) an
 % \textbf{D}~Pearson correlation ($-r$) between site-centered control slope and seven raw $\log_{10}$ predictors: held-out MSE, the gradient-geometry trace $T_\phi(\kappa)$, exact-local $V_\phi$, and neighborhood $V_\phi$ at four scales.
 % Control slope was mean-subtracted within site using all ten models; predictors remained raw. Markers denote 10/9/8/7-model subsets (all / no untrained AlexNet / no robust models (CLIPAG,RN50-robust) / neither), and stars indicate raw two-sided Pearson $p<0.05$. All estimators and scales: App.~\ref{sec:app-ext-nonlinear}.
 Published preprocessed data of \citetPW.
-\textbf{A}.~Held-out natural-image MSE in the control session ($E_{\mathrm{val}}\approx E_{\mathrm{gen}}+\sigma^2$).
+\textbf{A}.~Held-out natural-image MSE in the control session ($E_{val}\approx E_{gen}+\sigma^2$).
 \textbf{B}.~Slope of observed-over-predicted responses to accentuated stimuli. \textbf{A,\ B}: mean over 25 sites (bars), sites (dots), $\pm1$ SE.
 \textbf{C}.~Raw $\log_{10}V_\phi$ ($16/255$ neighborhood) against control slope with each site's ten-model mean removed (Pearson $r=-0.56$, 250 site--model pairs).
 \textbf{D}.~Pearson $-r$ between site-centered control slope and seven raw $\log_{10}$ predictors (held-out MSE, $T_\phi(\kappa)$, exact-local and neighborhood $V_\phi$ at four scales) for 10/9/8/7-model subsets (all / no untrained AlexNet / no robust models / neither); stars: raw two-sided $p<0.05$. All estimators: App.~\ref{sec:app-ext-nonlinear}.} %without multiple-comparison correction
@@ -468,24 +468,24 @@ Published preprocessed data of \citetPW.
 \end{figure}
 
 \vspace{-7pt}
-\section{Nonlinear feature ridge: a generalized diagnostic for DNN}
+\section{Nonlinear feature ridge: a generalized diagnostic for DNNs}
 \label{sec:nonlinear}
 % Prop.~\ref{prop:feature-de} shows
-For linear feature,  $V_F$ is the main culprit of accentuation error. For nonlinear features $\phi$, is there an analogous quantity that preludes control failure?
-Viewing a nonlinear feature map $\phi$ as locally linear, we use its Jacobian $J_\phi(x)$ to replace $F$ in Eq.~\ref{eq:TF},
+For linear features, $V_F$ is the main culprit of accentuation error. For nonlinear features $\phi$, is there an analogous quantity that preludes control failure?
+Viewing a nonlinear feature map $\phi$ as locally linear, we use its Jacobian $J_\phi(\x)$ to replace $F$ in Eq.~\ref{eq:TF},
 % For a nonlinear feature map $\phi$ with Jacobian $J_\phi(x)$ and natural-image feature covariance eigenpairs $(s_k,v_k)$, replacing $F$ by the local Jacobian gives
 \begin{equation}\small
-T_\phi(x,\kappa)=\sum_k\frac{s_k}{(s_k+\kappa)^2}\,\|J_\phi(x)^\top v_k\|^2,
+T_\phi(\x,\kappa)=\sum_k\frac{s_k}{(s_k+\kappa)^2}\,\|J_\phi(\x)^\top v_k\|^2,
 \qquad
-V_\phi:=\frac{E_{val}}{n}\,\E_x\big[T_\phi(x,\kappa)\big],
+V_\phi:=\frac{E_{val}}{n}\,\E_\x\big[T_\phi(\x,\kappa)\big],
 \label{eq:Tphi}
 \end{equation}
-where $(s_k,v_k)$ is the eigenpairs of feature covariance on natural-images, and $J_\phi(x)^\top v_k=\nabla_x[v_k^\top\phi(x)]$ is the pixel gradient of feature PC $k$, obtainable by one backward pass per PC, and $V_\phi$ mirrors the norm inflation $V_F$ of Eq.~\ref{eq:feature-mean-variance} with $E_{val}\approx E_{gen}+\sigma^2$.
+where $(s_k,v_k)$ are the eigenpairs of the feature covariance on natural images, and $J_\phi(\x)^\top v_k=\nabla_\x[v_k^\top\phi(\x)]$ is the pixel gradient of feature PC $k$, obtainable by one backward pass per PC, and $V_\phi$ mirrors the norm inflation $V_F$ of Eq.~\ref{eq:feature-mean-variance} with $E_{val}\approx E_{gen}+\sigma^2$.
 Since an accentuation path travels far from the seed, we also evaluate smoothed versions in which the Jacobian is averaged, or the squared gradient is averaged, over a Gaussian neighborhood of the seed at pixel-noise scales from $0.5/255$ to $16/255$ (App.~\ref{sec:app-nonlinear-diagnostic}).
 % This is exact for linear $\phi$ and a theory-motivated diagnostic for nonlinear networks. %, where $s_k=g_k^\top\Sigma g_k$ no longer holds.
 %For linear $\phi$ this is exact; for a network it is a diagnostic motivated by the theory, because the identity $s_k=g_k^\top\Sigma g_k$ that made $T_F$ a ratio of gradient energies no longer holds.
 
-We computed these quantities for all 250 site--model pairs (App.~\ref{sec:app-methods-nonlinear}), with $\kappa$ set by each model's cross-validated penalty and feature spectrum, average over the ten seed images, and $E_{val}$ the held-out error of the control session. Because sites differ greatly in controllability, {we subtract each site's mean from the control outcome and correlate this residual with the predictors in log10 (Pearson $r$; Fig.~\ref{fig:nonlinear-biological-validation}\textbf{C,\ D})}. Held-out error carries essentially no ordering information ({$r=0.02$} with control slope, {$-0.04$} with control error, across the nine trained models), whereas exact-local $V_\phi$ reaches {$r=-0.58$ and $+0.40$}; the trace $T_\phi$ alone does {as well ($-0.61$, $+0.43$)}, so the ordering mainly comes from gradient geometry. Among the seven conventionally trained models the slope association is weaker but same-signed ({$r\approx-0.15$ to $-0.17$}): the two adversarially trained models are the strongest controllers and have by far the smallest $T_\phi$, which offers a mechanism for why robustified networks also steer human percepts \citep{gaziv2023strongPreciseModulation}. {Neighborhood smoothing ($16/255$) keeps more of the ordering without the robust models ($r=-0.25$ vs.\ $-0.05$ for exact-local $V_\phi$ over eight models).} Thus, the gradient-geometry factor of linear feature maps carries over to deep networks, ranking equally predictive encoding models by \textit{in vivo} control where held-out accuracy cannot. %; the rankings are descriptive, not predictions of absolute control error.% (models repeated within sites)  .
+We computed these quantities for all 250 site--model pairs (App.~\ref{sec:app-methods-nonlinear}), with $\kappa$ set by each model's cross-validated penalty and feature spectrum, averaged over the ten seed images, and $E_{val}$ the held-out error of the control session. Because sites differ greatly in controllability, {we subtract each site's mean from the control outcome and correlate this residual with the predictors in $\log_{10}$ (Pearson $r$; Fig.~\ref{fig:nonlinear-biological-validation}\textbf{C,\ D})}. Held-out error carries essentially no ordering information (Fig.~\ref{fig:nonlinear-biological-validation}\textbf{A,\ B}; {$r=0.02$} with control slope, {$-0.04$} with control error, across the nine trained models, excluding the untrained AlexNet), whereas exact-local $V_\phi$ reaches {$r=-0.58$ and $+0.40$}; the trace $T_\phi$ alone does {as well ($-0.61$, $+0.43$)}, so the ordering mainly comes from gradient geometry. Among the seven conventionally trained models the slope association is weaker but same-signed ({$r\approx-0.15$ to $-0.17$}): the two adversarially trained models are the strongest controllers and have by far the smallest $T_\phi$, which offers a mechanism for why robustified networks also steer human percepts \citep{gaziv2023strongPreciseModulation}. {Neighborhood smoothing ($16/255$) keeps more of the ordering without the robust models ($r=-0.25$ vs.\ $-0.05$ for exact-local $V_\phi$ over eight models).} Thus, the gradient-geometry factor of linear feature maps extends to deep networks, ranking equally predictive models by \textit{in vivo} control where held-out accuracy cannot. %; the rankings are descriptive, not predictions of absolute control error.% (models repeated within sites)  .
 
 \vspace{-7pt}
 \section{Discussion}
@@ -495,16 +495,16 @@ We computed these quantities for all 250 site--model pairs (App.~\ref{sec:app-me
 % A single mechanism could account for the three neuronal phenomena: prediction measures weight error in the covariance metric, control measures it along the model's own gradient. In the linear theory the control error at fixed prediction error is governed by the three factors: noise, spectrum, and map, of which only the first is visible from held-out accuracy.
 % The practical implication is that selecting encoding models or penalties by held-out prediction cannot certify gradient-based control; validation must constrain the gradient, for instance through $T_\phi$, or test generated stimuli directly. The high-frequency artifacts of failed accentuations are not a cosmetic defect but the expected signature of low-variance directions that natural images never constrained.
 % [Polish] Previous wording: held-out accuracy reflects only the first, while the other factors are invisible to it.
-{In a linear teacher--student model, the three neuronal phenomena follow from a single fact: control evaluates a predictor on a distribution it generates itself. Prediction measures weight error in the covariance metric, which hides errors along low-variance directions; accentuation measures the same error along the model's own gradient, where nothing is hidden. The theory decomposes the resulting control error into generalization error, response noise, limited data, the gradient geometry of the feature map, and the mismatch between prediction- and control-optimal regularization; held-out accuracy reflects only the sum of first two, while the gradient geometry and the regularization mismatch are invisible to it. Held-out prediction is therefore necessary and helpful but not sufficient for control, and selecting models or penalties by it alone cannot certify a controller; validation should also constrain the gradient or test the generated stimuli directly. In this view, the high-frequency patterns of failed accentuations are not a cosmetic defect but the expected signature of image directions that natural images never constrained.
+{In a linear teacher--student model, the three neuronal phenomena follow from a single fact: control evaluates a predictor on a distribution it generates itself. Prediction measures weight error in the covariance metric, which hides errors along low-variance directions; accentuation measures the same error along the model's own gradient, where nothing is hidden. The theory decomposes the resulting control error into generalization error, response noise, limited data, the gradient geometry of the feature map, and the mismatch between prediction- and control-optimal regularization; held-out accuracy reflects only the sum of the first two, while the gradient geometry and the regularization mismatch are invisible to it. Held-out prediction is therefore necessary and helpful but not sufficient for control, and selecting models or penalties by it alone cannot certify a controller; validation should also constrain the gradient or test the generated stimuli directly. In this view, the high-frequency patterns of failed accentuations are not a cosmetic defect but the expected signature of image directions that natural images never constrained.
 
-\paragraph{Towards better controllers} The same decomposition suggests where to intervene. On the data side, more training images and repeated presentations shrink the observation noise and the norm inflation. On the model side, one can shape the gradient geometry itself: adversarial training yields perceptually aligned, low-frequency input gradients \citep{madry2018towardsResistant,santurkar2019imageSynthesisRobust}, and the two adversarially trained models, one trained from scratch and one fine-tuned from CLIP \citep{ganz2024clipag}, were the strongest controllers here; regularizing the input gradient or its spatial spectrum directly \citep{ross2018inputGradientRegularization} is an alternative worth testing. On the generation side, control failure is an out-of-distribution failure along the model's own path, so image priors from generative models \citep{bashivan2019neuralPopulationControl,pierzchlewicz2023energyGuidedDiffusion,wang2026neuronalTuningManifolds} should keep the path closer to natural images, where the model's predictions stay calibrated. }
+\paragraph{Towards better controllers.} The same decomposition suggests where to intervene. On the data side, more training images and repeated presentations shrink the observation noise and the norm inflation. On the model side, one can shape the gradient geometry itself: adversarial training yields perceptually aligned, low-frequency input gradients \citep{madry2018towardsResistant,santurkar2019imageSynthesisRobust}, and the two adversarially trained models, one trained from scratch and one fine-tuned from CLIP \citep{ganz2024clipag}, were the strongest controllers here; regularizing the input gradient or its spatial spectrum directly \citep{ross2018inputGradientRegularization} is an alternative worth testing. On the generation side, control failure is an out-of-distribution failure along the model's own path, so image priors from generative models \citep{bashivan2019neuralPopulationControl,pierzchlewicz2023energyGuidedDiffusion,wang2026neuronalTuningManifolds} should keep the path closer to natural images, where the model's predictions stay calibrated. }
 % [Polish] Previous version:
 % Thus, depending on the objective of the study, a stronger image prior during feature visualization can make many models better controller, by reducing out of distribution-ness; a weaker prior can expose the "mis-alignment" of the student weights with the neuron, thus better differentiate between the models, as in \citetPW.
 {Thus, the choice of prior depends on the goal: a stronger image prior can make many models better controllers, whereas a weaker prior exposes the misalignment between the model's gradient and the neuron and thus better discriminates among models, as in \citetPW.}
 % Robustness is not a universal remedy, however: it does not by itself yield human-aligned shape processing or categorization \citep{doshi2025visualAnagrams,reznik2026adversarialRobustnessCategorization}.}
 
 \paragraph{Limitations.}
-The theory assumes Gaussian inputs, a linear teacher, a fixed linear feature map and a linear accentuation path from a centered seed, while some phenomena (e.g. non-trivial Pearson r) requires multiple non-centered seeds.
+The theory assumes Gaussian inputs, a linear teacher, a fixed linear feature map and a linear accentuation path from a centered seed, while some phenomena (e.g. non-trivial Pearson $r$) require multiple non-centered seeds.
 The details of accentuation procedure (e.g. preconditioning and image prior) could be built in as natural extensions.
 The leading DEs predict typical fits and the location of the control optimum but not the fluctuation-dominated error at that optimum (App.~\ref{sec:app-ratio-corrections}).
-Our theory did not prove the relation between the diagnostic and control error for nonlinear features; its biological validation is descriptive. %Extending the deterministic equivalents to learned nonlinear features and to curved accentuation trajectories is the natural next step.
+Our theory does not prove the relation between the diagnostic and control error for nonlinear features; its biological validation is descriptive. %Extending the deterministic equivalents to learned nonlinear features and to curved accentuation trajectories is the natural next step.
