@@ -62,13 +62,21 @@ Classic theory characterizes ridge risk under anisotropic covariance and signal-
 \includegraphics[width=\linewidth]{figures/Figure_NeuroCtrl_results_refactor.png}
     \vspace{-12pt}
     \caption{\textbf{The dissociation of prediction and control in neurons and in a linear teacher--student model.}
-    \textbf{A}.~Closed-loop experiment paradigm of \citetPW. Encoding models are fit to responses to natural images, generate accentuated images for graded target responses, and are tested in a second session.
-    \textbf{B}.
-    \textbf{I}.~Two models predict held-out natural-image responses equally well.
+    % [Polish] Previous caption body:
+    % \textbf{A}.~Closed-loop experiment paradigm of \citetPW. Encoding models are fit to responses to natural images, generate accentuated images for graded target responses, and are tested in a second session.
+    % \textbf{B}.
+    % \textbf{I}.~Two models predict held-out natural-image responses equally well.
+    % \textbf{II}.~Their accentuations from the same seed differ visibly.
+    % \textbf{III}.~When each model is evaluated on the other's images (\textit{peer review}), the weak controller (RN50) tracks neuronal responses on the strong controller's (RN50-robust) images but its own images barely modulate the neuron. % Only RN50-robust modulates the neuron.
+    % \textbf{C}.~Two linear students of a linear teacher (a disk-shaped weight on van~Hateren images), weight differing along low-variance image directions, reproduce I--III qualitatively.
+    % \textbf{D}.~Prediction on natural data hides weight error in low-variance dimensions; the accentuation path exposes the hidden Euclidean difference.
+    \textbf{A}.~Closed-loop paradigm of \citetPW: encoding models are fit to responses to natural images, generate accentuated images for graded control levels $r^*$, and are tested in a second session.
+    \textbf{B}.~Neural experiment (one anterior-IT site, two models).
+    \textbf{I}.~Both models predict held-out natural-image responses similarly well.
     \textbf{II}.~Their accentuations from the same seed differ visibly.
-    \textbf{III}.~When each model is evaluated on the other's images (\textit{peer review}), the weak controller (RN50) tracks neuronal responses on the strong controller's (RN50-robust) images but its own images barely modulate the neuron. % Only RN50-robust modulates the neuron.
-    \textbf{C}.~Two linear students of a linear teacher (a disk-shaped weight on van~Hateren images), weight differing along low-variance image directions, reproduce I--III qualitatively.
-    \textbf{D}.~Prediction on natural data hides weight error in low-variance dimensions; the accentuation path exposes the hidden Euclidean difference.
+    \textbf{III}.~Peer review: the weak controller (resnet50) tracks neuronal responses to the strong controller's (rn50-robust) images, but its own images barely modulate the neuron.
+    \textbf{C}.~Linear teacher--student model (disk-shaped teacher weight on van~Hateren images): two students whose weights differ along low-variance image directions reproduce I--III.
+    \textbf{D}.~Schematic of the bad controller in C: natural-image prediction hides weight error along low-variance dimensions; the accentuation path exposes it.
     Methods: Apps.~\ref{sec:app-methods-neural-data},~\ref{sec:app-methods-toy}.}
     %Details: App.~\ref{sec:app-methods-neural-data} (neurons), App.~\ref{sec:app-methods-toy} (linear model).}
     \label{fig:phenomena}
@@ -87,7 +95,7 @@ Presenting model A's images to model B (``peer review'', Fig.~\ref{fig:phenomena
 \paragraph{Control tracks input-gradient structure.}
 Across the 250 site--model pairs, control success is predicted by the spectral profile of the model's input gradient $\nabla_\x f$: models whose gradients concentrate power at low spatial frequencies, like natural images, control better. The two adversarially trained models are the strongest controllers, but the association persists without them \citepPW. Recent work shows consistent evidence in perception: robustified networks steer human category percepts with small perturbations where standard networks cannot \citep{gaziv2023strongPreciseModulation}.
 
-These phenomena are puzzling at first glance, but linear models on natural images reproduce all three observations (Fig.~\ref{fig:phenomena}\textbf{C}). We construct the bad controller to deviate from the teacher along the lowest-variance, high-spatial-frequency directions of the image covariance, the good controller to deviate mildly along mid-band PCs; then matched prediction, diverse accentuations, unequal control and good peer review all follow. Dissecting this idealized setup, the rest of the paper explains why \textit{finite-sample} regression on \textit{noisy responses} produces such errors, why \textit{cross-validation does not remove them}, and how \textit{feature maps} can amplify the dissociation.
+These phenomena are puzzling at first glance, but linear models on natural images reproduce all three observations (Fig.~\ref{fig:phenomena}\textbf{C}). We construct the bad controller to deviate from the teacher along the lowest-variance, high-spatial-frequency directions of the image covariance (Fig.~\ref{fig:phenomena}\textbf{D}), the good controller to deviate mildly along mid-band PCs; then matched prediction, diverse accentuations, unequal control and good peer review all follow. Dissecting this idealized setup, the rest of the paper explains why \textit{finite-sample} regression on \textit{noisy responses} produces such errors, why \textit{cross-validation does not remove them}, and how \textit{feature maps} can amplify the dissociation.
 
 % These phenomena are puzzling at first glance, though we show, linear models on natural images can reproduce all three observations (\red{
 % bottom, Fig.~\ref{fig:phenomena}}).
@@ -165,7 +173,7 @@ The three evaluation distributions induce diverse iso-error geometries in the sp
 \textbf{Prediction: ellipsoids.} The equal-$E_{gen}$ sets are ellipsoids centered on $\bstar$ with semi-axis $\sqrt{E_{gen}/s_k}$ along $\uvec_k$, hence elongated along low-variance axes, where large weight errors are cheap.
 \textbf{Control: spheres.} The equal-$z_{acc}$ sets are Euclidean spheres whose diameter joins $0$ and $(1+z)\bstar$; the diameter encodes the error directly, and zero-error students live on the sphere through $\bstar$ at $z=0$, not only at $\bstar$ itself.
 \textbf{Peer review: hyperplanes.} The equal-$z_{peer}$ sets are hyperplanes normal to the generator $\bprime$, so a peer reviewer is judged only on its component along the peer's path.
-A student can sit deep inside a small prediction ellipsoid, lie on a huge control sphere, and still lie on the zero-error hyperplane of a good generator: this is exactly the configuration of Fig.~\ref{fig:phenomena}\textbf{C}, and it can be made arbitrarily extreme by adding weight along a direction with $s_k\to0$ (Ex.~\ref{ex:mr-dissociation}).
+A student can sit deep inside a small prediction ellipsoid, lie on a huge control sphere, and still lie on the zero-error hyperplane of a good generator: this is exactly the configuration of Fig.~\ref{fig:phenomena}\textbf{C,\ D}, and it can be made arbitrarily extreme by adding weight along a direction with $s_k\to0$ (Ex.~\ref{ex:mr-dissociation}).
 
 
 The remaining question is therefore not whether the dissociation is possible but when \emph{learning} produces it. We study three ingredients: finite-sample regression on noisy responses, the choice of regularization, and the feature map through which the gradient reaches the pixels. % We take them in turn.
