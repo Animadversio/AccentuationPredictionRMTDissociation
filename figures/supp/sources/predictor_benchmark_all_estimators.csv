@@ -1,0 +1,225 @@
+predictor_id,label,group,order,outcome_role,subset,n,n_sites,value,p
+generalization_mse,Held-out MSE,baseline,0,control_slope,all_models,250,25,0.037817179968861345,0.5517375599334968
+generalization_mse,Held-out MSE,baseline,0,control_slope,without_untrained,225,25,-0.015011754539778814,0.82280807686281
+generalization_mse,Held-out MSE,baseline,0,control_slope,without_robust,200,25,0.08116778797616293,0.25321419513039733
+generalization_mse,Held-out MSE,baseline,0,control_slope,without_robust_and_untrained,175,25,0.01812295091961022,0.8118457694101069
+generalization_mse,Held-out MSE,baseline,0,control_mse,all_models,250,25,0.02542199612758162,0.6891511487881966
+generalization_mse,Held-out MSE,baseline,0,control_mse,without_untrained,225,25,-0.0424258047931959,0.526650276149995
+generalization_mse,Held-out MSE,baseline,0,control_mse,without_robust,200,25,-0.02364188380529294,0.7396646412134519
+generalization_mse,Held-out MSE,baseline,0,control_mse,without_robust_and_untrained,175,25,-0.11932751499488908,0.11574957816582972
+exact_trace,Exact trace $T_\phi(\kappa)$,baseline,1,control_slope,all_models,250,25,0.5355179501906293,5.902539695898275e-20
+exact_trace,Exact trace $T_\phi(\kappa)$,baseline,1,control_slope,without_untrained,225,25,0.6075372019745152,4.324897631412077e-24
+exact_trace,Exact trace $T_\phi(\kappa)$,baseline,1,control_slope,without_robust,200,25,0.01168003615366979,0.8696123576432555
+exact_trace,Exact trace $T_\phi(\kappa)$,baseline,1,control_slope,without_robust_and_untrained,175,25,0.16866396890872412,0.025665608547475356
+exact_trace,Exact trace $T_\phi(\kappa)$,baseline,1,control_mse,all_models,250,25,0.4069833520376605,2.160094579784901e-11
+exact_trace,Exact trace $T_\phi(\kappa)$,baseline,1,control_mse,without_untrained,225,25,0.4328133217977779,1.0929137390857702e-11
+exact_trace,Exact trace $T_\phi(\kappa)$,baseline,1,control_mse,without_robust,200,25,0.0524317724661752,0.46090535494201373
+exact_trace,Exact trace $T_\phi(\kappa)$,baseline,1,control_mse,without_robust_and_untrained,175,25,0.06652788894328451,0.3817133274805617
+exact_V,Exact local $V_\phi$,local,2,control_slope,all_models,250,25,0.5194185117179589,1.125353995325636e-18
+exact_V,Exact local $V_\phi$,local,2,control_slope,without_untrained,225,25,0.5771651499568784,2.205790160802767e-21
+exact_V,Exact local $V_\phi$,local,2,control_slope,without_robust,200,25,0.04815103775864266,0.49835322725241865
+exact_V,Exact local $V_\phi$,local,2,control_slope,without_robust_and_untrained,175,25,0.1453113792726022,0.05502111687489625
+exact_V,Exact local $V_\phi$,local,2,control_mse,all_models,250,25,0.3938937584660236,1.0481571381586925e-10
+exact_V,Exact local $V_\phi$,local,2,control_mse,without_untrained,225,25,0.4031147181435505,3.3508528802654505e-10
+exact_V,Exact local $V_\phi$,local,2,control_mse,without_robust,200,25,0.03390378507330296,0.6336443976062999
+exact_V,Exact local $V_\phi$,local,2,control_mse,without_robust_and_untrained,175,25,-0.011487210547314119,0.8800723775064737
+local_mc_V,Finite-difference local $V_\phi$,local,3,control_slope,all_models,250,25,0.518571167066648,1.3085936432829585e-18
+local_mc_V,Finite-difference local $V_\phi$,local,3,control_slope,without_untrained,225,25,0.5761031235566931,2.7114266168339828e-21
+local_mc_V,Finite-difference local $V_\phi$,local,3,control_slope,without_robust,200,25,0.04550528550367475,0.5222767984891338
+local_mc_V,Finite-difference local $V_\phi$,local,3,control_slope,without_robust_and_untrained,175,25,0.1410481438727707,0.06262583784796637
+local_mc_V,Finite-difference local $V_\phi$,local,3,control_mse,all_models,250,25,0.39172121511791347,1.353318578881818e-10
+local_mc_V,Finite-difference local $V_\phi$,local,3,control_mse,without_untrained,225,25,0.4005659544642092,4.426555103224249e-10
+local_mc_V,Finite-difference local $V_\phi$,local,3,control_mse,without_robust,200,25,0.02847873696489754,0.6889304738562778
+local_mc_V,Finite-difference local $V_\phi$,local,3,control_mse,without_robust_and_untrained,175,25,-0.019140668615146236,0.8014927418983199
+smooth_0p5,Smoothed-Jacobian  0.5/255,smooth,4,control_slope,all_models,250,25,0.5302949339016856,1.5626927817704274e-19
+smooth_0p5,Smoothed-Jacobian  0.5/255,smooth,4,control_slope,without_untrained,225,25,0.5737104903328535,4.304730662528808e-21
+smooth_0p5,Smoothed-Jacobian  0.5/255,smooth,4,control_slope,without_robust,200,25,0.06982362119703295,0.3258706370982558
+smooth_0p5,Smoothed-Jacobian  0.5/255,smooth,4,control_slope,without_robust_and_untrained,175,25,0.12368394863691379,0.10294796524414536
+smooth_0p5,Smoothed-Jacobian  0.5/255,smooth,4,control_mse,all_models,250,25,0.4133902084756196,9.720111383952019e-12
+smooth_0p5,Smoothed-Jacobian  0.5/255,smooth,4,control_mse,without_untrained,225,25,0.4091874102102574,1.7096952230072032e-10
+smooth_0p5,Smoothed-Jacobian  0.5/255,smooth,4,control_mse,without_robust,200,25,0.07738797467639451,0.27606322866358246
+smooth_0p5,Smoothed-Jacobian  0.5/255,smooth,4,control_mse,without_robust_and_untrained,175,25,-0.001723310651314449,0.9819423039566574
+smooth_2,Smoothed-Jacobian  2/255,smooth,5,control_slope,all_models,250,25,0.5352034083317727,6.261966483969483e-20
+smooth_2,Smoothed-Jacobian  2/255,smooth,5,control_slope,without_untrained,225,25,0.5442465185438524,9.491431456361338e-19
+smooth_2,Smoothed-Jacobian  2/255,smooth,5,control_slope,without_robust,200,25,0.1292532448560551,0.06813412540337704
+smooth_2,Smoothed-Jacobian  2/255,smooth,5,control_slope,without_robust_and_untrained,175,25,0.06591076595110189,0.3861547729223414
+smooth_2,Smoothed-Jacobian  2/255,smooth,5,control_mse,all_models,250,25,0.4257260744472705,1.990058556449502e-12
+smooth_2,Smoothed-Jacobian  2/255,smooth,5,control_mse,without_untrained,225,25,0.3878605195899979,1.7128080834047134e-09
+smooth_2,Smoothed-Jacobian  2/255,smooth,5,control_mse,without_robust,200,25,0.13403765196783313,0.05845838773068357
+smooth_2,Smoothed-Jacobian  2/255,smooth,5,control_mse,without_robust_and_untrained,175,25,-0.027118400663165378,0.7216628277021095
+smooth_8,Smoothed-Jacobian  8/255,smooth,6,control_slope,all_models,250,25,0.496291580174512,5.965006471594654e-17
+smooth_8,Smoothed-Jacobian  8/255,smooth,6,control_slope,without_untrained,225,25,0.45050516504555566,1.2068851758812282e-12
+smooth_8,Smoothed-Jacobian  8/255,smooth,6,control_slope,without_robust,200,25,0.203232134792468,0.0038979478795290925
+smooth_8,Smoothed-Jacobian  8/255,smooth,6,control_slope,without_robust_and_untrained,175,25,0.015476275331624142,0.8389186461324702
+smooth_8,Smoothed-Jacobian  8/255,smooth,6,control_mse,all_models,250,25,0.40505959518292267,2.7363566888513186e-11
+smooth_8,Smoothed-Jacobian  8/255,smooth,6,control_mse,without_untrained,225,25,0.31406899837410185,1.5322466317154125e-06
+smooth_8,Smoothed-Jacobian  8/255,smooth,6,control_mse,without_robust,200,25,0.18226963744930988,0.009788839313719717
+smooth_8,Smoothed-Jacobian  8/255,smooth,6,control_mse,without_robust_and_untrained,175,25,-0.04987468688503792,0.5121716935476494
+smooth_16,Smoothed-Jacobian  16/255,smooth,7,control_slope,all_models,250,25,0.4332932799320519,7.282182505185843e-13
+smooth_16,Smoothed-Jacobian  16/255,smooth,7,control_slope,without_untrained,225,25,0.34781613662868366,8.491419148551246e-08
+smooth_16,Smoothed-Jacobian  16/255,smooth,7,control_slope,without_robust,200,25,0.22350724146306133,0.0014656449728788126
+smooth_16,Smoothed-Jacobian  16/255,smooth,7,control_slope,without_robust_and_untrained,175,25,-0.005193897343282405,0.9456130022978636
+smooth_16,Smoothed-Jacobian  16/255,smooth,7,control_mse,all_models,250,25,0.3616880034627047,3.8440877753895986e-09
+smooth_16,Smoothed-Jacobian  16/255,smooth,7,control_mse,without_untrained,225,25,0.23621758602308285,0.00035124180744428425
+smooth_16,Smoothed-Jacobian  16/255,smooth,7,control_mse,without_robust,200,25,0.1908804173694834,0.006779693938853083
+smooth_16,Smoothed-Jacobian  16/255,smooth,7,control_mse,without_robust_and_untrained,175,25,-0.05926500896430982,0.4359390868907176
+neighborhood_0p5,Neighborhood  0.5/255,neighborhood,8,control_slope,all_models,250,25,0.5201453586086641,9.884264856016871e-19
+neighborhood_0p5,Neighborhood  0.5/255,neighborhood,8,control_slope,without_untrained,225,25,0.577083362913767,2.2411890184271365e-21
+neighborhood_0p5,Neighborhood  0.5/255,neighborhood,8,control_slope,without_robust,200,25,0.04901655521614793,0.49065448245177884
+neighborhood_0p5,Neighborhood  0.5/255,neighborhood,8,control_slope,without_robust_and_untrained,175,25,0.14390163997388689,0.05744652456894055
+neighborhood_0p5,Neighborhood  0.5/255,neighborhood,8,control_mse,all_models,250,25,0.39389912609476185,1.0474932059236258e-10
+neighborhood_0p5,Neighborhood  0.5/255,neighborhood,8,control_mse,without_untrained,225,25,0.40222264751452297,3.6947983637577506e-10
+neighborhood_0p5,Neighborhood  0.5/255,neighborhood,8,control_mse,without_robust,200,25,0.03318205956136416,0.6408917864117486
+neighborhood_0p5,Neighborhood  0.5/255,neighborhood,8,control_mse,without_robust_and_untrained,175,25,-0.01504142519662783,0.8433857699008968
+neighborhood_2,Neighborhood  2/255,neighborhood,9,control_slope,all_models,250,25,0.5315042150983331,1.2491800925604956e-19
+neighborhood_2,Neighborhood  2/255,neighborhood,9,control_slope,without_untrained,225,25,0.5756859394936077,2.9398067155862614e-21
+neighborhood_2,Neighborhood  2/255,neighborhood,9,control_slope,without_robust,200,25,0.07565977830743575,0.2869614098238578
+neighborhood_2,Neighborhood  2/255,neighborhood,9,control_slope,without_robust_and_untrained,175,25,0.13455716359526493,0.07584008297595882
+neighborhood_2,Neighborhood  2/255,neighborhood,9,control_mse,all_models,250,25,0.4052916465673706,2.6596191640312656e-11
+neighborhood_2,Neighborhood  2/255,neighborhood,9,control_mse,without_untrained,225,25,0.40091514601282074,4.261486465447785e-10
+neighborhood_2,Neighborhood  2/255,neighborhood,9,control_mse,without_robust,200,25,0.05768054199078504,0.41719986007267
+neighborhood_2,Neighborhood  2/255,neighborhood,9,control_mse,without_robust_and_untrained,175,25,-0.024293897310868492,0.7496339824470317
+neighborhood_8,Neighborhood  8/255,neighborhood,10,control_slope,all_models,250,25,0.5502945589531606,3.421546308517636e-21
+neighborhood_8,Neighborhood  8/255,neighborhood,10,control_slope,without_untrained,225,25,0.5593709354154952,6.360294643836583e-20
+neighborhood_8,Neighborhood  8/255,neighborhood,10,control_slope,without_robust,200,25,0.18306374337788323,0.009468766221206775
+neighborhood_8,Neighborhood  8/255,neighborhood,10,control_slope,without_robust_and_untrained,175,25,0.14327843013481653,0.05854648058804056
+neighborhood_8,Neighborhood  8/255,neighborhood,10,control_mse,all_models,250,25,0.41790064209811983,5.48363467553037e-12
+neighborhood_8,Neighborhood  8/255,neighborhood,10,control_mse,without_untrained,225,25,0.37808381082545484,4.668257147791259e-09
+neighborhood_8,Neighborhood  8/255,neighborhood,10,control_mse,without_robust,200,25,0.1213254231830741,0.08701217495384901
+neighborhood_8,Neighborhood  8/255,neighborhood,10,control_mse,without_robust_and_untrained,175,25,-0.03119312864190453,0.6819608475457659
+neighborhood_16,Neighborhood  16/255,neighborhood,11,control_slope,all_models,250,25,0.5557227788755754,1.1596019069766472e-21
+neighborhood_16,Neighborhood  16/255,neighborhood,11,control_slope,without_untrained,225,25,0.5421650438328436,1.3623461282404512e-18
+neighborhood_16,Neighborhood  16/255,neighborhood,11,control_slope,without_robust,200,25,0.2490057092575082,0.0003771614998535017
+neighborhood_16,Neighborhood  16/255,neighborhood,11,control_slope,without_robust_and_untrained,175,25,0.15931131547582872,0.035216877551107986
+neighborhood_16,Neighborhood  16/255,neighborhood,11,control_mse,all_models,250,25,0.41738896740850456,5.854064326132241e-12
+neighborhood_16,Neighborhood  16/255,neighborhood,11,control_mse,without_untrained,225,25,0.3536077857691704,4.988280039370676e-08
+neighborhood_16,Neighborhood  16/255,neighborhood,11,control_mse,without_robust,200,25,0.15424338515916727,0.029203744392368662
+neighborhood_16,Neighborhood  16/255,neighborhood,11,control_mse,without_robust_and_untrained,175,25,-0.030366793931799342,0.6899461950230665
+variance_0p5,Response-variance  0.5/255,variance,12,control_slope,all_models,250,25,0.5272190595327031,2.7509586138621095e-19
+variance_0p5,Response-variance  0.5/255,variance,12,control_slope,without_untrained,225,25,0.5761462353184443,2.688844013446091e-21
+variance_0p5,Response-variance  0.5/255,variance,12,control_slope,without_robust,200,25,0.06194668130514809,0.38353335641163266
+variance_0p5,Response-variance  0.5/255,variance,12,control_slope,without_robust_and_untrained,175,25,0.13396495859884014,0.07715034376253323
+variance_0p5,Response-variance  0.5/255,variance,12,control_mse,all_models,250,25,0.40708880233891986,2.132182016184004e-11
+variance_0p5,Response-variance  0.5/255,variance,12,control_mse,without_untrained,225,25,0.40802745334124635,1.9462324886011068e-10
+variance_0p5,Response-variance  0.5/255,variance,12,control_mse,without_robust,200,25,0.061727394708413236,0.3852225497816838
+variance_0p5,Response-variance  0.5/255,variance,12,control_mse,without_robust_and_untrained,175,25,-0.0041798858930747265,0.9562191952263269
+variance_2,Response-variance  2/255,variance,13,control_slope,all_models,250,25,0.5345808983407958,7.037832551339763e-20
+variance_2,Response-variance  2/255,variance,13,control_slope,without_untrained,225,25,0.5596159209206979,6.080910346835271e-20
+variance_2,Response-variance  2/255,variance,13,control_slope,without_robust,200,25,0.1000751628787486,0.1585551810251515
+variance_2,Response-variance  2/255,variance,13,control_slope,without_robust_and_untrained,175,25,0.08992054503531621,0.23664621051531406
+variance_2,Response-variance  2/255,variance,13,control_mse,all_models,250,25,0.4196767863258676,4.3666694900270704e-12
+variance_2,Response-variance  2/255,variance,13,control_mse,without_untrained,225,25,0.3972060122250952,6.366478639082891e-10
+variance_2,Response-variance  2/255,variance,13,control_mse,without_robust,200,25,0.10385964419650957,0.14331650775939464
+variance_2,Response-variance  2/255,variance,13,control_mse,without_robust_and_untrained,175,25,-0.02366906811203523,0.7558675183058754
+variance_8,Response-variance  8/255,variance,14,control_slope,all_models,250,25,0.5268145937154259,2.962070983699667e-19
+variance_8,Response-variance  8/255,variance,14,control_slope,without_untrained,225,25,0.5092184804198875,3.019545278927737e-16
+variance_8,Response-variance  8/255,variance,14,control_slope,without_robust,200,25,0.18330729205235696,0.009372475103684011
+variance_8,Response-variance  8/255,variance,14,control_slope,without_robust_and_untrained,175,25,0.05289176348622755,0.4869520527714067
+variance_8,Response-variance  8/255,variance,14,control_mse,all_models,250,25,0.4198103556632257,4.29227958019226e-12
+variance_8,Response-variance  8/255,variance,14,control_mse,without_untrained,225,25,0.3547630656522451,4.4803207637354544e-08
+variance_8,Response-variance  8/255,variance,14,control_mse,without_robust,200,25,0.16147436703031331,0.022354493281845498
+variance_8,Response-variance  8/255,variance,14,control_mse,without_robust_and_untrained,175,25,-0.04329495887512814,0.5694234423571207
+variance_16,Response-variance  16/255,variance,15,control_slope,all_models,250,25,0.5050996759627793,1.36225509239349e-17
+variance_16,Response-variance  16/255,variance,15,control_slope,without_untrained,225,25,0.4604277987354284,3.313548985678291e-13
+variance_16,Response-variance  16/255,variance,15,control_slope,without_robust,200,25,0.22501509136238215,0.0013580126749939132
+variance_16,Response-variance  16/255,variance,15,control_slope,without_robust_and_untrained,175,25,0.045173440032108186,0.5527736559765745
+variance_16,Response-variance  16/255,variance,15,control_mse,all_models,250,25,0.4060350606865847,2.4276133675359495e-11
+variance_16,Response-variance  16/255,variance,15,control_mse,without_untrained,225,25,0.3141089580029405,1.5273165460120032e-06
+variance_16,Response-variance  16/255,variance,15,control_mse,without_robust,200,25,0.18592899639269372,0.008389553186349675
+variance_16,Response-variance  16/255,variance,15,control_mse,without_robust_and_untrained,175,25,-0.04728663139744982,0.5343311005454955
+step_0p5,Finite-step  0.5/255,step,16,control_slope,all_models,250,25,0.4937108927025794,9.121091320567593e-17
+step_0p5,Finite-step  0.5/255,step,16,control_slope,without_untrained,225,25,0.5676677613967913,1.3605848902190088e-20
+step_0p5,Finite-step  0.5/255,step,16,control_slope,without_robust,200,25,-0.013473095795960295,0.8498164415526003
+step_0p5,Finite-step  0.5/255,step,16,control_slope,without_robust_and_untrained,175,25,0.11227508759677354,0.13906091539531892
+step_0p5,Finite-step  0.5/255,step,16,control_mse,all_models,250,25,0.36123410488533353,4.033067845848983e-09
+step_0p5,Finite-step  0.5/255,step,16,control_mse,without_untrained,225,25,0.3844089793253821,2.4494951903096577e-09
+step_0p5,Finite-step  0.5/255,step,16,control_mse,without_robust,200,25,-0.03493822825621147,0.6233174546290539
+step_0p5,Finite-step  0.5/255,step,16,control_mse,without_robust_and_untrained,175,25,-0.059316940146924985,0.43553637119056077
+step_2,Finite-step  2/255,step,17,control_slope,all_models,250,25,0.46675773299432183,6.255214204646253e-15
+step_2,Finite-step  2/255,step,17,control_slope,without_untrained,225,25,0.5538670744455585,1.7280228760194504e-19
+step_2,Finite-step  2/255,step,17,control_slope,without_robust,200,25,-0.11504551612909067,0.10476439556417494
+step_2,Finite-step  2/255,step,17,control_slope,without_robust_and_untrained,175,25,0.014081010976279978,0.8532694212399901
+step_2,Finite-step  2/255,step,17,control_mse,all_models,250,25,0.3345916958990512,5.930196324137297e-08
+step_2,Finite-step  2/255,step,17,control_mse,without_untrained,225,25,0.3655956140758927,1.6025826947709313e-08
+step_2,Finite-step  2/255,step,17,control_mse,without_robust,200,25,-0.10796331739430369,0.12808102190234175
+step_2,Finite-step  2/255,step,17,control_mse,without_robust_and_untrained,175,25,-0.14730435039182063,0.05173722660590139
+step_8,Finite-step  8/255,step,18,control_slope,all_models,250,25,0.37613034217725283,8.024011270702498e-10
+step_8,Finite-step  8/255,step,18,control_slope,without_untrained,225,25,0.4527211863039352,9.075363609371835e-13
+step_8,Finite-step  8/255,step,18,control_slope,without_robust,200,25,-0.09910190063225095,0.16266418818506648
+step_8,Finite-step  8/255,step,18,control_slope,without_robust_and_untrained,175,25,-0.04104155450698706,0.5897039049421378
+step_8,Finite-step  8/255,step,18,control_mse,all_models,250,25,0.2577984525879296,3.696515151500633e-05
+step_8,Finite-step  8/255,step,18,control_mse,without_untrained,225,25,0.2664086059713644,5.182141121857853e-05
+step_8,Finite-step  8/255,step,18,control_mse,without_robust,200,25,-0.0988999826667025,0.16352656041522143
+step_8,Finite-step  8/255,step,18,control_mse,without_robust_and_untrained,175,25,-0.16963061206779864,0.024818892172065368
+step_16,Finite-step  16/255,step,19,control_slope,all_models,250,25,0.25259121762849585,5.3565537066629294e-05
+step_16,Finite-step  16/255,step,19,control_slope,without_untrained,225,25,0.2854329835061492,1.3710152599271075e-05
+step_16,Finite-step  16/255,step,19,control_slope,without_robust,200,25,-0.03794825243571674,0.5936891122640713
+step_16,Finite-step  16/255,step,19,control_slope,without_robust_and_untrained,175,25,-0.04152497541203359,0.5853254409915585
+step_16,Finite-step  16/255,step,19,control_mse,all_models,250,25,0.1488540794139956,0.01852623930762464
+step_16,Finite-step  16/255,step,19,control_mse,without_untrained,225,25,0.11304479551512826,0.09071193983802545
+step_16,Finite-step  16/255,step,19,control_mse,without_robust,200,25,-0.06842198624415972,0.3356998154568538
+step_16,Finite-step  16/255,step,19,control_mse,without_robust_and_untrained,175,25,-0.16645356600568273,0.02769530837631898
+stein_0p5,One-sided Stein  0.5/255,stein,20,control_slope,all_models,190,25,0.5481401204913107,2.708587703264807e-16
+stein_0p5,One-sided Stein  0.5/255,stein,20,control_slope,without_untrained,165,25,0.5914036186301457,6.083208833540938e-17
+stein_0p5,One-sided Stein  0.5/255,stein,20,control_slope,without_robust,140,25,0.1439907395749499,0.0896392926787734
+stein_0p5,One-sided Stein  0.5/255,stein,20,control_slope,without_robust_and_untrained,115,25,0.2255898633729902,0.015346868360790283
+stein_0p5,One-sided Stein  0.5/255,stein,20,control_mse,all_models,190,25,0.4281562482315908,7.178304890774952e-10
+stein_0p5,One-sided Stein  0.5/255,stein,20,control_mse,without_untrained,165,25,0.419420787283714,2.0546311188936185e-08
+stein_0p5,One-sided Stein  0.5/255,stein,20,control_mse,without_robust,140,25,0.11389023739839509,0.1802941771129386
+stein_0p5,One-sided Stein  0.5/255,stein,20,control_mse,without_robust_and_untrained,115,25,0.07156524354885906,0.44722881109178253
+stein_2,One-sided Stein  2/255,stein,21,control_slope,all_models,173,25,0.5822537042634752,4.3758844064246606e-17
+stein_2,One-sided Stein  2/255,stein,21,control_slope,without_untrained,148,25,0.60950033701843,2.0228822517217388e-16
+stein_2,One-sided Stein  2/255,stein,21,control_slope,without_robust,125,25,0.10554367140577288,0.24142420292444874
+stein_2,One-sided Stein  2/255,stein,21,control_slope,without_robust_and_untrained,100,25,0.13604651985544625,0.17712987553833134
+stein_2,One-sided Stein  2/255,stein,21,control_mse,all_models,173,25,0.45712366778572744,2.579923017758551e-10
+stein_2,One-sided Stein  2/255,stein,21,control_mse,without_untrained,148,25,0.4374780693558667,2.700885872565159e-08
+stein_2,One-sided Stein  2/255,stein,21,control_mse,without_robust,125,25,0.08710670559148687,0.33407611858420566
+stein_2,One-sided Stein  2/255,stein,21,control_mse,without_robust_and_untrained,100,25,-0.04830450677490539,0.6331835794258994
+stein_8,One-sided Stein  8/255,stein,22,control_slope,all_models,40,23,0.10956390981348874,0.5009470851555418
+stein_8,One-sided Stein  8/255,stein,22,control_slope,without_untrained,22,16,0.018389573987198038,0.9352619175148859
+stein_8,One-sided Stein  8/255,stein,22,control_slope,without_robust,40,23,0.10956390981348874,0.5009470851555418
+stein_8,One-sided Stein  8/255,stein,22,control_slope,without_robust_and_untrained,22,16,0.018389573987198038,0.9352619175148859
+stein_8,One-sided Stein  8/255,stein,22,control_mse,all_models,40,23,0.21021080451168708,0.19293858178676931
+stein_8,One-sided Stein  8/255,stein,22,control_mse,without_untrained,22,16,-0.03805946989550948,0.8664614756852411
+stein_8,One-sided Stein  8/255,stein,22,control_mse,without_robust,40,23,0.21021080451168708,0.19293858178676931
+stein_8,One-sided Stein  8/255,stein,22,control_mse,without_robust_and_untrained,22,16,-0.03805946989550948,0.8664614756852411
+stein_16,One-sided Stein  16/255,stein,23,control_slope,all_models,33,21,-0.030931601901127988,0.8643198370554961
+stein_16,One-sided Stein  16/255,stein,23,control_slope,without_untrained,33,21,-0.030931601901127988,0.8643198370554961
+stein_16,One-sided Stein  16/255,stein,23,control_slope,without_robust,33,21,-0.030931601901127988,0.8643198370554961
+stein_16,One-sided Stein  16/255,stein,23,control_slope,without_robust_and_untrained,33,21,-0.030931601901127988,0.8643198370554961
+stein_16,One-sided Stein  16/255,stein,23,control_mse,all_models,33,21,-0.09489771197640395,0.5993649402911305
+stein_16,One-sided Stein  16/255,stein,23,control_mse,without_untrained,33,21,-0.09489771197640395,0.5993649402911305
+stein_16,One-sided Stein  16/255,stein,23,control_mse,without_robust,33,21,-0.09489771197640395,0.5993649402911305
+stein_16,One-sided Stein  16/255,stein,23,control_mse,without_robust_and_untrained,33,21,-0.09489771197640395,0.5993649402911305
+stein_antithetic_0p5,Antithetic Stein  0.5/255,stein_antithetic,24,control_slope,all_models,250,25,0.5262456262774795,3.286203196646178e-19
+stein_antithetic_0p5,Antithetic Stein  0.5/255,stein_antithetic,24,control_slope,without_untrained,225,25,0.5688666227234864,1.0848879056723215e-20
+stein_antithetic_0p5,Antithetic Stein  0.5/255,stein_antithetic,24,control_slope,without_robust,200,25,0.06180947591508382,0.384589739777507
+stein_antithetic_0p5,Antithetic Stein  0.5/255,stein_antithetic,24,control_slope,without_robust_and_untrained,175,25,0.10979196210395782,0.14807098981393566
+stein_antithetic_0p5,Antithetic Stein  0.5/255,stein_antithetic,24,control_mse,all_models,250,25,0.4121780372310287,1.1320153563928792e-11
+stein_antithetic_0p5,Antithetic Stein  0.5/255,stein_antithetic,24,control_mse,without_untrained,225,25,0.4077830818110493,1.9999678545337623e-10
+stein_antithetic_0p5,Antithetic Stein  0.5/255,stein_antithetic,24,control_mse,without_robust,200,25,0.07805553818815109,0.2719295057855878
+stein_antithetic_0p5,Antithetic Stein  0.5/255,stein_antithetic,24,control_mse,without_robust_and_untrained,175,25,0.0007197500971902497,0.9924575777222143
+stein_antithetic_2,Antithetic Stein  2/255,stein_antithetic,25,control_slope,all_models,250,25,0.5288568902217896,2.037104668239698e-19
+stein_antithetic_2,Antithetic Stein  2/255,stein_antithetic,25,control_slope,without_untrained,225,25,0.5357791303353254,4.065389120954499e-18
+stein_antithetic_2,Antithetic Stein  2/255,stein_antithetic,25,control_slope,without_robust,200,25,0.11579282847414434,0.10251305500991909
+stein_antithetic_2,Antithetic Stein  2/255,stein_antithetic,25,control_slope,without_robust_and_untrained,175,25,0.04307375074704077,0.5713996131596615
+stein_antithetic_2,Antithetic Stein  2/255,stein_antithetic,25,control_mse,all_models,250,25,0.4209332091500556,3.7138603967928745e-12
+stein_antithetic_2,Antithetic Stein  2/255,stein_antithetic,25,control_mse,without_untrained,225,25,0.3815088332182611,3.2978942183664947e-09
+stein_antithetic_2,Antithetic Stein  2/255,stein_antithetic,25,control_mse,without_robust,200,25,0.12600168720452448,0.07542748711348458
+stein_antithetic_2,Antithetic Stein  2/255,stein_antithetic,25,control_mse,without_robust_and_untrained,175,25,-0.03765528680811822,0.6207848595873217
+stein_antithetic_8,Antithetic Stein  8/255,stein_antithetic,26,control_slope,all_models,250,25,0.49581709988721956,6.451159913957225e-17
+stein_antithetic_8,Antithetic Stein  8/255,stein_antithetic,26,control_slope,without_untrained,225,25,0.45170433732864157,1.0346253885454365e-12
+stein_antithetic_8,Antithetic Stein  8/255,stein_antithetic,26,control_slope,without_robust,200,25,0.20511757927722385,0.0035721542459016234
+stein_antithetic_8,Antithetic Stein  8/255,stein_antithetic,26,control_slope,without_robust_and_untrained,175,25,0.028812953358496776,0.7050542966100367
+stein_antithetic_8,Antithetic Stein  8/255,stein_antithetic,26,control_mse,all_models,250,25,0.4033459653279625,3.373672560856546e-11
+stein_antithetic_8,Antithetic Stein  8/255,stein_antithetic,26,control_mse,without_untrained,225,25,0.3144614663451447,1.4844765605359089e-06
+stein_antithetic_8,Antithetic Stein  8/255,stein_antithetic,26,control_mse,without_robust,200,25,0.18110391013174099,0.010276031082905548
+stein_antithetic_8,Antithetic Stein  8/255,stein_antithetic,26,control_mse,without_robust_and_untrained,175,25,-0.041258432804038105,0.5877377330423662
+stein_antithetic_16,Antithetic Stein  16/255,stein_antithetic,27,control_slope,all_models,250,25,0.4186769322359731,4.964851332572242e-12
+stein_antithetic_16,Antithetic Stein  16/255,stein_antithetic,27,control_slope,without_untrained,225,25,0.3255107602552981,5.97294282660737e-07
+stein_antithetic_16,Antithetic Stein  16/255,stein_antithetic,27,control_slope,without_robust,200,25,0.21181457395148598,0.002604112998034467
+stein_antithetic_16,Antithetic Stein  16/255,stein_antithetic,27,control_slope,without_robust_and_untrained,175,25,-0.02923327908912085,0.7009557499507272
+stein_antithetic_16,Antithetic Stein  16/255,stein_antithetic,27,control_mse,all_models,250,25,0.35469158693714864,7.988276318354076e-09
+stein_antithetic_16,Antithetic Stein  16/255,stein_antithetic,27,control_mse,without_untrained,225,25,0.22449539005640107,0.000693653308706551
+stein_antithetic_16,Antithetic Stein  16/255,stein_antithetic,27,control_mse,without_robust,200,25,0.1892484977921913,0.007276900502276795
+stein_antithetic_16,Antithetic Stein  16/255,stein_antithetic,27,control_mse,without_robust_and_untrained,175,25,-0.06364400394352462,0.40273530051798767
