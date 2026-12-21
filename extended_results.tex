@@ -158,7 +158,9 @@ $\lambda^\star_{acc}\approx2$--$2.5\,\lambda^\star_{gen}$.}
 \begin{figure}[ht]
 \centering
 % Source: CR/notebooks/outputs/pixel_ridge/vanhateren_selection_estimation/selection_vs_estimation_extended_with_sklearn_cv.pdf
-\includegraphics[width=0.95\linewidth]{figures/supp/selection_vs_estimation_extended_with_sklearn_cv.pdf}
+% Replotted at print size by notes/replot_selection_vs_estimation.py from figures/supp/sources/selection_*.csv
+% (in-figure title and footnotes moved to the caption).
+\includegraphics[width=\linewidth]{figures/supp/selection_vs_estimation_extended_with_sklearn_cv.pdf}
 \caption{\textbf{Fixed, prediction-selected and control-selected penalties
 along the noise axis} (van Hateren disk teacher, $d=10^4$, $n=10^3$).
 Columns: fixed regularization; penalty minimizing the DE of $E_{gen}$ (with
@@ -167,7 +169,12 @@ oracle).  Rows: normalized error, $R^2$ (symlog), true-on-fitted slope, and
 the selected $\kappa$ and $\lambda$.  Blue: generalization; orange:
 accentuation, leading DE (dashed), Gaussian surrogate
 (App.~\ref{sec:app-ratio-gaussian}; dash-dot) and Monte Carlo (markers: mean
-of 100 trials; bands: 10--90\% of trials).  At the prediction-selected penalty
+of 100 trials; bands: 10--90\% of trials).
+{\color{red}Error bars: $\pm2$ SE.  The Gaussian surrogate uses 8{,}192 draws,
+with $R^2_{acc}$ computed from per-draw inverse slopes.  Triangles with dotted
+lines (middle column only): empirical leave-one-out CV (scikit-learn), with
+hatched bands for its 10--90\% range over trials and its selected $\lambda$ in
+green.}  At the prediction-selected penalty
 the accentuation $R^2$ turns negative at high noise; at the control-selected
 penalty the leading DE underestimates the accentuation error by orders of
 magnitude, and the Gaussian surrogate is needed.}
@@ -196,16 +203,24 @@ magnitude, and the Gaussian surrogate is needed.}
 
 \begin{figure}[ht]
 \centering
-% Source: figures/ (already in paper repo; moved here from theory App. gauge-fragility)
-\includegraphics[width=1\linewidth]{figures/VanHateren_Top500PC_prediction_null_feature_rotation}\\
-\includegraphics[width=1\linewidth]{figures/VanHateren_Top100PC_prediction_null_feature_rotation}
+% [Polish] Previous images (two stacked PNGs):
+% \includegraphics[width=1\linewidth]{figures/VanHateren_Top500PC_prediction_null_feature_rotation}\\
+% \includegraphics[width=1\linewidth]{figures/VanHateren_Top100PC_prediction_null_feature_rotation}
+% Replotted at print size by notes/replot_null_rotation_figures.py from
+% figures/supp/sources/vanhateren_top_pc_tail_rotation_summary.csv (in-figure title and footnote moved to the caption).
+\includegraphics[width=\linewidth]{figures/supp/vanhateren_top_pc_tail_rotation.pdf}
 \caption{\textbf{Continuous prediction-null rotation on van Hateren images}
 {(similar to the construction of Corollary~\ref{cor:mr-rotation}, extended to a generic teacher)}, starting from the top-500 (top) and
 top-100 (bottom) PC projectors and rotating their null part {(the component orthogonal to $\Sigma^{1/2}\bstar$ and $\Sigma^{-1/2}\bstar$)} into the
 spectral tail.  Generalization error, $R^2_{gen}$ and the selected penalty are
 exactly constant in the tail loading $t$, while $\operatorname{Tr}(FF^\top)$,
 accentuation error, $R^2_{acc}$ and slope change by orders of magnitude.
-Lines: leading DE; markers: finite-$n$ Monte Carlo.}
+Lines: leading DE; markers: finite-$n$ Monte Carlo.
+{\color{red}Colors: noise level $\sigma^2/S$; dashed gray in the first panel:
+effective rank of $FF^\top$.  At $t=0$, $F$ is the unwhitened top-$p$ PC
+projector, which carries $99.998\%$ ($p=500$) and $99.96\%$ ($p=100$) of the
+signal variance; $F\Sigma F^\top$, $F\Sigma\bstar$ and $F\bstar$ stay fixed
+along the rotation.}}
 \label{fig:app-null-rotation}
 \end{figure}
 
@@ -214,7 +229,9 @@ Lines: leading DE; markers: finite-$n$ Monte Carlo.}
 % Source: CR/figures/null_rotations/vanhateren_null_givens_full_metrics_paper.pdf
 % Script: CR/scripts/plot_vanhateren_null_givens_paper.py (data:
 % tables/vanhateren_null_rotation_gap_summary.csv)
-\includegraphics[width=0.9\linewidth]{figures/supp/vanhateren_null_givens_full_metrics_paper.pdf}
+% Replotted in the style of Figs. app-null-rotation / supp-null-random by notes/replot_null_rotation_figures.py
+% from figures/supp/sources/vanhateren_null_rotation_gap_summary.csv (same data, panels and letters).
+\includegraphics[width=\linewidth]{figures/supp/vanhateren_null_givens_full_metrics_paper.pdf}
 \caption{\textbf{Rotating a single prediction-null row ($p=16$).}  One
 feature row turns from a high-variance direction (PC rank 21) to a
 low-variance one (PC rank 9500; input-variance ratio $3\times10^4$), all other
@@ -236,15 +253,24 @@ fixed at the DE-selected prediction optimum.}
 \begin{figure}[tbp]
 \centering
 % Source: CR/figures/null_rotations/vanhateren_p500_random_null_diversity.pdf
-\includegraphics[width=0.9\linewidth]{figures/supp/vanhateren_p500_random_null_diversity.pdf}
+% Replotted at print size by notes/replot_null_rotation_figures.py from
+% figures/supp/sources/vanhateren_p500_null_family_summary.csv (in-figure title and footnote removed; both were already in the caption).
+\includegraphics[width=\linewidth]{figures/supp/vanhateren_p500_random_null_diversity.pdf}
 \caption{\textbf{Random maps from the prediction-null family ($p=500$).}
 Each map independently randomizes 300 row-wise high-to-tail rotations and
 their pairings; $\Sigma_F$, $F\Sigma\bstar$ and the teacher overlap stay
 fixed.  Top: $\operatorname{Tr}(FF^\top)$ against the mean tail loading
 (color: effective rank), and $E_{gen}/S$ and $R^2_{gen}$ at four noise levels,
-identical for all maps.  Bottom: $E_{acc}/S$, $R^2_{acc}$ and slope$_{acc}$
-spread over orders of magnitude and degrade with
-$\operatorname{Tr}(FF^\top)$.  Filled: leading DE; open: exact finite-$n$
+identical for all maps.
+% [Polish] Previous version:
+% Bottom: $E_{acc}/S$, $R^2_{acc}$ and slope$_{acc}$
+% spread over orders of magnitude and degrade with
+% $\operatorname{Tr}(FF^\top)$.
+% TODO (Binxu): sample a random full rotation of the null part rather than
+% compositions of 2-d (row-wise) rotations.
+{\color{red}Bottom: control is poor for every map ($E_{acc}/S>0.99$,
+$R^2_{acc}\lesssim-10^{5}$, slope$_{acc}<4\times10^{-3}$) and degrades
+further with $\operatorname{Tr}(FF^\top)$.}  Filled: leading DE; open: exact finite-$n$
 Monte Carlo.}
 \label{fig:supp-null-random}
 \end{figure}
@@ -368,10 +394,17 @@ accumulates over hundreds of PCs.}
 $\log_{10}$ predictor, the site-residual Pearson correlation with control
 slope (left, sign flipped) and with direct control MSE (right), so that
 positive values are in the predicted direction.  Estimators
-(App.~\ref{sec:app-nonlinear-diagnostic}): held-out MSE, exact trace, exact
-and finite-difference local $V_\phi$, and smoothed-Jacobian, neighborhood,
-response-variance, finite-step, one-sided Stein and antithetic Stein versions
-at neighborhood scales $0.5$--$16/255$.  Filled: all 10 models ($n=250$);
+(App.~\ref{sec:app-nonlinear-diagnostic}):
+% [Polish] Previous version:
+% held-out MSE, exact trace, exact
+% and finite-difference local $V_\phi$, and smoothed-Jacobian, neighborhood,
+% response-variance, finite-step, one-sided Stein and antithetic Stein versions
+% at neighborhood scales $0.5$--$16/255$.
+{\color{red}held-out MSE, exact trace, exact and finite-difference (``Local
+FinDiff V'') local $V_\phi$, and smoothed-Jacobian (``Smooth''),
+neighborhood, response-variance (``Variance''), finite-step, one-sided Stein
+(``Stein'') and antithetic Stein versions at neighborhood scales
+$0.5$--$16/255$.}  Filled: all 10 models ($n=250$);
 open circles: without CLIPAG and robust RN50; diamonds: also without the
 untrained AlexNet.  Stars: Benjamini--Hochberg $q<0.05$ over the 28 tests;
 $n$ is annotated where fewer rows give a valid estimate.
@@ -399,7 +432,7 @@ Statistics: App.~\ref{sec:app-methods-stats}.}
 % changes it.}
 % Replotted by notes/replot_noise_geometry.py from figures/supp/sources/noise_geometry_trace_summary.csv
 % (names and colors as in Fig. supp-nonlinear-benchmark).
-\includegraphics[width=0.95\linewidth]{figures/supp/noise_geometry.pdf}
+\includegraphics[width=\linewidth]{figures/supp/noise_geometry.pdf}
 \caption{\textbf{Dependence of the gradient trace on the neighborhood scale $\tau$.}
 {\color{red}Finite-neighborhood traces
 $T_{\bullet}=\sum_k\frac{s_k}{(s_k+\kappa)^2}M_{\bullet,k}$
@@ -508,10 +541,15 @@ held-out MSE stays at or below $0.22$.}
 Fig.~\ref{fig:supp-nonlinear-robustness}: identical, but the $\log_{10}$
 predictor is also centered on its fixed all-10-model site mean, so only
 within-site differences between models enter on both axes.  The geometry
-predictors change little ($r=0.41$--$0.63$ for 9--10 models).  Held-out MSE
-gains a positive association here, up to $r=0.21$ in the control session and
-$0.45$ at the encoding endpoint, largest with the untrained AlexNet included;
-it vanishes for the seven conventional models ($r\le0.08$).}
+predictors change little ($r=0.41$--$0.63$ for 9--10 models).
+% [Polish] Previous version:
+% Held-out MSE
+% gains a positive association here, up to $r=0.21$ in the control session and
+% $0.45$ at the encoding endpoint, largest with the untrained AlexNet included;
+% it vanishes for the seven conventional models ($r\le0.08$).
+{\color{red}Held-out MSE gains a positive association here, up to $r=0.21$
+in rows A,\ B and $0.45$ in rows C,\ D, largest with the untrained AlexNet
+included; it vanishes for the seven conventional models ($r\le0.08$).}}
 \label{fig:supp-nonlinear-robustness-resid}
 \end{figure}
 
