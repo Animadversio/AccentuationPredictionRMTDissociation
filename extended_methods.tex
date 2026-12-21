@@ -325,20 +325,37 @@ while separate validation selection allows finite-sample Gram matrices and CV
 choices to differ across otherwise prediction-equivalent maps.
 
 \paragraph{Random maps.}
-The random-family experiment used a canonicalized $p=500$ problem with
-$\Sigma_F=I_p$ and the realizable teacher aligned to the first feature axis.
-Of the remaining 499 joint-null rows, 300 were rotated and 199 were fixed.
-Each rotatable high-variance row was a unit direction supported on three PCs
-drawn from ranks $0.002d$--$0.15d$ and orthogonal to both $b$ and $c$; its
-tail counterpart was constructed analogously from ranks $0.60d$--$d$.  Fixed
-rows drew one coordinate from each intermediate band $0.15d$--$0.30d$,
-$0.30d$--$0.45d$, and $0.45d$--$0.60d$.  For each of 300 random maps we
-sampled a global tail propensity $u\sim\operatorname{Unif}(0,1)$, independent
-row loadings $t_j\sim\operatorname{Beta}(1+12u,1+12(1-u))$, and a random
-high--tail pairing.  Every draw retained the same
-$(\Sigma_F,F\Sigma\bstar,F\bstar)$ but produced a different diagonal spectrum
-of $G$.  We evaluated the maps using 2000 shared exact Gaussian ridge trials
-at each of the four noise levels.
+% [Polish] Previous version (row-wise 2-d rotations; superseded by the Haar-frame experiment of Fig. supp-null-random):
+% The random-family experiment used a canonicalized $p=500$ problem with
+% $\Sigma_F=I_p$ and the realizable teacher aligned to the first feature axis.
+% Of the remaining 499 joint-null rows, 300 were rotated and 199 were fixed.
+% Each rotatable high-variance row was a unit direction supported on three PCs
+% drawn from ranks $0.002d$--$0.15d$ and orthogonal to both $b$ and $c$; its
+% tail counterpart was constructed analogously from ranks $0.60d$--$d$.  Fixed
+% rows drew one coordinate from each intermediate band $0.15d$--$0.30d$,
+% $0.30d$--$0.45d$, and $0.45d$--$0.60d$.  For each of 300 random maps we
+% sampled a global tail propensity $u\sim\operatorname{Unif}(0,1)$, independent
+% row loadings $t_j\sim\operatorname{Beta}(1+12u,1+12(1-u))$, and a random
+% high--tail pairing.  Every draw retained the same
+% $(\Sigma_F,F\Sigma\bstar,F\bstar)$ but produced a different diagonal spectrum
+% of $G$.  We evaluated the maps using 2000 shared exact Gaussian ridge trials
+% at each of the four noise levels.
+{\color{red}The random-family experiment (Fig.~\ref{fig:supp-null-random})
+used a canonicalized $p=500$ problem with $\Sigma_F=I_p$ and the realizable
+teacher aligned to the first feature axis.  In whitened coordinates, the
+remaining 499 rows were drawn as one random orthonormal frame: we sampled an
+$m\times499$ standard Gaussian matrix on the leading $m$ PCs, projected its
+columns off $b$ and $c$ restricted to those PCs, and orthonormalized it by QR,
+which gives a Haar-distributed frame of the constrained subspace.  We used 12
+log-spaced values of $m$ from 520 to $d=10^4$ with 25 draws each (300 maps);
+at $m=d$ the frame is a Haar-random element of the whole prediction-null
+family.  Every draw retained the same $(\Sigma_F,F\Sigma\bstar,F\bstar)$ but
+produced a different, non-diagonal $G=FF^\top$.  Because $\Sigma_F=I_p$ and
+the teacher lies on the first axis, the ridge fit is rotation invariant within
+the null block, so both the DE and the exact finite-$n$ sampler depend on $G$
+only through the teacher entry and the eigenvalues of its null block.  We
+evaluated the maps using 2000 shared exact Gaussian ridge trials at each of the
+four noise levels.}
 
 \paragraph{Single-row rotation.}
 Fig.~\ref{fig:supp-null-givens} uses the smallest version of the

@@ -250,28 +250,55 @@ fixed at the DE-selected prediction optimum.}
 \label{fig:supp-null-givens}
 \end{figure}
 
+% [Polish] Previous version of this figure (300 maps built from disjoint row-wise 2-d rotations;
+% figures/supp/vanhateren_p500_random_null_diversity.pdf, notes/replot_null_rotation_figures.py: random_maps):
+% \begin{figure}[tbp]
+% \centering
+% % Source: CR/figures/null_rotations/vanhateren_p500_random_null_diversity.pdf
+% % Replotted at print size by notes/replot_null_rotation_figures.py from
+% % figures/supp/sources/vanhateren_p500_null_family_summary.csv (in-figure title and footnote removed; both were already in the caption).
+% \includegraphics[width=\linewidth]{figures/supp/vanhateren_p500_random_null_diversity.pdf}
+% \caption{\textbf{Random maps from the prediction-null family ($p=500$).}
+% Each map independently randomizes 300 row-wise high-to-tail rotations and
+% their pairings; $\Sigma_F$, $F\Sigma\bstar$ and the teacher overlap stay
+% fixed.  Top: $\operatorname{Tr}(FF^\top)$ against the mean tail loading
+% (color: effective rank), and $E_{gen}/S$ and $R^2_{gen}$ at four noise levels,
+% identical for all maps.
+% % [Polish] Previous version:
+% % Bottom: $E_{acc}/S$, $R^2_{acc}$ and slope$_{acc}$
+% % spread over orders of magnitude and degrade with
+% % $\operatorname{Tr}(FF^\top)$.
+% % TODO (Binxu): sample a random full rotation of the null part rather than
+% % compositions of 2-d (row-wise) rotations.
+% {\color{red}Bottom: control is poor for every map ($E_{acc}/S>0.99$,
+% $R^2_{acc}\lesssim-10^{5}$, slope$_{acc}<4\times10^{-3}$) and degrades
+% further with $\operatorname{Tr}(FF^\top)$.}  Filled: leading DE; open: exact finite-$n$
+% Monte Carlo.}
+% \label{fig:supp-null-random}
+% \end{figure}
 \begin{figure}[tbp]
 \centering
-% Source: CR/figures/null_rotations/vanhateren_p500_random_null_diversity.pdf
-% Replotted at print size by notes/replot_null_rotation_figures.py from
-% figures/supp/sources/vanhateren_p500_null_family_summary.csv (in-figure title and footnote removed; both were already in the caption).
-\includegraphics[width=\linewidth]{figures/supp/vanhateren_p500_random_null_diversity.pdf}
-\caption{\textbf{Random maps from the prediction-null family ($p=500$).}
-Each map independently randomizes 300 row-wise high-to-tail rotations and
-their pairings; $\Sigma_F$, $F\Sigma\bstar$ and the teacher overlap stay
-fixed.  Top: $\operatorname{Tr}(FF^\top)$ against the mean tail loading
-(color: effective rank), and $E_{gen}/S$ and $R^2_{gen}$ at four noise levels,
-identical for all maps.
-% [Polish] Previous version:
-% Bottom: $E_{acc}/S$, $R^2_{acc}$ and slope$_{acc}$
-% spread over orders of magnitude and degrade with
-% $\operatorname{Tr}(FF^\top)$.
-% TODO (Binxu): sample a random full rotation of the null part rather than
-% compositions of 2-d (row-wise) rotations.
-{\color{red}Bottom: control is poor for every map ($E_{acc}/S>0.99$,
-$R^2_{acc}\lesssim-10^{5}$, slope$_{acc}<4\times10^{-3}$) and degrades
-further with $\operatorname{Tr}(FF^\top)$.}  Filled: leading DE; open: exact finite-$n$
-Monte Carlo.}
+% Data: notes/run_vanhateren_p500_haar_null_frames.py (run in the code repo; summary in
+% figures/supp/sources/vanhateren_p500_haar_null_frame_summary.csv).
+% Plot: notes/replot_null_rotation_figures.py: haar_maps.
+\includegraphics[width=\linewidth]{figures/supp/vanhateren_p500_haar_null_frames.pdf}
+\caption{\textbf{Random members of the prediction-null family ($p=500$,
+$n=1000$).}
+{\color{red}In whitened coordinates $A=F\Sigma^{1/2}$, the first feature row is
+the teacher direction and the other 499 rows are a single Haar-random
+orthonormal frame of the span of the leading $m$ PCs, constrained to be
+orthogonal to $\Sigma^{1/2}\bstar$ and $\Sigma^{-1/2}\bstar$, so that
+$\Sigma_F$, $F\Sigma\bstar$ and the teacher overlap $F\bstar$ are fixed
+($m=520$ to $10^4$ in 12 log-spaced steps, 25 draws each; $m=d=10^4$ is a
+Haar-random element of the whole family).  Colors: $\sigma^2/S=0.01,0.1,1,10$.
+Top: $\operatorname{Tr}(FF^\top)$ against $m$ (color: effective rank of
+$FF^\top$), and $E_{gen}/S$ and $R^2_{gen}$, identical for all 300 maps.
+Bottom: $E_{acc}/S$, $R^2_{acc}$ and slope$_{acc}$ are set by
+$\operatorname{Tr}(FF^\top)$, with negligible spread among draws at the same
+$m$, and degrade as the frame reaches into lower-variance PCs.  For the
+unrestricted frame ($m=d$) at $\sigma^2/S=0.01$, $R^2_{gen}=0.99$ while
+$R^2_{acc}\approx-2.6\times10^{6}$ and slope$_{acc}\approx6\times10^{-4}$.}
+Filled: leading DE; open: exact finite-$n$ Monte Carlo (2{,}000 fits).}
 \label{fig:supp-null-random}
 \end{figure}
 

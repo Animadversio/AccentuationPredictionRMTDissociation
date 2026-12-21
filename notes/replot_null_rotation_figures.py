@@ -140,6 +140,47 @@ def random_maps():
     fig.savefig(ROOT / 'tmp/null_random_preview.png', dpi=130); plt.close(fig)
 
 
+def haar_maps():
+    """p=500 Haar-random null frames in the span of the leading m PCs
+    (data: notes/run_vanhateren_p500_haar_null_frames.py, run on the workstation)."""
+    d = pd.read_csv(SRC / 'vanhateren_p500_haar_null_frame_summary.csv')
+    ratios = sorted(d.noise_signal_ratio.unique()); colors = noise_colors(ratios)
+    base = d[np.isclose(d.noise_signal_ratio, ratios[0])].sort_values('map_index')
+    trace = base.trace_g.to_numpy(); order = np.argsort(trace)
+    fig, axes = plt.subplots(2, 3, figsize=(7.4, 4.7))
+    sc = axes[0, 0].scatter(base.m, trace, c=base.effective_rank_g, cmap='magma', s=11, alpha=.8,
+                            edgecolor='none', vmin=340, vmax=480)
+    axes[0, 0].set_xscale('log'); axes[0, 0].set_yscale('log')
+    axes[0, 0].set_xlabel('PC span $m$ of the frame'); axes[0, 0].set_ylabel(r'$\mathrm{Tr}(FF^\top)$')
+    cb = fig.colorbar(sc, ax=axes[0, 0], pad=.02); cb.set_label('effective rank', fontsize=8.5, labelpad=2); cb.ax.tick_params(labelsize=8)
+    for color, ratio in zip(colors, ratios):
+        s = d[np.isclose(d.noise_signal_ratio, ratio)].sort_values('map_index')
+        for ax, (m, yl, _) in zip(axes[0, 1:], GEN):
+            ax.plot(trace[order], s[f'de_{m}'].to_numpy()[order], color=color, lw=1.5)
+            ax.scatter(trace[order][::25], s[f'mc_{m}_mean'].to_numpy()[order][::25], color=color, s=10,
+                       edgecolor='white', linewidth=.3, zorder=3)
+            ax.set_ylabel(yl)
+        for ax, (m, yl, scale) in zip(axes[1], ACC):
+            stat = 'median' if m == 'r2_acc' else 'mean'
+            ax.scatter(trace, s[f'de_{m}'], color=color, s=7, alpha=.45, edgecolor='none')
+            ax.scatter(trace, s[f'mc_{m}_{stat}'], facecolors='none', edgecolors=color, s=10,
+                       linewidths=.5, alpha=.7)
+            ax.set_ylabel(yl); acc_scale(ax, scale)
+    for i in range(2):
+        for j in range(3):
+            ax = axes[i, j]; ax.set_title(TITLES[i][j] if (i, j) != (0, 0) else 'Haar-random null frames'); style(ax)
+            if (i, j) != (0, 0):
+                ax.set_xscale('log'); ax.set_xlabel(r'$\mathrm{Tr}(FF^\top)$'); ax.set_xticks([1e5, 1e6, 1e7])
+    axes[0, 1].set_yscale('log')
+    axes[1, 0].set_yscale('linear'); axes[1, 0].set_ylim(.55, 1.03); axes[1, 0].set_yticks([.6, .7, .8, .9, 1.])
+    top_legend(fig, ratios, colors,
+               Line2D([], [], marker='o', color='.25', lw=0, ms=4, label='leading DE'),
+               Line2D([], [], marker='o', mfc='none', mec='.25', lw=0, ms=4, label='MC'))
+    fig.subplots_adjust(left=.1, right=.985, top=.865, bottom=.11, wspace=.62, hspace=.62)
+    fig.savefig(ROOT / 'figures/supp/vanhateren_p500_haar_null_frames.pdf')
+    fig.savefig(ROOT / 'tmp/null_haar_preview.png', dpi=130); plt.close(fig)
+
+
 def givens():
     """p=16 single-row Givens rotation (figures/supp/vanhateren_null_givens_full_metrics_paper.pdf);
     original plot: scripts/plot_vanhateren_null_givens_paper.py."""
@@ -192,4 +233,4 @@ def givens():
 
 
 if __name__ == '__main__':
-    continuous(); random_maps(); givens()
+    continuous(); random_maps(); haar_maps(); givens()
