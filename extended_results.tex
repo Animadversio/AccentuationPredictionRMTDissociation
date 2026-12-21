@@ -378,20 +378,48 @@ Statistics: App.~\ref{sec:app-methods-stats}.}
 
 \begin{figure}[ht]
 \centering
-% Source: CR/figures/nonlinear_control/biological_validation/site_centered_neighborhood_correlations.png
-\includegraphics[width=0.85\linewidth]{figures/supp/site_centered_neighborhood_correlations.png}\\[4pt]
+% [Polish] Top panel (site_centered_neighborhood_correlations.png) removed; caption rewritten.
+% Previous version:
+% % Source: CR/figures/nonlinear_control/biological_validation/site_centered_neighborhood_correlations.png
+% \includegraphics[width=0.85\linewidth]{figures/supp/site_centered_neighborhood_correlations.png}\\[4pt]
+% % Source: CR/figures/nonlinear_control/forward_noise/noise_geometry.pdf
+% \includegraphics[width=0.85\linewidth]{figures/supp/noise_geometry.pdf}
+% \caption{\textbf{Dependence on the neighborhood scale $\tau$.}
+% Top: site-centered Spearman correlation of neighborhood $V_\phi$ with control
+% slope and with direct control MSE against $\tau$, for three endpoint
+% definitions (control session with matched images; encoding session with
+% matched or all 195 held-out images), with all models (dashed) and without the
+% robust models (solid).  Bottom: neighborhood estimators of the trace relative
+% to the exact local trace for four models at matched $\mathrm{df}_2=375$ (10
+% seeds; error bars $\pm2$ MC SE).  For standard networks smoothing removes
+% most of the local gradient energy, whereas for the robust networks it barely
+% changes it.}
 % Source: CR/figures/nonlinear_control/forward_noise/noise_geometry.pdf
 \includegraphics[width=0.85\linewidth]{figures/supp/noise_geometry.pdf}
-\caption{\textbf{Dependence on the neighborhood scale $\tau$.}
-Top: site-centered Spearman correlation of neighborhood $V_\phi$ with control
-slope and with direct control MSE against $\tau$, for three endpoint
-definitions (control session with matched images; encoding session with
-matched or all 195 held-out images), with all models (dashed) and without the
-robust models (solid).  Bottom: neighborhood estimators of the trace relative
-to the exact local trace for four models at matched $\mathrm{df}_2=375$ (10
-seeds; error bars $\pm2$ MC SE).  For standard networks smoothing removes
-most of the local gradient energy, whereas for the robust networks it barely
-changes it.}
+\caption{\textbf{Dependence of the gradient trace on the neighborhood scale $\tau$.}
+{\color{red}Finite-neighborhood traces
+$T_{\bullet}=\sum_k\frac{s_k}{(s_k+\kappa)^2}M_{\bullet,k}$
+(Eq.~\ref{eq:nonlinear-neighborhood-estimators}), divided by the exact local
+trace $T_\phi(x_0,\kappa)$ (Eq.~\ref{eq:nonlinear-local-fragility}; dashed
+line), against the noise SD $\tau$ (in units of $1/255$) for four models at
+matched $\mathrm{df}_2=375$; mean over 10 seed images $x_0$, error bars $\pm2$
+MC SE.  Curves, named as in Fig.~\ref{fig:supp-nonlinear-benchmark}, with
+$z\sim\mathcal N(0,I)$:
+smoothed-Jacobian (green),
+$M_{smooth,k}=\|\E_z[J_\phi(x_0+\tau z)^\top v_k]\|^2$;
+neighborhood (gray, ``Mean local energy''),
+$M_{neighbor,k}=\E_z\|J_\phi(x_0+\tau z)^\top v_k\|^2$;
+response-variance (blue, ``Noise covariance''),
+$M_{var,k}=\tau^{-2}\Var_z[v_k^\top\phi(x_0+\tau z)]$;
+finite-step (orange, ``Total response change''),
+$M_{step,k}=\tau^{-2}\E_z[(v_k^\top\phi(x_0+\tau z)-v_k^\top\phi(x_0))^2]$.
+Black dot at $\tau=0$: finite-difference check of the exact local trace.
+For the standard RN50 and DINOv2, gradients vary in direction across the
+neighborhood and largely cancel on averaging, so the smoothed-Jacobian trace
+falls to about $1\%$ of the local trace at $16/255$; for the robust RN50 and
+CLIPAG it retains $51\%$ and $94\%$.  The finite-step version also contains
+the mean drift of the response, which dominates at large $\tau$ for the two
+robust models.}}
 \label{fig:supp-smoothing-scale}
 \end{figure}
 
@@ -403,22 +431,51 @@ changes it.}
 % Not included (superseded): site_centered_predictor_benchmark_encoding_session.png;
 % session_endpoint_image_bootstrap.png (sign conflict, issue F4).
 \includegraphics[width=\linewidth]{figures/supp/robustness_benchmark_main.pdf}
-\caption{\textbf{Robustness of the model ranking to the endpoint.}  Same
-convention as Fig.~\ref{fig:nonlinear-biological-validation}D: raw
-$\log_{10}$ predictor against the outcome minus its fixed all-10-model site
-mean; direction-aligned Pearson correlation (sign flipped for control slope,
-so positive is the predicted direction).
-\textbf{A,\,B}~Control session with the cross-session affine map
-(Eq.~\ref{eq:app-cross-session-affine}); A extends
-Fig.~\ref{fig:nonlinear-biological-validation}D to more estimators, B uses the
-direct control MSE.
-\textbf{C,\,D}~Encoding-session endpoint: held-out MSE and $V_\phi$ evaluated
-on the 195 held-out encoding-session images, outcomes on the upstream
-(identity) scale without the affine map.  Markers: all 10 models (filled
+% [Polish] Previous caption:
+% \caption{\textbf{Robustness of the model ranking to the endpoint.}  Same
+% convention as Fig.~\ref{fig:nonlinear-biological-validation}D: raw
+% $\log_{10}$ predictor against the outcome minus its fixed all-10-model site
+% mean; direction-aligned Pearson correlation (sign flipped for control slope,
+% so positive is the predicted direction).
+% \textbf{A,\,B}~Control session with the cross-session affine map
+% (Eq.~\ref{eq:app-cross-session-affine}); A extends
+% Fig.~\ref{fig:nonlinear-biological-validation}D to more estimators, B uses the
+% direct control MSE.
+% \textbf{C,\,D}~Encoding-session endpoint: held-out MSE and $V_\phi$ evaluated
+% on the 195 held-out encoding-session images, outcomes on the upstream
+% (identity) scale without the affine map.  Markers: all 10 models (filled
+% diamond), without the untrained AlexNet (filled circle), without CLIPAG and
+% robust RN50 (open diamond), without all three (open circle); stars: raw
+% $p<0.05$.  For 9--10 models, the exact trace, exact local $V_\phi$ and
+% neighborhood $V_\phi$ ($16/255$) reach $r=0.35$--$0.62$ at both endpoints and
+% for both outcomes, while held-out MSE stays at or below $0.18$.
+% Spearman and predictor-residualized versions:
+% Figs.~\ref{fig:supp-nonlinear-robustness-spearman}
+% and~\ref{fig:supp-nonlinear-robustness-resid}.}
+\caption{\textbf{Robustness of the model ranking to the session of the
+held-out error and to the affine map.}  Same convention as
+Fig.~\ref{fig:nonlinear-biological-validation}D: raw $\log_{10}$ predictor
+against the outcome minus its fixed all-10-model site mean; direction-aligned
+Pearson correlation (sign flipped for control slope, so positive is the
+predicted direction).
+{\color{red}Columns: control slope (A,\ C) and direct control MSE (B,\ D),
+both measured on the accentuated images.  Rows differ in two things only:
+which session supplies the held-out natural-image error $E_{val}$, which is
+the ``Held-out MSE'' predictor and the prefactor of $V_\phi=E_{val}T/n$, and
+whether model predictions pass through the cross-session affine map
+(Eq.~\ref{eq:app-cross-session-affine}); the traces $T$ are identical.
+\textbf{A,\ B}.~$E_{val}$ is computed against control-session responses to the
+held-out natural images repeated in that session (22--50 per monkey), and
+predictions are affine-mapped for both $E_{val}$ and the control outcomes; A
+extends Fig.~\ref{fig:nonlinear-biological-validation}D to more estimators.
+\textbf{C,\ D}.~$E_{val}$ is computed against encoding-session responses to
+all 195 held-out natural images, and predictions are used unmapped (identity
+scale) for both $E_{val}$ and the control outcomes.}
+Markers: all 10 models (filled
 diamond), without the untrained AlexNet (filled circle), without CLIPAG and
 robust RN50 (open diamond), without all three (open circle); stars: raw
 $p<0.05$.  For 9--10 models, the exact trace, exact local $V_\phi$ and
-neighborhood $V_\phi$ ($16/255$) reach $r=0.35$--$0.62$ at both endpoints and
+neighborhood $V_\phi$ ($16/255$) reach $r=0.35$--$0.62$ in both rows and
 for both outcomes, while held-out MSE stays at or below $0.18$.
 Spearman and predictor-residualized versions:
 Figs.~\ref{fig:supp-nonlinear-robustness-spearman}
@@ -454,36 +511,38 @@ it vanishes for the seven conventional models ($r\le0.08$).}
 \label{fig:supp-nonlinear-robustness-resid}
 \end{figure}
 
+% [Polish] Figs. supp-affine-calibration and supp-stein-validation commented out;
+% their key numbers are now stated in App. B (extended_methods.tex).
 % Validation figures supporting the methods (App.~\ref{sec:app-methods-neural-data},
 % \ref{sec:app-methods-nonlinear}); placed here so all figures stay in App. A.
-\begin{figure}[ht]
-\centering
+% \begin{figure}[ht]
+% \centering
 % Source: CR/figures/nonlinear_control/biological_validation/crosssession_anchor_affine_validation.png
-\includegraphics[width=\linewidth]{figures/supp/crosssession_anchor_affine_validation.png}
-\caption{\textbf{Encoding-to-control affine calibration from natural anchors
-only.}  Left: median MSE relative to the identity map, by monkey, for a site
-map fitted on all anchors, on training anchors only (used throughout), and a
-leaky refit on the accentuated responses (lower bound).  Middle: frozen gain
-$b$ of each site against its train-anchor cross-session correlation.  Right:
-site-residual Spearman correlation of matched $V_\phi$ with the control
-outcome under the identity and the site map.
-Methods: App.~\ref{sec:app-methods-neural-data}.}
-\label{fig:supp-affine-calibration}
-\end{figure}
+% \includegraphics[width=\linewidth]{figures/supp/crosssession_anchor_affine_validation.png}
+% \caption{\textbf{Encoding-to-control affine calibration from natural anchors
+% only.}  Left: median MSE relative to the identity map, by monkey, for a site
+% map fitted on all anchors, on training anchors only (used throughout), and a
+% leaky refit on the accentuated responses (lower bound).  Middle: frozen gain
+% $b$ of each site against its train-anchor cross-session correlation.  Right:
+% site-residual Spearman correlation of matched $V_\phi$ with the control
+% outcome under the identity and the site map.
+% Methods: App.~\ref{sec:app-methods-neural-data}.}
+% \label{fig:supp-affine-calibration}
+% \end{figure}
 
-\begin{figure}[ht]
-\centering
+% \begin{figure}[ht]
+% \centering
 % Source: CR/figures/nonlinear_control/biological_validation/stein_nested_full_validation.png
-\includegraphics[width=\linewidth]{figures/supp/stein_nested_full_validation.png}
-\caption{\textbf{Stein estimators of the smoothed trace}, nested over
-$R=64$--$512$ Gaussian directions on all 250 site--model pairs: fraction of
-positive trace estimates, median Monte Carlo SE relative to the smoothed
-trace, and median relative deviation from the smoothed-Jacobian trace, for
-the one-sided (orange) and antithetic (blue) estimators
-(Eq.~\ref{eq:nonlinear-stein-estimator}) at four neighborhood scales.
-Methods: App.~\ref{sec:app-methods-nonlinear}.}
-\label{fig:supp-stein-validation}
-\end{figure}
+% \includegraphics[width=\linewidth]{figures/supp/stein_nested_full_validation.png}
+% \caption{\textbf{Stein estimators of the smoothed trace}, nested over
+% $R=64$--$512$ Gaussian directions on all 250 site--model pairs: fraction of
+% positive trace estimates, median Monte Carlo SE relative to the smoothed
+% trace, and median relative deviation from the smoothed-Jacobian trace, for
+% the one-sided (orange) and antithetic (blue) estimators
+% (Eq.~\ref{eq:nonlinear-stein-estimator}) at four neighborhood scales.
+% Methods: App.~\ref{sec:app-methods-nonlinear}.}
+% \label{fig:supp-stein-validation}
+% \end{figure}
 
 % Keep all supplementary figures within Appendix A.
 \clearpage
