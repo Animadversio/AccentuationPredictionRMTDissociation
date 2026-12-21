@@ -82,9 +82,9 @@ Setting: App.~\ref{sec:app-methods-geometry}.}
 \caption{\textbf{Error landscapes: deterministic equivalent versus
 natural-image Monte Carlo} over the full grid of Fig.~\ref{fig:pixel}
 (114 noise levels $\times$ 478 penalties, $\kappa$ up to $10^4$).
-\textbf{A,\,B}~Leading DE of the normalized prediction error $E_{gen}/S$ and
+\textbf{A,\ B}.~Leading DE of the normalized prediction error $E_{gen}/S$ and
 control error $E_{acc}/S$ (Eq.~\ref{eq:pixel-de}).
-\textbf{C,\,D}~Mean over 100 natural-image Monte Carlo trials on the same
+\textbf{C,\ D}.~Mean over 100 natural-image Monte Carlo trials on the same
 grid.  Lines (same in all panels): prediction optimum $\kappa^\star_{gen}$
 (blue), control optimum $\kappa^\star_{acc}$ (orange dashed), both from the
 DE, and median empirical LOOCV penalty (green dotted).  For
@@ -220,10 +220,10 @@ feature row turns from a high-variance direction (PC rank 21) to a
 low-variance one (PC rank 9500; input-variance ratio $3\times10^4$), all other
 rows fixed, so that $\Sigma_F$, $F\Sigma\bstar$ and $F\bstar$ stay constant.
 Colors: $\sigma^2/S=0.01,0.1,1,10$.
-\textbf{A}~$\operatorname{Tr}(FF^\top)$ grows 27-fold while the effective
+\textbf{A}.~$\operatorname{Tr}(FF^\top)$ grows 27-fold while the effective
 rank of $FF^\top$ falls from 14 to 1.
-\textbf{B,\,C}~$E_{gen}/S$ and $R^2_{gen}$ are exactly invariant.
-\textbf{D--F}~$E_{acc}/S$, $R^2_{acc}$ and slope$_{acc}$ degrade
+\textbf{B,\ C}.~$E_{gen}/S$ and $R^2_{gen}$ are exactly invariant.
+\textbf{D--F}.~$E_{acc}/S$, $R^2_{acc}$ and slope$_{acc}$ degrade
 monotonically; at $\sigma^2/S=0.01$, $R^2_{acc}$ falls from $0.93$ to $-11$.
 Because $FF^\top$ is dominated by one row, the control ratio does not
 concentrate: the leading DE (dotted) overstates the loss, whereas the
@@ -270,10 +270,13 @@ Monte Carlo.}
 \caption{\textbf{Neuronal peer review.}  Rows: model that generated the
 accentuated images; columns: model whose predictions are compared with the
 measured responses; boxed diagonal: self-evaluation.  Each cell is the
-equal-weight mean over 25 sites of \textbf{A}~MSE, \textbf{B}~Pearson $r$,
-\textbf{C}~identity $R^2$ (symlog color scale) and \textbf{D}~the OLS slope of
-measured on predicted response (color centered at one), with predictions
-mapped to the control session by the frozen site affine map.
+equal-weight mean over 25 sites, with predictions mapped to the control
+session by the frozen site affine map.
+\textbf{A}.~MSE.
+\textbf{B}.~Pearson $r$.
+\textbf{C}.~Identity $R^2$ (symlog color scale).
+\textbf{D}.~OLS slope of measured on predicted response (color centered at
+one).
 Self-evaluation has slope below one and strongly negative $R^2$ for every
 model, whereas peer slopes are mostly above one (Sec.~\ref{sec:pixel}).
 Methods: App.~\ref{sec:app-methods-peer}.}
@@ -288,14 +291,14 @@ Methods: App.~\ref{sec:app-methods-peer}.}
 \includegraphics[width=0.95\linewidth]{figures/supp/peer_review_self_vs_peer_vertical.pdf}
 \caption{\textbf{Self-evaluation versus peer review.}  Top row: identity
 $R^2$; bottom row: slope.
-\textbf{A,\,C}~For each generator model, the self cell (diamond) and the nine
+\textbf{A,\ C}.~For each generator model, the self cell (diamond) and the nine
 peer reviewers (gray dots; bar: median), from the 25-site-averaged matrices of
 Fig.~\ref{fig:supp-neural-peer-matrix}C,D ($R^2$ on a symlog axis).  Every self slope is below one and
 every self $R^2$ is negative; 80 of 90 peer slopes exceed one.  Over matrix
 cells, peer versus self: $R^2$ $0.04$ $[-0.06,0.10]$ versus $-4.17$
 $[-4.59,-3.51]$, slope $1.35$ $[1.14,1.59]$ versus $0.38$ $[0.33,0.42]$
 (median [IQR]).
-\textbf{B,\,D}~Paired site contrasts for the same metric (mean over peer
+\textbf{B,\ D}.~Paired site contrasts for the same metric (mean over peer
 cells minus mean over self cells; log axis in B, linear from zero in D; bar:
 median), colored by subject: all 25 sites favor peer review on both metrics.
 Reviewer-label permutation $p<5\times10^{-6}$; with five subjects the exact
