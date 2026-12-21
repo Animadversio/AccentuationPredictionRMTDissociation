@@ -40,16 +40,16 @@ derivation order, then proofs grouped by topic.
 \caption{\textbf{Exact conditional geometry of ridge estimators in two
 dimensions}, in the plane of a high-variance ($s_1=1$) and a low-variance
 ($s_2=0.04$) PC for a fixed design $X$.
-\textbf{(a)}~Fixed $\lambda=0.05$ ($\kappa=0.0518$), $\sigma^2$ on a log grid:
-the conditional law of $\bhat\mid X$ keeps its mean, its 68\% ellipses grow
-with $\sigma$, and one coupled noise realization (purple) moves affinely in
+\textbf{(a)}~Fixed $\lambda=0.05$ ($\kappa=0.0518$), varying $\sigma^2=[0.01,0.1,1.4]$:
+the conditional distribution of $\bhat\mid X$ keeps its mean, its 68\% ellipses grow
+with $\sigma$; with a fixed noise realization (solid purple arrow line), $\bhat$ moves affinely in
 $\sigma$.
-\textbf{(b)}~Fixed $\sigma^2=0.5$, $\lambda$ on a log grid: the conditional
-mean path (dashed) shrinks toward the origin while the covariance contracts.
-Blue: prediction equal-error ellipses around $\bstar$; orange: control
-equal-error spheres (solid: $z=0$).  The prediction-stationary penalty
+\textbf{(b)}~Fixed $\sigma^2=0.5$, varying $\lambda$ on a log grid: when increasing penalty $\lambda\to \infty$, the conditional
+mean $\mathbb E_\epsilon[\bhat | X]$ (purple dashed) shrinks toward the origin while the covariance contracts and reshapes; with a fixed noise realization, the regularization path $\bhat (\lambda)$ deviates from the conditional mean and traces a similar shrinkage path.
+Blue: prediction iso-error ellipses around $\bstar$; orange: control
+iso-error spheres (solid: $z=0$), with diameter joining $0$ and $(1+z)\bstar$.  The prediction-stationary penalty
 ($\lambda_{\rm pred}=0.0177$) and the control-calibrated penalty
-($\lambda_{\rm ctrl}=0.0258$) are distinct points on the path.
+($\lambda_{\rm ctrl}=0.0258$) are distinct points on the path of $\bhat(\lambda)$: determined by tangency with the prediction iso-error ellipse and intersection with the control zero-error sphere, respectively.
 Setting: App.~\ref{sec:app-methods-geometry}.}
 \label{fig:supp-ridge-path-geometry}
 \end{figure}
@@ -396,7 +396,7 @@ Statistics: App.~\ref{sec:app-methods-stats}.}
 % changes it.}
 % Replotted by notes/replot_noise_geometry.py from figures/supp/sources/noise_geometry_trace_summary.csv
 % (names and colors as in Fig. supp-nonlinear-benchmark).
-\includegraphics[width=0.85\linewidth]{figures/supp/noise_geometry.pdf}
+\includegraphics[width=0.95\linewidth]{figures/supp/noise_geometry.pdf}
 \caption{\textbf{Dependence of the gradient trace on the neighborhood scale $\tau$.}
 {\color{red}Finite-neighborhood traces
 $T_{\bullet}=\sum_k\frac{s_k}{(s_k+\kappa)^2}M_{\bullet,k}$
