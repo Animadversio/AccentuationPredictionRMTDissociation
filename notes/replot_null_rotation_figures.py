@@ -157,14 +157,14 @@ def haar_maps():
         s = d[np.isclose(d.noise_signal_ratio, ratio)].sort_values('map_index')
         for ax, (m, yl, _) in zip(axes[0, 1:], GEN):
             ax.plot(trace[order], s[f'de_{m}'].to_numpy()[order], color=color, lw=1.5)
-            ax.scatter(trace[order][::25], s[f'mc_{m}_mean'].to_numpy()[order][::25], color=color, s=10,
-                       edgecolor='white', linewidth=.3, zorder=3)
+            g = s.groupby('m')[['trace_g', f'mc_{m}_mean']].median()
+            ax.scatter(g.trace_g, g[f'mc_{m}_mean'], color=color, s=14, edgecolor='white', linewidth=.4, zorder=3)
             ax.set_ylabel(yl)
         for ax, (m, yl, scale) in zip(axes[1], ACC):
             stat = 'median' if m == 'r2_acc' else 'mean'
-            ax.scatter(trace, s[f'de_{m}'], color=color, s=7, alpha=.45, edgecolor='none')
-            ax.scatter(trace, s[f'mc_{m}_{stat}'], facecolors='none', edgecolors=color, s=10,
-                       linewidths=.5, alpha=.7)
+            ax.plot(trace[order], s[f'de_{m}'].to_numpy()[order], color=color, lw=1.5)
+            g = s.groupby('m')[['trace_g', f'mc_{m}_{stat}']].median()   # one marker per m: median of the 25 draws
+            ax.scatter(g.trace_g, g[f'mc_{m}_{stat}'], color=color, s=14, edgecolor='white', linewidth=.4, zorder=3)
             ax.set_ylabel(yl); acc_scale(ax, scale)
     for i in range(2):
         for j in range(3):
@@ -174,8 +174,8 @@ def haar_maps():
     axes[0, 1].set_yscale('log')
     axes[1, 0].set_yscale('linear'); axes[1, 0].set_ylim(.55, 1.03); axes[1, 0].set_yticks([.6, .7, .8, .9, 1.])
     top_legend(fig, ratios, colors,
-               Line2D([], [], marker='o', color='.25', lw=0, ms=4, label='leading DE'),
-               Line2D([], [], marker='o', mfc='none', mec='.25', lw=0, ms=4, label='MC'))
+               Line2D([], [], color='.25', lw=1.5, label='leading DE'),
+               Line2D([], [], marker='o', color='.25', lw=0, ms=4.5, label='MC'))
     fig.subplots_adjust(left=.1, right=.985, top=.865, bottom=.11, wspace=.62, hspace=.62)
     fig.savefig(ROOT / 'figures/supp/vanhateren_p500_haar_null_frames.pdf')
     fig.savefig(ROOT / 'tmp/null_haar_preview.png', dpi=130); plt.close(fig)
