@@ -299,10 +299,10 @@ $n=1000$).}
 % $m$, and degrade as the frame reaches into lower-variance PCs.  For the
 % unrestricted frame ($m=d$) at $\sigma^2/S=0.01$, $R^2_{gen}=0.99$ while
 % $R^2_{acc}\approx-2.6\times10^{6}$ and slope$_{acc}\approx6\times10^{-4}$.}
-{\color{red}All 300 feature maps $F$ share the same $\Sigma_F=I$,
+All 300 feature maps $F$ share the same $\Sigma_F=I$,
 $F\Sigma\bstar$ and teacher overlap $F\bstar$, and hence the same prediction;
 they differ only in $FF^\top$.
-\emph{Sampling.}  One feature is the teacher readout.  The other 499 are a
+\emph{Sampling.}  One feature (row in $F$) is the teacher readout.  The other 499 are a
 random set of unit-variance, mutually uncorrelated features that are built
 from the leading $m$ image PCs only, are uncorrelated with the target and
 orthogonal to $\bstar$; the set is drawn uniformly among all such sets (a
@@ -323,7 +323,7 @@ $R^2_{acc}\approx-2.6\times10^{6}$ and slope$_{acc}\approx6\times10^{-4}$.
 benign (at $m=520$, slope$_{acc}\approx0.23$), whereas rotating them into
 low-variance PCs is what destroys control: from $m=520$ to $m=d$,
 $\operatorname{Tr}(FF^\top)$ grows about 470-fold and slope$_{acc}$ falls
-about 360-fold, at unchanged prediction.}
+about 360-fold, at unchanged prediction.
 Filled: leading DE; open: exact finite-$n$ Monte Carlo (2{,}000 fits).}
 \label{fig:supp-null-random}
 \end{figure}
