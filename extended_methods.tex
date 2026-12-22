@@ -721,10 +721,11 @@ so these pointwise $p$ values are not treated as independent-sample
 confirmatory tests.  Companion tables report Spearman correlations and linear
 regressions with site-clustered standard errors.  A sensitivity analysis also
 removed each site's mean from the log predictor; another recomputed site means
-within each 10/9/8/7-model subset.  For the complete 28-predictor benchmark,
-Benjamini--Hochberg correction was applied within each biological endpoint and
-model subset; the paper-facing seven-predictor panel displays the unadjusted
-threshold and the full FDR view is reported separately.
+within each 10/9/8/7-model subset.
+% [Polish] Removed (no FDR view is reported): For the complete 28-predictor benchmark,
+% Benjamini--Hochberg correction was applied within each biological endpoint and
+% model subset; the paper-facing seven-predictor panel displays the unadjusted
+% threshold and the full FDR view is reported separately.
 
 Finite-image uncertainty in $E_{val}$ was assessed with 2000 bootstrap
 resamples.  Held-out image identities were resampled jointly for every
@@ -746,7 +747,7 @@ NumPy~2.0, SciPy~1.14, pandas~2.2, scikit-learn~1.6, and
 statsmodels~0.14; figures and progress monitoring used Matplotlib~3.8 and
 \texttt{tqdm}.  Linear-feature and null-rotation simulations used the measured
 $d=10{,}000$ natural-image spectrum, $n=1{,}000$ samples, and feature dimension
-up to $p=1{,}000$ ($p=500$ in the main construction).  These simulations ran
+up to $p=500$.  These simulations ran
 on CPU and required less than five CPU-minutes in aggregate; the
 full-dimensional PCA/whitening check required less than one minute on a single
 NVIDIA H100 80-GB GPU.
