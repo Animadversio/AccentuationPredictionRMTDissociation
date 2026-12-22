@@ -350,10 +350,20 @@ which gives a Haar-distributed frame of the constrained subspace.  We used 12
 log-spaced values of $m$ from 520 to $d=10^4$ with 25 draws each (300 maps);
 at $m=d$ the frame is a Haar-random element of the whole prediction-null
 family.  Every draw retained the same $(\Sigma_F,F\Sigma\bstar,F\bstar)$ but
-produced a different, non-diagonal $G=FF^\top$.  Because $\Sigma_F=I_p$ and
-the teacher lies on the first axis, the ridge fit is rotation invariant within
-the null block, so both the DE and the exact finite-$n$ sampler depend on $G$
-only through the teacher entry and the eigenvalues of its null block.  We
+produced a different $G=FF^\top$.  This matrix has the block form
+$G=\begin{pmatrix}g_0&0\\0&G_\perp\end{pmatrix}$: $g_0=G_{11}$ is the
+squared pixel norm of the teacher feature (first row of $F$), the same for all
+maps; $G_\perp$ is the $499\times499$ block of the null features, dense and
+different for every draw; and the off-diagonal entries vanish because the null
+features are orthogonal to $\bstar$.  $G$ enters the control metrics only
+through $D=\hat w^\top G\hat w=g_0\hat w_1^2+\hat w_\perp^\top
+G_\perp\hat w_\perp$, where $\hat w_1$ and $\hat w_\perp$ are the
+teacher and null components of the fitted readout.  Because $\Sigma_F=I_p$
+and the teacher lies on the first axis, the distribution of $\hat w_\perp$
+is invariant under rotations of the null features, so the distribution of $D$,
+and with it both the DE and the exact finite-$n$ sampler, depends on $G_\perp$
+only through its eigenvalues.  We therefore diagonalized $G_\perp$ for each
+map and used its eigenvalues as diagonal weights.  We
 evaluated the maps using 2000 shared exact Gaussian ridge trials at each of the
 four noise levels.}
 
