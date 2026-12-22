@@ -651,7 +651,7 @@ largest relative decomposition residual was $5.96\times10^{-8}$.  Nine
 CLIP-RN50 geometries had marginal finite-difference diagnostics, so their
 step-dependent smooth and neighborhood estimates were retained as
 sensitivities; exact VJPs and finite-response covariance do not depend on that
-step size.  Total production compute was estimated at approximately 1.4 H100 GPU-hours.
+step size.  Total production compute was approximately two H100 GPU-hours.
 
 % ---------------------------------------------------------------------------
 \subsection{Neuronal peer-review analysis}
@@ -679,17 +679,28 @@ total trials, and mean repeats were retained for every cell.
 For the self-versus-peer comparison, the 10 diagonal and 90 off-diagonal cells
 of the 25-site-averaged matrix were summarized by medians and interquartile
 ranges.  These cell counts are descriptive because rows and columns share
-models.  Dependence-aware inference used three complementary contrasts.  First,
-within each generator row we compared its diagonal value with the mean of its
-nine peer reviewers and applied a paired Wilcoxon test over ten generators.
-Second, we permuted the global reviewer labels 200,000 times while preserving
-the complete matrix rows and columns, testing whether the named self diagonal
-was unusually separated from a randomly matched diagonal.  Third, we formed a
-peer-minus-self contrast within each site, averaged the five sites within each
-subject, and used 100,000 equal-subject bootstrap resamples for confidence
-intervals.  With only five subjects, we also report the exact two-sided
-subject sign-flip test, whose minimum attainable $p$ value when all subjects
-agree is 0.0625.  For slope, signed deviation from one and
+models.
+% [Polish] Previous version (listed a Wilcoxon test and bootstrap intervals that are not reported):
+% Dependence-aware inference used three complementary contrasts.  First,
+% within each generator row we compared its diagonal value with the mean of its
+% nine peer reviewers and applied a paired Wilcoxon test over ten generators.
+% Second, we permuted the global reviewer labels 200,000 times while preserving
+% the complete matrix rows and columns, testing whether the named self diagonal
+% was unusually separated from a randomly matched diagonal.  Third, we formed a
+% peer-minus-self contrast within each site, averaged the five sites within each
+% subject, and used 100,000 equal-subject bootstrap resamples for confidence
+% intervals.  With only five subjects, we also report the exact two-sided
+% subject sign-flip test, whose minimum attainable $p$ value when all subjects
+% agree is 0.0625.
+{\color{red}Dependence-aware inference used two complementary tests
+(Fig.~\ref{fig:supp-neural-self-vs-peer}).  First, we permuted the global
+reviewer labels 200,000 times while preserving the complete matrix rows and
+columns, testing whether the named self diagonal was unusually separated from
+a randomly matched diagonal.  Second, we formed a peer-minus-self contrast
+within each site (panels B,\ D), averaged the five sites within each subject,
+and applied the exact two-sided subject sign-flip test; with only five
+subjects, its minimum attainable $p$ value when all subjects agree is
+0.0625.}  For slope, signed deviation from one and
 $|\mathrm{slope}-1|$ were kept separate: a change from slope below one to above
 one is not by itself improved calibration.
 
@@ -720,10 +731,18 @@ control-error proxies accompany smaller slopes.
 The figure reports ordinary two-sided Pearson correlations and marks raw
 $p<0.05$ as exploratory.  The 250 site--model rows are repeated measurements,
 so these pointwise $p$ values are not treated as independent-sample
-confirmatory tests.  Companion tables report Spearman correlations and linear
-regressions with site-clustered standard errors.  A sensitivity analysis also
-removed each site's mean from the log predictor; another recomputed site means
-within each 10/9/8/7-model subset.
+confirmatory tests.
+% [Polish] Previous version: Companion tables report Spearman correlations and linear
+% regressions with site-clustered standard errors.  A sensitivity analysis also
+% removed each site's mean from the log predictor; another recomputed site means
+% within each 10/9/8/7-model subset.
+{\color{red}Spearman correlations are shown in
+Fig.~\ref{fig:supp-nonlinear-robustness-spearman}.  A sensitivity analysis
+also removed each site's mean from the log predictor
+(Fig.~\ref{fig:supp-nonlinear-robustness-resid}); another recomputed the
+correlations within each 10/9/8/7-model subset (markers in
+Figs.~\ref{fig:supp-nonlinear-benchmark}
+and~\ref{fig:supp-nonlinear-robustness}).}
 % [Polish] Removed (no FDR view is reported): For the complete 28-predictor benchmark,
 % Benjamini--Hochberg correction was applied within each biological endpoint and
 % model subset; the paper-facing seven-predictor panel displays the unadjusted

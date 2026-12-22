@@ -602,7 +602,11 @@ scale) for both $E_{val}$ and the control outcomes.}
 Markers: all 10 models (filled
 diamond), without the untrained AlexNet (filled circle), without CLIPAG and
 robust RN50 (open diamond), without all three (open circle); stars: raw
-$p<0.05$.  For 9--10 models, the exact trace, exact local $V_\phi$ and
+$p<0.05$.  {\color{red}Row labels abbreviate the estimators of
+Fig.~\ref{fig:supp-nonlinear-benchmark}: ``Exact local $V$'' and ``Local
+FinDiff $V$'' are the exact and finite-difference local $V_\phi$; ``Smooth'',
+``Neighborhood'' and ``Variance'' are the smoothed-Jacobian, neighborhood and
+response-variance $V_\phi$ at the stated scale $\tau$.}  For 9--10 models, the exact trace, exact local $V_\phi$ and
 neighborhood $V_\phi$ ($16/255$) reach $r=0.35$--$0.62$ in both rows and
 for both outcomes, while held-out MSE stays at or below $0.18$.
 Spearman and predictor-residualized versions:
