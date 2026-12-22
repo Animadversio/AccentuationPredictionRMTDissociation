@@ -291,7 +291,7 @@ $(F(t)x,y)$ identical for every $t$, a trial used one ridge estimate for all
 rotations and evaluated it under each $G(t)$.  This pairing removes irrelevant
 Monte Carlo variation when comparing control geometries.  We used 300 trials
 for $p=500$ and 1000 trials for $p=100$.  Figure markers report trial means
-except for $R^2_{\rm acc}$, whose heavy lower tail motivated the trial median;
+except for $R^2_{acc}$, whose heavy lower tail motivated the trial median;
 curves are leading deterministic equivalents.  Population metrics were
 computed from the known Gaussian moments using the definitions in
 Section~\ref{sec:setup}.
@@ -317,7 +317,7 @@ for every trial, rotation, and noise level by minimizing held-out prediction
 MSE over 71 logarithmically spaced values from $10^{-2}$ to $10^5$.  No
 teacher coefficient, population risk, or control outcome entered this
 selection.  Only afterward did we use the known population moments to evaluate
-$E_{\rm gen}$, $E_{\rm acc}$, $R^2_{\rm gen}$, and $R^2_{\rm acc}$.  We report
+$E_{gen}$, $E_{acc}$, $R^2_{gen}$, and $R^2_{acc}$.  We report
 trial medians and 10--90\% intervals.  The selected $\alpha$ values were also
 mapped through the fixed-point equation to trial-specific $\kappa$ values for
 Eq.~\ref{eq:app-numerical-tf}.  The paired design isolates the rotation effect,
@@ -483,7 +483,7 @@ mapped as
 $\hat y^{\rm ctrl}_{ism}=a_s+b_s\max\{\hat y_{ism},f_s\}$, where $f_s$ is the
 site's firing floor.  No accentuated response entered this fit, and the same
 map was used for every model at a site.  Held-out natural-image MSE,
-$E_{\rm val}$, was evaluated on the disjoint control-session anchors listed
+$E_{val}$, was evaluated on the disjoint control-session anchors listed
 above.  The control MSE was the mean squared difference between mapped
 predictions and measured accentuated responses, without outcome refitting.
 Control slope was the ordinary-least-squares coefficient in the regression of
@@ -616,7 +616,7 @@ $k$, reverse-mode automatic differentiation gave
 The 750 vector--Jacobian products were evaluated in bounded blocks (up to 32
 PCA directions per backward pass) and averaged over seeds.  The primary
 theory-motivated proxy was
-$V_{\phi,sm}=E_{{\rm val},sm}\,\mathbb E_x[T_\phi(x,\kappa_{sm})]/n$, using the
+$V_{\phi,sm}=E_{val,sm}\,\mathbb E_x[T_\phi(x,\kappa_{sm})]/n$, using the
 held-out control-session anchor MSE from
 Eq.~\ref{eq:app-cross-session-affine}.
 
@@ -726,7 +726,7 @@ Benjamini--Hochberg correction was applied within each biological endpoint and
 model subset; the paper-facing seven-predictor panel displays the unadjusted
 threshold and the full FDR view is reported separately.
 
-Finite-image uncertainty in $E_{\rm val}$ was assessed with 2000 bootstrap
+Finite-image uncertainty in $E_{val}$ was assessed with 2000 bootstrap
 resamples.  Held-out image identities were resampled jointly for every
 site--model row within a monkey, preserving the shared-stimulus dependence;
 this procedure quantifies image-set uncertainty but not uncertainty across

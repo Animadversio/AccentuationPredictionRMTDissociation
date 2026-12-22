@@ -276,10 +276,10 @@ Proof: Section~\ref{sec:app-optimal-regularization}.
 \begin{prop}[Peer review between independent ridge fits]
 \label{prop:mr-peer}
 Let $\bhat$ and $\bprime$ be ridge fits from independent samples with the
-same $\kappa$.  Then ${\bhat}^\top\bprime\asymp B_{2,2}$ and
-${\bstar}^\top\bprime\asymp B_{1,1}$, so the leading peer gain and score are
+same $\kappa$.  Then $D_{peer}:={\bhat}^\top\bprime\asymp B_{2,2}$ and
+$N_{peer}:={\bstar}^\top\bprime\asymp B_{1,1}$, so the leading peer gain ratio and score are
 \begin{equation}
-G_{peer}:=\frac{{\bhat}^\top\bprime}{{\bstar}^\top\bprime}\asymp\frac{B_{2,2}}{B_{1,1}},
+\frac{D_{peer}}{N_{peer}}=\frac{{\bhat}^\top\bprime}{{\bstar}^\top\bprime}\asymp\frac{B_{2,2}}{B_{1,1}},
 \qquad
 R^{2,(0)}_{peer}=1-\Big(1-\frac{B_{2,2}}{B_{1,1}}\Big)^2 .
 \label{eq:mr-peer}
@@ -390,7 +390,7 @@ Proof: Section~\ref{sec:app-feature-regression}.
 \begin{cor}[Distinct summary statistics for prediction and control]
 \label{cor:mr-summary-statistics}
 At leading order, $E_{gen,DE}(\kappa)$ for every $\kappa$, hence the
-DE-predicted CV choice $\kappa_{CV}$ and $R^2_{gen}$, are functions of
+DE-predicted CV choice $\kappa^\star_{gen}$ and $R^2_{gen}$, are functions of
 \begin{equation}
 \mathcal P:=\big(\Sigma_F,\ F\Sigma\bstar,\ S,\ \sigma^2,\ n\big)
 \end{equation}
@@ -590,7 +590,7 @@ Only factor (i) is visible from held-out prediction.
 In pixel space, our theory of peer review (Prop.~\ref{prop:mr-peer}) assumes that the reviewer $\bhat$ and the generator $\bprime$ models are fitted to independent noisy data. 
 For students with feature maps $F$ and $F'$, on independent data, the same argument holds. At leading order,
 \[
-G_{peer}=\frac{{\bhat}^\top\bprime}{{\bstar}^\top\bprime}
+\frac{D_{peer}}{N_{peer}}=\frac{{\bhat}^\top\bprime}{{\bstar}^\top\bprime}
 \approx\frac{\bar\beta_{F,\kappa}^\top\bar\beta_{F',\kappa'}}{{\bstar}^\top\bar\beta_{F',\kappa'}},
 \]
 so peer review sees only the shrinkage bias the two fits share, whereas self-review adds the student's own fluctuation energy,
