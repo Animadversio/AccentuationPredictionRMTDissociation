@@ -692,15 +692,15 @@ models.
 % intervals.  With only five subjects, we also report the exact two-sided
 % subject sign-flip test, whose minimum attainable $p$ value when all subjects
 % agree is 0.0625.
-{\color{red}Dependence-aware inference used two complementary tests
-(Fig.~\ref{fig:supp-neural-self-vs-peer}).  First, we permuted the global
-reviewer labels 200,000 times while preserving the complete matrix rows and
-columns, testing whether the named self diagonal was unusually separated from
-a randomly matched diagonal.  Second, we formed a peer-minus-self contrast
-within each site (panels B,\ D), averaged the five sites within each subject,
-and applied the exact two-sided subject sign-flip test; with only five
-subjects, its minimum attainable $p$ value when all subjects agree is
-0.0625.}  For slope, signed deviation from one and
+{\color{red}We tested the self--peer difference in two ways
+(Fig.~\ref{fig:supp-neural-self-vs-peer}).  (i)~Label permutation: the
+reviewer labels were shuffled 200,000 times, so that a random reviewer plays
+the role of ``self'' for each generator; no shuffle produced a self--peer gap
+as large as the observed one ($p<5\times10^{-6}$).  (ii)~Across animals: the
+peer-minus-self difference was computed for each site (panels B,\ D) and
+averaged within each monkey; it has the same sign in all five monkeys, which
+gives the smallest $p$ value that an exact sign-flip test can reach with five
+subjects, $p=0.0625$.}  For slope, signed deviation from one and
 $|\mathrm{slope}-1|$ were kept separate: a change from slope below one to above
 one is not by itself improved calibration.
 
