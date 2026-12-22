@@ -35,7 +35,7 @@ are direct evaluations on this grid; no smoothing or interpolation was used.
 
 \paragraph{Natural-image Monte Carlo.}
 We ran 100 paired trials.  On trial $t$, using seed $20260918+t$, we sampled
-$n=1,000$ patches without replacement from the 2,000-patch training pool,
+$n=1{,}000$ patches without replacement from the 2,000-patch training pool,
 centered every pixel using that sample, and drew a centered
 $\epsilon\sim\mathcal N(0,I_n)$.  For every noise level we used the response
 \begin{equation}
@@ -60,7 +60,7 @@ We therefore cached the linear or quadratic coefficients in $\sigma$ of all
 required quadratic forms and reconstructed the complete noise axis exactly.
 This avoids refitting 54,492 models per trial and is not an interpolation.
 
-Let $P\in\mathbb R^{20,000\times d}$ be the centered population-patch matrix,
+Let $P\in\mathbb R^{20{,}000\times d}$ be the centered population-patch matrix,
 $N=\bstar^\top\widehat\beta$, $D=\|\widehat\beta\|^2$,
 $Q=\|P\widehat\beta\|^2/20{,}000$, and
 $C=(P\bstar)^\top P\widehat\beta/20{,}000$.  We report

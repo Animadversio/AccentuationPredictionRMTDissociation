@@ -178,7 +178,7 @@ $\E_p[\x\x^\top]=\mu_p\mu_p^\top+\Sigma_p$, and from
 $\Cov[a^\top\x,b^\top\x]=a^\top\Sigma_pb$ for fixed vectors $a,b$.
 \end{proof}
 
-\begin{remark}[Effect of data mean on the metrics, and the rank-one degeneracy of Pearson r]
+\begin{remark}[Effect of data mean on the metrics, and the rank-one degeneracy of Pearson $r$]
 \label{rem:app-metrics}
 MSE and direct $R^2$ depend on the center $\mu_p$ of the evaluation
 distribution; Pearson $r$ and the slope do not.  When $\Sigma_p$ has rank
@@ -230,7 +230,7 @@ the seed itself, while the slope and Pearson $r$ are unchanged
 (Remark~\ref{rem:app-metrics}); averaging over natural seeds
 $\x_0\sim\mathcal N(0,\Sigma)$ adds $E_{gen}$ to the path error.  Multiple
 seeds also make the Pearson correlation informative.  
-These extensions are likely helpful to consider to match the exact details of experiments \citep{prince2026parametric}; we leave them to future works. 
+These extensions are likely helpful to consider to match the exact details of experiments \citep{prince2026parametric}; we leave them to future work. 
 
 \paragraph{Variance-matched control range.}
 The accentuation MSE depends on how far the target is driven, through
@@ -330,10 +330,10 @@ Eq.~\ref{eq:app-acc-metrics-ND}.
 \end{proof}
 
 \begin{remark}[The two singularities of accentuation metrics]
-The normalized error $E_{acc}/S$ diverges only as $D\to0$, i.e. when the student weight norm goes to zero. Instead, the score $R^2_{acc}$ becomes very negative when the \emph{true} gain $N\to0$ while $D$ stays finite, i.e. student is orthogonal to the teacher and fail to modulate it at all. 
-Thus, very negative accentuation $R^2$ therefore need not mean unbounded raw error: as
+The normalized error $E_{acc}/S$ diverges only as $D\to0$, i.e. when the student weight norm goes to zero. Instead, the score $R^2_{acc}$ becomes very negative when the \emph{true} gain $N\to0$ while $D$ stays finite, i.e. the student is orthogonal to the teacher and fails to modulate it at all. 
+Thus, a very negative accentuation $R^2$ need not mean unbounded raw error: as
 $N\to0$, $R^2_{acc}\to-\infty$ while $E_{acc}/S\to1$. 
-Instead, it should be interpreted as student predicts a much larger modulation than teacher actually does ($z_{acc}>1$, $\mathrm{slope}_{acc}<0.5$).  
+Instead, it should be interpreted as the student predicting a much larger modulation than the teacher actually produces ($z_{acc}>1$, $\mathrm{slope}_{acc}<0.5$).  
 This is why $R^2$ is the more sensitive diagnostic of control failure.
 \end{remark}
 
@@ -341,7 +341,7 @@ This is why $R^2$ is the more sensitive diagnostic of control failure.
 \label{sec:app-iso-error-geometry}
 
 The three evaluations induce different geometries in the space of student weights.  
-Fixing the level of each metric and find the level set in the student weight space $\bhat$ gives the following picture.
+Fixing the level of each metric and finding the level set in the student weight space $\bhat$ gives the following picture.
 
 \begin{prop}[Restatement of Proposition~\ref{prop:mr-iso-geometry}]
 Let $\Sigma\succ0$ and fix $\bstar$.
@@ -396,7 +396,7 @@ exactly on the peer hyperplane of a good generator.  No scalar prediction
 score determines the other two geometries.
 \end{remark}
 
-\begin{example}[Proof of Example~\ref{ex:mr-dissociation}]
+\begin{proof}[Proof of Example~\ref{ex:mr-dissociation}]
 With $\Sigma=\operatorname{diag}(1,\varepsilon)$, $\bstar=\bhat_1=(1,0)^\top$
 and $\bhat_2=(1,a_\varepsilon)^\top$, $a_\varepsilon=\varepsilon^{-q}$,
 $0<q<\tfrac12$: $E_{gen}(\bhat_2)=\varepsilon a_\varepsilon^2=\varepsilon^{1-2q}\to0$
@@ -405,14 +405,14 @@ $D_2=1+a_\varepsilon^2$, so $\mathrm{slope}_{acc}(\bhat_2)=(1+a_\varepsilon^2)^{
 and $R^2_{acc}(\bhat_2)=1-a_\varepsilon^4\to-\infty$.  For peer review,
 ${\bhat_1}^\top\bhat_2/{\bhat_1}^\top\bstar=1$ and
 ${\bhat_2}^\top\bhat_1/{\bhat_2}^\top\bstar=1$, so both peer scores equal $1$.
-\end{example}
+\end{proof}
 
 \section{Pixel-space ridge: proofs}
 \label{sec:app-pixel-ridge}
 
 The previous section shows that good prediction and control correspond to different geometries in the student weight space. 
 This section computes where ridge regression on
-noisy data actually puts the weight and how it interact with these level sets of error.  
+noisy data actually puts the weight and how it interacts with these level sets of error.  
 We work in the proportional limit $n,d\to\infty$, $d/n\to\gamma$, with Gaussian design, and use the
 deterministic equivalents (DEs) collected in Section~\ref{sec:app-rmt-toolkit}:
 the effective penalty $\kappa(\lambda)$ of Eq.~\ref{eq:app-kappa-fixed-point},
@@ -449,7 +449,7 @@ E_{gen}&\asymp E_{gen,DE}:=\frac{n\big(\kappa^2B_{1,2}+\sigma^2\big)}{n-\mathrm{
 the modes that ridge resolves, i.e. those with $s_k\gtrsim\kappa$; it
 vanishes only if $\Sigma\bstar=0$.
 \item $\mu_D$ is the squared norm of the mean weight $B_{2,2}=\|\bar\beta_\kappa\|^2$ with effective shrinkage $\kappa$, plus
-the \emph{Euclidean} energy of weight fluctuation $V_{pix}$: 
+the \emph{Euclidean} energy of weight fluctuation $V_{\rm pix}$: 
 $(E_{gen,DE}+\sigma^2)/n$, multiplied by $\mathrm{df}_{1,2}=\sum_ks_k/(s_k+\kappa)^2$,
 a count of modes in a bell-shaped band around $s_k\approx\kappa$ (the weight
 $4\kappa s_k/(s_k+\kappa)^2$ peaks at $1$ for $s_k=\kappa$ with constant
@@ -729,7 +729,7 @@ $s_k/(s_k+\kappa)\le1$.
 The Euclidean noise energy $\xi^\top \xi$ that inflates the self-denominator
 $D$ is absent from ${\bhat}^\top\bprime$ because independent noise
 realizations are uncorrelated.  Peer review therefore measures only the shared shrinkage bias: 
-at leading order $D^\prime\leq N^\prime$, $\mathrm{slope}\geq1$, the students under-predict teacher on their peer's path, and $R^2_{peer}$ is never negative,
+at leading order $D^\prime\leq N^\prime$, $\mathrm{slope}\geq1$, the students under-predict the teacher on their peer's path, and $R^2_{peer}$ is never negative and
 degrades gracefully with noise (through $\kappa$). 
 In contrast, self-review contains the estimator's own fluctuation energy and $D \gg N$ could happen, and $R^2_{acc}=1-z_{acc}^2$ is unbounded below.  
 This is the linear form of ``recognition without generation''.  
@@ -767,8 +767,8 @@ penalty: for different maps or different penalties, $G_{1\leftarrow2}\approx
 
 Along the ridge path the fitted weight moves from the least-squares or
 minimum-norm solution ($\lambda\to0$) to the origin ($\lambda\to\infty$).
-Cross-validation selects the point of the path that minimizes generalization error; geometrically, this means the tangent point to the smallest reachable prediction ellipsoid; 
-control calibration asks where the control slope is $1$, on the leading order this means $D=N$, i.e. the point where the path crosses the control optimal sphere. 
+Cross-validation selects the point of the path that minimizes generalization error; geometrically, this is the tangent point to the smallest reachable prediction ellipsoid. 
+Control calibration asks where the control slope is $1$; at leading order this means $D=N$, i.e. the point where the path crosses the control-optimal sphere. 
 This section shows that the two selections obey different spectral conditions and computes the control error left over
 by prediction-optimal tuning.  
 Since $d\kappa/d\lambda>0$
@@ -818,7 +818,7 @@ H'(\kappa)=\frac{d}{d\kappa}\sum_k\frac{\kappa^2s_k}{(s_k+\kappa)^2}b_k^2
 \qquad
 q'(\kappa)=-\frac{d}{d\kappa}\mathrm{df}_2=2\,\mathrm{df}_{2,3}.
 \]
-At interior stationary point, the derivative of $E_{gen}$ and $H/q$ vanishes, which entails $qH'=Hq'$, i.e.
+At an interior stationary point, the derivative of $E_{gen}$, and hence of $H/q$, vanishes, which entails $qH'=Hq'$, i.e.
 \begin{equation}
 (n-\mathrm{df}_2)\,\kappa\,B_{2,3}=\mathrm{df}_{2,3}\big(\kappa^2B_{1,2}+\sigma^2\big),
 \label{eq:optimal_CV_E_gen_condition_abbrev}
@@ -832,7 +832,7 @@ the boundary $\lambda=0$ (see Remark~\ref{rem:app-tuning-remarks}).
 \subsection{Control-optimal condition and the risk at the control optimum}
 
 \begin{proof}[Proof of Eq.~\ref{eq:appendix-pixel-control-noise}]
-Using Prop.~\ref{prop:app-pixel-ridge-de} and recursion relation of $B_{p,q}$ (Eq.~\ref{eq:app-spectral-recursion}), we have 
+Using Prop.~\ref{prop:app-pixel-ridge-de} and the recursion relation for $B_{p,q}$ (Eq.~\ref{eq:app-spectral-recursion}), we have 
 \begin{equation}
 \mu_D-\mu_N=-\kappa B_{1,2}+\frac{\mathrm{df}_{1,2}}{n}\big(E_{gen,DE}+\sigma^2\big).
 \label{eq:appendix-pixel-d-minus-n}
@@ -851,7 +851,7 @@ Substituting $E_{gen,DE}+\sigma^2=nH/q$ and clearing denominators,
 \end{aligned}
 \]
 using $\mathrm{df}_1=\mathrm{df}_2+\kappa\mathrm{df}_{1,2}$ and the fixed
-point $n\lambda=\kappa(n-\mathrm{df}_1)$. This gives the 2nd form of the control calibration condition. 
+point $n\lambda=\kappa(n-\mathrm{df}_1)$. This gives the second form of the control calibration condition. 
 At a root with $\lambda,\sigma^2>0$ the two forms divide to
 \[
 (E_{gen,DE}+\sigma^2)/\sigma^2=\kappa/\lambda\Longleftrightarrow(E_{gen,DE}+\sigma^2)/\sigma^2=n/(n-\mathrm{df}_1),
@@ -908,7 +908,7 @@ modes in the band $s_k\approx\kappa$ (Section~\ref{sec:app-pixel-ridge}); for
 a power-law spectrum this count grows as $\kappa$ moves into the bulk, so the
 residual is amplified precisely in the noisy regime where cross-validation
 selects a larger penalty.
-\item \emph{Optima at ridgeless limit.}  At low noise the DE prediction risk can be
+\item \emph{Optima at the ridgeless limit.}  At low noise the DE prediction risk can be
 minimized at the boundary $\lambda\to0$ of the admissible path, where the
 stationarity formula does not apply.  For $d>n$ this boundary is
 $\kappa\to\kappa_0>0$, and the leading control error follows in four steps:
@@ -966,7 +966,7 @@ evaluated at the numerically selected optimum and against empirical RidgeCV.
 \begin{itemize}
 \item \emph{Ridgeless end, $\lambda\to0$.}  We can see 
 $z^{(0)}_{acc}>0$: it equals $\sigma^2/(\kappa_0B_{1,1})$ for $d>n$ and $\sigma^2\mathrm{df}_{1,2}(0)/((n-d)B_{1,1})$ for
-$d\le n$ (see above, optima at ridgeless limit)
+$d\le n$ (see above, optima at the ridgeless limit).
 \item \emph{Heavy-penalty end, $\lambda\to\infty$.}  Then $\kappa\approx\lambda$,
 the weight shrinks to zero, and $E_{gen,DE}\to S$.  Keeping the leading power
 of $1/\kappa$ in each spectral sum,
@@ -983,7 +983,7 @@ crosses zero at some $\lambda>0$.
 Geometrically, $z_{acc}=0$ is the sphere with diameter $[0,\bstar]$
 (Eq.~\ref{eq:iso-accentuation-sphere}), with $D<N$ inside and $D>N$ outside. 
 In high dimensions and for fixed $\sigma>0$, concentration makes the fitted ridge path start outside the sphere with probability tending to one, at the noise-inflated ridgeless solution; 
-and ends at the origin, which lies on the sphere and is approached from inside ($D/N\to0$); on the way it must cross the sphere (Fig.~\ref{fig:geometry}).  
+it ends at the origin, which lies on the sphere and is approached from inside ($D/N\to0$); on the way it must cross the sphere (Fig.~\ref{fig:geometry}).  
 The root need not be unique in general, although for the van Hateren spectrum and teacher $z^{(0)}_{acc}$ crosses zero exactly once at every noise level.
 For $\sigma=0$, $z^{(0)}_{acc}<0$ for all $\lambda>0$ and the only zero is the boundary $\lambda=0$.  In feature space a root need not exist
 (Proposition~\ref{prop:mr-feature-tuning}).  Where a root exists, the
@@ -1059,7 +1059,7 @@ $Z^\top\mathbf y=FX^\top(X\bstar+\sigma\eta)$.
 
 \subsection{Realizable decomposition}
 
-In the cases we tackle (e.g. DNN feature space), often $p<d$, the teacher weight is generally not representable in the feature space.  
+In the cases we tackle (e.g. DNN feature space), often $p<d$ and the teacher weight is generally not representable in the feature space.  
 Two notions of ``\textit{best representable weight}'' arise, and the difference between them is the first sign of the dissociation.
 
 \begin{lem}[Restatement of Lemma~\ref{lem:mr-feature-weights}]
@@ -1076,7 +1076,7 @@ F\Sigma(\bstar-F^\top w^\star)=0 .
 \end{equation}
 The Euclidean reconstruction error $\|\bstar-F^\top w\|^2$ is instead
 minimized by the projection 
-\begin{equation}w^P=(FF^\top)^\dagger F\bstar\end{equation}, and
+\begin{equation}w^P=(FF^\top)^\dagger F\bstar,\end{equation} and
 $F^\top w^P$ is the orthogonal projection of $\bstar$ onto the row space of
 $F$.  The two coincide when $\Sigma$ acts as a multiple of the identity on
 the row space of $F$, in particular for white data, and differ otherwise.
@@ -1217,7 +1217,7 @@ by Eq.~\ref{eq:app-feature-egen-summary}.
 \begin{remark}[Interpretation of the feature-space forms]
 \leavevmode
 \begin{enumerate}
-\item $\bar\beta_{F,\kappa}$ is the mean effective weight, i.e. realizable weight $w^\star$, shrunk by the usual ridge factor $\Sigma_F(\Sigma_F+\kappa I)^{-1}$ in feature space, and then mapped back to pixels by $F^\top$.  Setting $F=I_d$ gives $\Sigma_F=\Sigma$, $w^\star=\bstar$,
+\item $\bar\beta_{F,\kappa}$ is the mean effective weight, i.e. the realizable weight $w^\star$ shrunk by the usual ridge factor $\Sigma_F(\Sigma_F+\kappa I)^{-1}$ in feature space, and then mapped back to pixels by $F^\top$.  Setting $F=I_d$ gives $\Sigma_F=\Sigma$, $w^\star=\bstar$,
 $S_\perp=0$, $\Gram=I$, $T_F=\mathrm{df}_{1,2}$, and
 Proposition~\ref{prop:app-feature-de} reduces to
 Proposition~\ref{prop:app-pixel-ridge-de}.
@@ -1541,7 +1541,7 @@ inputs.}
 
 \subsection{Constructing the family}
 
-{We first describe the rotations that preserve prediction for a general
+We first describe the rotations that preserve prediction for a general
 teacher, then specialize to the paired input-eigenmode rotation of
 Corollary~\ref{cor:mr-rotation} which gives an explicit Gram update. 
 % viewing that update through feature PCs connects the construction to
@@ -1596,9 +1596,9 @@ Corollary~\ref{cor:mr-rotation}, with $t=\sin^2\theta$.
 Arbitrary $r_1,r_2\in\mathcal S^\perp$ preserve the same statistics, but
 need not be eigenvectors of $\Sigma$; their Gram update can therefore
 contain $\sin\theta\cos\theta$ cross terms.  This rotation is the
-building block of the families in numerical experiment:
+building block of the families in the numerical experiments:
 Fig.~\ref{fig:supp-null-givens} rotates a single feature row, and
-Fig.~\ref{fig:supp-null-random} composes many randomly paired rotations.}
+Fig.~\ref{fig:supp-null-random} draws Haar-random frames from the family.}
 \end{example}
 
 % [Reviewer fix] Example removed (no figure uses this construction; the
@@ -1638,7 +1638,7 @@ $\operatorname{span}(u_h,u_{\ell(h)})$ by $\theta=\arcsin\sqrt t$ and act as the
 identity on the orthogonal complement of these mutually orthogonal planes.
 Choose its orientation so that
 $u_h^\top Q_t=\sqrt{1-t}\,u_h^\top+\sqrt t\,u_{\ell(h)}^\top$.
-Then $Q_t\in\mathcal G_{b,c}$; since $a_\ell=0$ on $L$, we also have
+Then $Q_t\in\mathcal G_{b,c}$; since $a_{\ell(h)}=0$ for all $h\in H$, we also have
 $AQ_t=A(t)$, i.e.\ $F(t)=F_{Q_t}$.
 Proposition~\ref{prop:app-feature-gauge} then fixes $\mathcal P$,
 $E_{gen,DE}$, $R^2_{gen}$ and $\kappa_{CV}$, and
@@ -1797,9 +1797,11 @@ energies $\|g_k\|^2$ are replaced by local Jacobian energies.
 Random-matrix theory controls $N$ and $D$ separately more cleanly than it
 controls their ratio, and every accentuation metric is a nonlinear function
 of $N/D$.  The main text uses the leading approximation
-$\E[N/D]\approx\mu_N/\mu_D$.  This section quantifies its error, gives the
-response-noise contribution to the variance of the ratio, and describes a
-distributional surrogate.  Peer review, whose metrics are also ratios, is
+% [Polish] Previous version: This section quantifies its error, gives the
+% response-noise contribution to the variance of the ratio, and describes a
+% distributional surrogate.
+$\E[N/D]\approx\mu_N/\mu_D$.  {\color{red}This section quantifies its error and
+describes a distributional surrogate.}  Peer review, whose metrics are also ratios, is
 treated with the pixel-space and feature-space proofs
 (Sections~\ref{sec:app-peer-review} and~\ref{sec:app-peer-shared}).
 % [Reviewer fix] Previous ending: distributional surrogate, and then uses the
@@ -1808,7 +1810,7 @@ treated with the pixel-space and feature-space proofs
 \subsection{Second-order expansion of a ratio}
 \label{sec:app-ratio-delta}
 
-\begin{prop}[Restatement of Proposition~\ref{prop:mr-ratio-delta}, first part]
+\begin{prop}[Restatement of Proposition~\ref{prop:mr-ratio-delta}]
 \label{prop:app-ratio-delta}
 Let $N=\mu_N+\delta_N$, $D=\mu_D+\delta_D$ with $\mu_N,\mu_D\ne0$ and
 zero-mean fluctuations small enough for a second-order expansion.  Then

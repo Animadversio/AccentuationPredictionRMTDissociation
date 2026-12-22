@@ -97,7 +97,7 @@ R^2_{acc}=1-\Big(\frac DN-1\Big)^2,\qquad
 \mathrm{slope}_{acc}=\frac ND .
 \label{eq:mr-acc-metrics}
 \end{equation}
-Pearson $r$ is identically $1$ (or undefined) on a noiseless rank-one path and
+Pearson $r$ is identically $\pm1$ (or undefined) on a noiseless rank-one path and
 is therefore not informative for accentuation.  All accentuation metrics are
 functions of the single scalar $z_{acc}:=D/N-1$.
 Proof: Section~\ref{sec:app-evaluation-distributions}.
@@ -119,7 +119,7 @@ normal to $\bprime$ through $a\bstar$ with $a={\bprime}^\top\bhat/{\bprime}^\top
 Proof: Section~\ref{sec:app-iso-error-geometry}.
 \end{prop}
 
-\begin{example}[Manual construction of exact dissociation ]
+\begin{example}[Manual construction of exact dissociation]
 \label{ex:mr-dissociation}
 Let $\Sigma=\operatorname{diag}(1,\varepsilon)$, $\bstar=\bhat_1=(1,0)^\top$
 and $\bhat_2=(1,\varepsilon^{-q})^\top$ with $0<q<1/2$.  As
@@ -303,20 +303,26 @@ Write $N=\mu_N+\delta_N$, $D=\mu_D+\delta_D$.  To second order,
 \E\Big[\Big(1-\frac ND\Big)^2\Big]
 =\Big(1-\E\Big[\frac ND\Big]\Big)^2+\Var\Big(\frac ND\Big).
 \end{equation}
-% [Reviewer fix] notation: signal/noise split of the ridge weight renamed to m+xi (was g+h / g+varepsilon).
-With $\bhat=m+\xi$ ($m$ the shrunken signal, $\xi$ the noise part), the
-response-noise contribution is
-\begin{equation}
-\Var\Big(\frac ND\Big)\approx\frac{1}{\mu_D^2}
-\Big[\frac{\sigma^2}{n}\sum_k\frac{s_kb_k^2}{(s_k+\kappa)^2}
-\Big(1-\frac{2\mu_N}{\mu_D}\frac{s_k}{s_k+\kappa}\Big)^2
-+\frac{2\mu_N^2\sigma^4}{\mu_D^2n^2}\sum_k\frac{s_k^2}{(s_k+\kappa)^4}\Big],
-\end{equation}
-which omits random-design fluctuations and therefore under-estimates the
-variance near ridgeless operating points.  The variance term dominates
-$E_{acc}$ precisely when the leading accentuation (control) error is small
-(e.g. near $\kappa^\star_{acc}$, $\mu_N\approx \mu_D$), which is why leading DEs predict the
-location of the control optimum but not the value of $E_{acc}$ there.
+% [Polish] Previous version (response-noise variance formula; its proof in
+% theory_appendix_polished.tex is disabled by \iffalse, so the formula is no longer stated):
+% % [Reviewer fix] notation: signal/noise split of the ridge weight renamed to m+xi (was g+h / g+varepsilon).
+% With $\bhat=m+\xi$ ($m$ the shrunken signal, $\xi$ the noise part), the
+% response-noise contribution is
+% \begin{equation}
+% \Var\Big(\frac ND\Big)\approx\frac{1}{\mu_D^2}
+% \Big[\frac{\sigma^2}{n}\sum_k\frac{s_kb_k^2}{(s_k+\kappa)^2}
+% \Big(1-\frac{2\mu_N}{\mu_D}\frac{s_k}{s_k+\kappa}\Big)^2
+% +\frac{2\mu_N^2\sigma^4}{\mu_D^2n^2}\sum_k\frac{s_k^2}{(s_k+\kappa)^4}\Big],
+% \end{equation}
+% which omits random-design fluctuations and therefore under-estimates the
+% variance near ridgeless operating points.  The variance term dominates
+% $E_{acc}$ precisely when the leading accentuation (control) error is small
+% (e.g. near $\kappa^\star_{acc}$, $\mu_N\approx \mu_D$), which is why leading DEs predict the
+% location of the control optimum but not the value of $E_{acc}$ there.
+{\color{red}The variance term $\Var(N/D)$ dominates $E_{acc}$ precisely when the leading
+accentuation (control) error is small (e.g. near $\kappa^\star_{acc}$,
+$\mu_N\approx\mu_D$), which is why leading DEs predict the location of the
+control optimum but not the value of $E_{acc}$ there.}
 Proof: Section~\ref{sec:app-ratio-delta}.
 \end{prop}
 
@@ -348,9 +354,9 @@ S_\perp:=\E_\x\big[(\x^\top\bstar-\x^\top F^\top w^\star)^2\big]
 \end{equation}
 whereas the feature weight whose pixel image best reconstructs the teacher is
 \begin{equation}
-w^P=G^\dagger F\bstar
+w^P=G^\dagger F\bstar.
 \end{equation}
-.  They coincide when $\Sigma\propto I$ on the row
+They coincide when $\Sigma\propto I$ on the row
 space of $F$ and differ otherwise.  Proof: Section~\ref{sec:app-feature-regression}.
 \end{lem}
 
@@ -399,9 +405,9 @@ $N_{DE}$).  Fixing $\mathcal P$ fixes prediction; it does not fix control
 \label{prop:mr-feature-tuning}
 An interior minimizer of Eq.~\ref{eq:mr-feature-egen} satisfies
 \begin{equation}
-    E_{gen,DE}+\sigma^2=n\kappa B^F_{2,3}/\mathrm{df}^F_{2,3}
+    E_{gen,DE}+\sigma^2=n\kappa B^F_{2,3}/\mathrm{df}^F_{2,3},
 \end{equation}
-, the same form as
+the same form as
 Eq.~\ref{eq:mr-pred-optimal} with $\sigma^2\mapsto\sigma^2+S_\perp$ inside
 $E_{gen,DE}$.  The leading accentuation error vanishes exactly when
 \begin{equation}
@@ -443,21 +449,21 @@ whitened input coordinates as $A:=F\Sigma^{1/2}$.  Its column $a_k:=Au_k\in
 Choose disjoint pairs $(h,\ell(h))$ satisfying
 \[
 s_{\ell(h)}<s_h,\qquad
-u_h^\top\bstar=u_{\ell(h)}^\top\bstar=0,\qquad a_{\ell(h)}=0.
+u_h^\top\bstar=u_{\ell(h)}^\top\bstar=0,\qquad a_{\ell(h)}=0,
 \]
 namely, each pair consists of a high-variance mode and an unused low-variance
 mode, both orthogonal to teacher weights.  
 We construct a family of feature maps $F(t)$ by rotating the feature loading between these two modes by $\theta\in[0,\pi/2]$:
 \begin{equation}
 A(t)u_h=\sqrt{1-t}\,a_h,\qquad
-A(t)u_{\ell(h)}=\sqrt t\,a_h,\qquad t:=\sin^2\theta.
+A(t)u_{\ell(h)}=\sqrt t\,a_h,\qquad t:=\sin^2\theta,
 \label{eq:mr-rotation-pair}
 \end{equation}
-and leaving every other column unchanged and set $F(t):=A(t)\Sigma^{-1/2}$.
+leaving every other column unchanged, and set $F(t):=A(t)\Sigma^{-1/2}$.
 % At $t=0$ the loading is entirely on $u_h$; at $t=1$ it is entirely on $u_{\ell(h)}$.  
 Here $t$ is the fraction of squared whitened loading transferred to the low-variance mode, starting from $u_h$ at $t=0$ to $u_{\ell(h)}$ at $t=1$.
-The family belongs to gauge family
-$\mathcal G_{b,c}$ of Proposition~\ref{prop:mr-gauge},
+The family belongs to the gauge family
+$\mathcal G_{b,c}$ of Proposition~\ref{prop:mr-gauge}.
 
 \textbf{(i) Prediction and alignment stay fixed.}
 Each pair contributes the same $a_ha_h^\top$ to $A(t)A(t)^\top$, and neither
@@ -475,7 +481,7 @@ Consequently $\operatorname{Tr}\Gramt$ and $T_{F(t)}(\kappa)$ increase monotonic
 $a_h\ne0$.  
 $z_{acc}(t)=D_{DE}(t)/N_{DE}-1$ increases strictly and linearly as well, if also $N_{DE}>0$ and $E_{gen,DE}+\sigma^2>0$. 
 At $t=1$ each rotated pair's contribution to $\operatorname{Tr}\Gram$ is
-multiplied by the ratio of the eigen pair $s_h/s_{\ell(h)}$.}
+multiplied by the eigenvalue ratio $s_h/s_{\ell(h)}$.}
 Proof: Section~\ref{sec:app-gauge-fragility}, construction subsection.
 \end{cor}
 
@@ -509,7 +515,7 @@ is very large in practice.  It becomes unbounded along a sequence of
 covariances with $\lambda_{\min}\to0$, e.g.\ a power law $s_k\propto k^{-\alpha}$
 as $d\to\infty$, where $s_1/s_d\sim d^{\alpha}$.
 The paired-eigenmode construction with orthogonality to $\bstar$ gives the clean affine Gram update in Eq.~\ref{eq:mr-rotation-gram}. 
-For a generic teacher, teacher weight may interact with all input modes, making this construction infeasible; 
+For a generic teacher, the teacher weight may interact with all input modes, making this construction infeasible; 
 rotations within $\operatorname{span}(b,c)^\perp$ still preserve prediction and
 $N_{DE}$ exactly (Prop.~\ref{prop:mr-gauge}).  However, those directions need not be covariance eigenvectors, so $\Gramt$ generally contains
 additional cross terms and need not obey Eq.~\ref{eq:mr-rotation-gram} or
@@ -555,7 +561,7 @@ error grows with three separable factors:
 CV-selected $\kappa$ sits from the control-calibrated $\kappa$, which
 vanishes for isotropic data and grows with anisotropy and with teacher
 energy in low-variance modes;
-(iii) the gradient-geometry factor $T_F$, which vanishes only if surviving
+(iii) the gradient-geometry factor $T_F$, which is small only if surviving
 feature gradients live in high-variance input directions.
 Only factor (i) is visible from held-out prediction.
 \end{remark}
